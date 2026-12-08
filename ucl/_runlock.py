@@ -52,6 +52,12 @@ def scrape_lock(timeout: float = 1800.0, poll: float = 5.0):
     Yields:
         True if the lock was acquired, False if we proceeded after timing out.
     """
+    # A parent that already holds the lock (auto_update.py) marks its children with this env
+    # var; without it the child would wait `timeout` seconds on its own parent's lock, then
+    # proceed anyway (the same fix as XLALIGA's LALIGA_LOCK_HELD).
+    if os.environ.get("UCL_LOCK_HELD") == "1":
+        yield True
+        return
     deadline = time.time() + timeout
     fh = open(_LOCK_PATH, "a+")
     acquired = False

@@ -22,12 +22,16 @@ XLALIGA, which is usually ahead.
   aggregate, aet, pens, winner), `reach`, `champion`; `app.js` switches table/zones/bracket/projection on it.
 
 ## CURRENT STATE
-- **Schedules only, rich layer not scraped yet.** `ucl/schedules/` is seeded from openfootball
-  (`ucl/import_openfootball.py`, files in `ucl/openfootball/`): 2022-23 to 2025-26 complete
-  (125/125/189/189), 2026-27 entered by hand from news reports in `cl_2026-27.csv` (matchday 1 and
-  part of matchday 2 as of 2026-10-14; verify against FotMob). Seeded records have synthetic
-  `fotmob_id`s (`of-<season>-NNN`) and no team ids, so crests and the rich layer stay empty.
-- **To fill in for real** — on Ram's PC (FotMob/WhoScored are firewalled from cloud sessions):
+- **Which seasons have the rich (WhoScored event) layer** (as of 2026-12-08): **2024-25** (189/189),
+  **2025-26** (189/189) and **2026-27** (72 played so far, league phase). **2022-23 and 2023-24 have
+  results only** (openfootball-seeded schedules, no `matches_detail`, no players): every page that
+  needs events (team page, club comparison, player comparison, Team/Player Lab) shows a clear
+  "No event data for this season yet" empty state there; the club comparison still draws the
+  race (one per group) and home v away, which only need results.
+- **Raw scrapes live in `ucl/matches/<season>/<fotmob id>.json`** (git-ignored, ~550 MB). The old
+  `C:\Users\puzik\XUCL` clone had them; they were copied into this clone on 2026-12-08 so the
+  builders and `ucl/auto_update.py` work here without `UCL_MATCH_DIR`.
+- **To add a season** — on Ram's PC (FotMob/WhoScored are firewalled from cloud sessions):
   ```bash
   py ucl/build_schedule.py --season 2026-27 --full     # FotMob 42 → replaces the openfootball seed
   py ucl/download_crests.py                             # crests → team_logos/ucl/
@@ -193,3 +197,41 @@ re-derive the accent per fork rather than copying another sport's colour blindly
   against the local clone's own already-authenticated remote — no token needed. Both can coexist;
   `weekly_update.py` is also runnable on its own fixed weekly schedule via
   `ucl/register_weekly_task.ps1` as a safety net that catches whatever a missed per-fixture run did.
+- **UCL_AutoUpdate (every 15 min, `ucl/auto_update.py`, registered by `ucl/register_auto_update.ps1`)** is the
+  same scheme as XLALIGA's `LaLiga_AutoUpdate`: each tick reads the newest schedule, and if a match finished
+  (kick-off+3h, up to 7 days) with no raw file in `ucl/matches/<season>/`, runs `weekly_update.py` (backs off when
+  the same list keeps failing; state and log in `%LOCALAPPDATA%\XUCL\`). **It checks with XLALIGA and XEPL first**:
+  every site's scrape renames the one shared undetected-chromedriver, and each site's lock only covers its own
+  scrapers (`%TEMP%\laliga_scrape.lock` / `epl_scrape.lock` / `ucl_scrape.lock`), so a tick that finds the La Liga
+  or EPL lock held skips (the next tick is 15 min later), and while it runs it holds `ucl_scrape.lock` (children
+  get `UCL_LOCK_HELD=1`, honoured by `_runlock.py`). The task starts at :07 so it never fires in the same second
+  as the others. `py ucl/auto_update.py --check` prints what is due and whether another site is busy. The script
+  refuses to register without `ucl/matches/` (every played match would look due). XLALIGA/XEPL don't probe the
+  UCL lock yet: giving their `auto_update.py` the same `busy_sites()` check would make the yield two-way.
+- **Team page / club comparison / player comparison (ported from XLALIGA 8e18b23b, 2026-12-08)**: same files as
+  XLALIGA (`team.html/js/css`, `compare.html/js/css`, `player_compare.html/js`, `build_team_pages.py` +
+  `style_metrics.py` → `team_pages/<season>.js`, `build_player_pages.py` → `player_pages/<season>.js`,
+  `build_split._players_all` → `data/players_all.js`); XLALIGA's CLAUDE.md explains each graphic. UCL differences:
+  - Team metrics are per game over **every** scraped match (knockouts included) and ranked 1..N over every club
+    with scraped matches (36, not 20). Wording says "all clubs" / "the competition", not "the league".
+  - **The race (graphic 4) is first-phase only**: league seasons race all 36 over the 8 league-phase matchdays
+    (ties: GD, GF, away GF, wins, away wins; zones 1-8 / 9-24 / 25-36); group seasons draw one small race per
+    group (6 matchdays, top-2 and 3rd zones, last column = the official group table, since head-to-head breaks
+    ties). `stage` comes from `ucl/stages.py` via build_data; knockouts never count.
+  - **Home v away (14) uses league/group-phase games only** (knockout legs are played for the aggregate, the final
+    is neutral) and says so, plus that 3-4 games a side is a small sample.
+  - Rolling xG form (8), set pieces (13) and scorer shares (12) use every scraped match, knockouts included.
+  - **Player minutes**: auto floor = 30% of the season's most minutes, clamped 90..450 (La Liga: ..900); the
+    "Small sample" chip shows under 40% of the most minutes, clamped 270..600 (La Liga: a flat 900); the minutes
+    menu is Auto/180/450/720. A full UCL season tops out near 1,600 minutes (a finalist), a league phase at 720.
+  - Accent literals are UCL blue `#3b82f6`, not lime. Where La Liga paired lime with pale blue `#9fd0ff` (style
+    metrics in the rank grid, "below average" heat cells) XUCL uses grey `rgba(185,191,201)`; the pass sonar runs
+    pale blue (short) → UCL blue (long).
+  - Teams tab cards show `A1`-style group places on group seasons; the team hero shows "Group · place" or
+    "League phase" (the standings are first-phase only).
+  - `build_players.py` gained La Liga's `pen` / `npg` / `npxg` / `bc_missed(_xg)` / `fwd_eff` (finishing v xG and
+    the profile need them); `build_data._goal_timeline` (`m.gt`) was ported for the team page's minutes chart,
+    the Team Lab "When goals happen" table and the comparison's game-state graphic; `build_match_details.team_name`
+    maps WhoScored spellings onto the schedule's names (accent-folded, keeps "united"/"city").
+  - XUCL has no root `server.py`, so there is no control-API rebuild list to extend; `build_site.py` and
+    `renderer._refresh_web_dashboard_db` run `build_team_pages.py` + `build_player_pages.py` after `build_data.py`.

@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-from build_match_details import norm, _match_extras, _player_rating, is_match_file
+from build_match_details import norm, team_name, _match_extras, _player_rating, is_match_file
 from xg_model import (ascii_name, SHOT_TYPES, shot_xg, match_xg_map, match_xgot_by_event,
                       is_shootout, player_xa_from_events)
 
@@ -43,8 +43,9 @@ def _sum_stat(stats, key):
 
 def _new_player(pid, name, team, pos):
     rec = dict(pid=pid, name=name, team=team, pos=pos, photo=None,
-               mp=0, starts=0, mins=0, g=0, a=0, yc=0, rc=0,
+               mp=0, starts=0, mins=0, g=0, a=0, yc=0, rc=0, pen=0,
                rating_sum=0.0, rating_n=0, rating_best=0.0, xg=0.0, xa=0.0,
+               npxg=0.0, bc_missed=0, bc_missed_xg=0.0,
                gk_shots_faced=0, gk_xgot_faced=0.0, gk_goals_conceded=0,
                prog_passes=0, prog_carries=0)
     for v in SUM_STATS.values():
@@ -330,6 +331,34 @@ def _xt_solve(shots, goals, moves, trans, iters=24):
     return xt
 
 
+def _player_shot_extras(match_data):
+    """playerId -> dict(npxg, pen, bc_missed, bc_missed_xg) for the match (ported from XLALIGA).
+
+    npxg excludes penalty shots (their xG is the fixed penalty constant, not a finishing
+    signal); pen = penalty goals. bc_missed/bc_missed_xg are BigChance shots that did NOT end
+    in a goal, for forward efficiency: npg / (npxg + bc_missed_xg). Shootout kicks are out."""
+    xg_by_event = match_xg_map(match_data)
+    out = {}
+    for ev in match_data.get("events", []):
+        t = ev.get("type", {})
+        tname = t.get("displayName") if isinstance(t, dict) else None
+        if tname not in SHOT_TYPES or is_shootout(ev):
+            continue
+        pid = ev.get("playerId")
+        if pid is None:
+            continue
+        xg, meta = shot_xg(ev, xg_by_event)
+        rec = out.setdefault(pid, dict(npxg=0.0, pen=0, bc_missed=0, bc_missed_xg=0.0))
+        if meta["penalty"]:
+            rec["pen"] += 1 if tname == "Goal" else 0
+        else:
+            rec["npxg"] += xg
+        if meta["big_chance"] and tname != "Goal":
+            rec["bc_missed"] += 1
+            rec["bc_missed_xg"] += xg
+    return out
+
+
 def _player_shot_xg(match_data):
     """playerId -> summed shot xG for the match."""
     xg_by_event = match_xg_map(match_data)
@@ -370,6 +399,7 @@ def aggregate(match_dir=MATCH_DIR):
     for mid, d in _iter_played(match_dir):
         ex = _match_extras(d)
         shot_xg_map = _player_shot_xg(d)
+        shot_extras = _player_shot_extras(d)
         keeper_extras = _keeper_shot_extras(d, ex, match_xgot_by_event(d))
         prog_map = _progressive_actions(d)
         for pid, pa in prog_map.items():
@@ -384,7 +414,7 @@ def aggregate(match_dir=MATCH_DIR):
         xa_map = player_xa_from_events(d)
         photo_lookup = _fotmob_photo_lookup(d)
         for side in ("home", "away"):
-            team = norm(d[side].get("name", ""))
+            team = team_name(mid, side, d[side].get("name", ""))
             for p in d[side].get("players", []):
                 pid = p.get("playerId")
                 stats = p.get("stats") or {}
@@ -411,6 +441,11 @@ def aggregate(match_dir=MATCH_DIR):
                 rec["yc"] += ex["yellow"].get(pid, 0)
                 rec["rc"] += ex["red"].get(pid, 0)
                 rec["xg"] += shot_xg_map.get(pid, 0.0)
+                sx = shot_extras.get(pid, {})
+                rec["pen"] += sx.get("pen", 0)
+                rec["npxg"] += sx.get("npxg", 0.0)
+                rec["bc_missed"] += sx.get("bc_missed", 0)
+                rec["bc_missed_xg"] += sx.get("bc_missed_xg", 0.0)
                 rec["xa"] += xa_map.get(pid, 0.0)
                 kx = keeper_extras.get(pid)
                 if kx:
@@ -448,6 +483,11 @@ def aggregate(match_dir=MATCH_DIR):
         r["xg"] = round(r["xg"], 2)
         r["xa"] = round(r["xa"], 2)
         r["xg_diff"] = round(r["g"] - r["xg"], 2)
+        r["npg"] = r["g"] - r["pen"]                 # non-penalty goals
+        r["npxg"] = round(r["npxg"], 2)
+        r["bc_missed_xg"] = round(r["bc_missed_xg"], 2)
+        _fwd_denom = r["npxg"] + r["bc_missed_xg"]
+        r["fwd_eff"] = round(r["npg"] / _fwd_denom, 2) if _fwd_denom > 0.05 else None
         r["xa_diff"] = round(r["a"] - r["xa"], 2)   # assists over/under expected
         r["xgi"] = round(r["xg"] + r["xa"], 2)       # xG involvement (xG + xA)
         # Goals prevented: Sigma xGOT faced minus goals actually conceded (own goals
@@ -478,8 +518,9 @@ def per_match_rows(match_dir=MATCH_DIR):
         xa_map = player_xa_from_events(d)
         date = d.get("meta", {}).get("date", "") or mid[:10].replace("_", "-")
         for side in ("home", "away"):
-            team = norm(d[side].get("name", ""))
-            opp = norm(d["away" if side == "home" else "home"].get("name", ""))
+            other = "away" if side == "home" else "home"
+            team = team_name(mid, side, d[side].get("name", ""))
+            opp = team_name(mid, other, d[other].get("name", ""))
             for p in d[side].get("players", []):
                 pid = p.get("playerId")
                 stats = p.get("stats") or {}

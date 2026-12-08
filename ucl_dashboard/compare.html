@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0c0d10" />
+<title>Club comparison · Champions League Dashboard</title>
+<link rel="stylesheet" href="https://rshiri.github.io/assets/brand/brand.css" />
+<script src="https://rshiri.github.io/assets/brand/brand.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="styles.css?v=18df523773" />
+<link rel="stylesheet" href="portfolio-theme.css?v=18df523773" />
+<link rel="stylesheet" href="team.css?v=18df523773" />
+<link rel="stylesheet" href="compare.css?v=18df523773" />
+<script src="portfolio-content.js?v=18df523773"></script>
+</head>
+<body class="ucl">
+<header class="site">
+  <div class="header-inner">
+    <div class="brand">
+      <h1 class="title"><a href="index.html" class="tp-home">Champions<span>League</span></a></h1>
+      <div class="sub" data-he="השוואת מועדונים">Club comparison</div>
+    </div>
+    <div class="header-right">
+      <a class="tp-back" href="index.html#2026-27/teams" id="cmpBack" data-he="→ כל הקבוצות">← All teams</a>
+      <a class="tp-back" href="player_compare.html" id="cmpPlayers" data-he="השוואת שחקנים">Compare players</a>
+      <label class="season-pick"><span data-he="עונה">Season</span> <select id="seasonSel"></select></label>
+    </div>
+  </div>
+</header>
+
+<main class="tp">
+
+  <!-- 1 · rank grid -->
+  <h2 class="tp-h" data-he="1 · מפת דירוגים">1 · Rank grid</h2>
+  <p class="hint" data-he-html="כל תא הוא המקום של הקבוצה במדד מבין כל המועדונים בעונה: <b>כחול</b> = בין הטובות, <b>אדום</b> = בין החלשות. במדדי <b>סגנון</b> אין טוב ורע, ולכן הם באפור: כהה = נמוך, בהיר = גבוה. לחיצה על כותרת ממיינת, ולחיצה על עמודה מציגה אותה ברצועה שמתחת. העכבר על תא מראה את הערך.">
+    Every cell is the club's rank among every club of the season on that metric: <b>blue</b> = near the top, <b>red</b> = near the bottom.
+    <b>Style</b> metrics have no good or bad, so they are grey: dark = low, bright = high. Click a header to sort and to
+    show that metric in the strip below; hover a cell for the value.</p>
+  <div class="card cmp-card"><div class="table-scroll" id="cmpGrid"></div></div>
+
+  <!-- 2 · metric strip -->
+  <h2 class="tp-h" data-he="2 · רצועת מדד">2 · One metric, all clubs</h2>
+  <p class="hint" data-he-html="כל המועדונים בעונה על ציר אחד, לפי הערך האמיתי ולא רק לפי המקום. הקו המקווקו הוא הממוצע של כל המועדונים, כך שרואים כמה רחוק כל קבוצה ממנו. המדדים הם ממוצע למשחק על פני כל המשחקים שנאספו לעומק, כולל נוקאאוט.">
+    Every club of the season on one axis by its actual value, not just its rank. The dashed line is the average of all
+    clubs, so you can see how far each club sits from it. Metrics are per game over every deep-scraped match, knockouts included.</p>
+  <div class="cmp-controls"><label class="season-pick"><span data-he="מדד">Metric</span> <select id="stripSel"></select></label></div>
+  <div class="card cmp-card"><div id="cmpStrip"></div></div>
+
+  <!-- 3 · style map -->
+  <h2 class="tp-h" data-he="3 · מפת סגנונות">3 · Style map</h2>
+  <p class="hint" data-he-html="שני מדדים זה מול זה. הקווים המקווקווים הם הממוצע של כל המועדונים, והם מחלקים את המפה לארבעה סגנונות. בחר תבנית מוכנה או שני צירים משלך.">
+    Two metrics against each other. The dashed lines are the all-club averages and split the map into four styles. Pick a
+    preset or any two axes.</p>
+  <div class="cmp-controls">
+    <div class="seg" role="group" id="mapPresets"></div>
+    <label class="season-pick"><span data-he="ציר X">X axis</span> <select id="mapX"></select></label>
+    <label class="season-pick"><span data-he="ציר Y">Y axis</span> <select id="mapY"></select></label>
+  </div>
+  <div class="card cmp-card"><div id="cmpMap"></div></div>
+
+  <!-- 4 · race -->
+  <h2 class="tp-h" data-he="4 · המרוץ">4 · The race</h2>
+  <p class="hint" data-he-html="המקום בטבלה אחרי כל מחזור, רק בשלב הראשון: טבלת שלב הליגה (מ־2024-25) או מרוץ נפרד לכל בית (עד 2023-24). משחקי נוקאאוט לא נספרים. מעבר עם העכבר על קבוצה מדגיש את הקו שלה.">
+    Table position after every matchday, first phase only: the league-phase table (from 2024-25) or one race per group
+    (to 2023-24). Knockout games never count. Hover a club (or its crest) to pick out its line.</p>
+  <div class="card cmp-card"><div id="cmpRace"></div></div>
+
+  <!-- 5 · club v club -->
+  <h2 class="tp-h" data-he="5 · קבוצה מול קבוצה">5 · Club v club</h2>
+  <p class="hint" data-he-html="שתי קבוצות, כל המדדים. אורך הפס הוא המיקום מבין כל המועדונים (פס מלא = ראשונה), והקבוצה שמדורגת גבוה יותר במדד מודגשת. במדדי <b>סגנון</b> אין מנצחת, הפס רק מראה מי גבוהה יותר.">
+    Two clubs, every metric. Bar length is the rank among all clubs (full bar = first), and the club ranked higher on a metric
+    is highlighted. <b>Style</b> metrics have no winner; the bar only shows who is higher.</p>
+  <div class="cmp-controls">
+    <label class="season-pick"><span data-he="קבוצה א׳">Club A</span> <select id="vsA"></select></label>
+    <label class="season-pick"><span data-he="קבוצה ב׳">Club B</span> <select id="vsB"></select></label>
+  </div>
+  <div class="card cmp-card"><div id="cmpVs"></div></div>
+
+  <!-- 6 · where they win the ball -->
+  <h2 class="tp-h" data-he="6 · איפה זוכים בכדור">6 · Where they win the ball</h2>
+  <p class="hint" data-he-html="כל מגרש הוא קבוצה שתוקפת ימינה, וכל משבצת היא החלק שלה מהחטיפות של הקבוצה (תיקול מוצלח, חטיפה, כדור חוזר, מסירה שנחסמה). במצב <b>מול הממוצע</b>: כחול = זוכה שם בכדור יותר מהממוצע, אפור = פחות. הקו הלבן והמספר בכותרת הם גובה החטיפה הממוצע. מסודר מהבלוק הגבוה לנמוך.">
+    Each pitch is a club attacking to the right; each cell is its share of the club's ball wins (tackles won,
+    interceptions, recoveries, blocked passes). In <b>v average</b> mode, blue = wins the ball there more than average,
+    grey = less. The white line, and the number in the header, is the average height of its ball wins. Ordered from the highest block to the lowest.</p>
+  <div class="cmp-controls"><div class="seg" role="group" id="winMode">
+    <button class="seg-btn active" data-m="rel" data-he="מול הממוצע">V average</button>
+    <button class="seg-btn" data-m="abs" data-he="כמות">Volume</button></div></div>
+  <div class="mini-grid" id="cmpWins"></div>
+
+  <!-- 7 · pass networks -->
+  <h2 class="tp-h" data-he="7 · רשתות מסירה">7 · Pass networks</h2>
+  <p class="hint" data-he-html="ההרכב המשוער של כל קבוצה במיקום הממוצע של כל שחקן. עובי הקו = כמה מסירות מוצלחות עוברות בין שני השחקנים למשחק (בשני הכיוונים, מ־1.5 ומעלה), וגודל העיגול = כמה מסירות השחקן משלים. המספר בכותרת = סך המסירות ברשת למשחק. מסודר לפי הטבלה.">
+    Each club's probable XI at its players' average positions. Line width = completed passes between the two players per
+    game (both directions, 1.5 and up); circle size = how many passes the player completes. The number in the header = all passes in the network per game. Ordered by the table.</p>
+  <div class="mini-grid" id="cmpNets"></div>
+
+  <!-- 8 · form -->
+  <h2 class="tp-h" data-he="8 · כושר: xG לאורך העונה">8 · Form: xG through the season</h2>
+  <p class="hint" data-he-html="ממוצע נע של 5 משחקים: <b style='color:#3b82f6'>xG שהקבוצה יצרה</b> מול <b style='color:#ff2a4d'>xG שהיא אפשרה</b>. כשהכחול מעל האדום, הקבוצה שולטת במשחקים. הפסים הקטנים בתחתית הם התוצאות: כחול = ניצחון, אפור = תיקו, אדום = הפסד. המספר בכותרת = הפרש ה־xG בחמשת המשחקים האחרונים.">
+    Five-game rolling average: <b style="color:#3b82f6">xG created</b> against <b style="color:#ff2a4d">xG allowed</b>.
+    Blue above red means the club is on top in its games. The ticks at the bottom are results: blue = win,
+    grey = draw, red = loss. The number in the header = xG difference over the last five games.</p>
+  <div class="mini-grid" id="cmpForm"></div>
+
+  <!-- 9 · game state -->
+  <h2 class="tp-h" data-he="9 · איך הן משחקות לפי מצב המשחק">9 · How they play by game state</h2>
+  <p class="hint" data-he-html="xG ל־90 דקות כשהקבוצה מובילה, בתיקו ובפיגור: <b style='color:#3b82f6'>ימינה</b> = xG שיצרה, <b style='color:#ff2a4d'>שמאלה</b> = xG שאפשרה, והמספר הוא ההפרש. האחוז הוא חלק הזמן במצב הזה. כך רואים מי ממשיכה לתקוף כשהיא מובילה, ומי נסוגה ומזמינה לחץ. מצב עם פחות מ־30 דקות נשאר ריק.">
+    xG per 90 minutes while leading, level and trailing: <b style="color:#3b82f6">right</b> = xG created,
+    <b style="color:#ff2a4d">left</b> = xG allowed, and the number is the difference. The percentage is the share of time
+    in that state. It shows who keeps attacking with a lead and who sits back and invites pressure. A state with under
+    30 minutes stays empty.</p>
+  <div class="card cmp-card"><div id="cmpState" class="gs-chart"></div></div>
+
+  <!-- 10 · where they lose the ball -->
+  <h2 class="tp-h" data-he="10 · איפה מאבדים את הכדור">10 · Where they lose the ball</h2>
+  <p class="hint" data-he-html="אותו מגרש כמו בחטיפות, הפעם לאיבודים במשחק פתוח (מסירה שנכשלה, נלקח ממנו הכדור, דריבל שנכשל, נגיעה רעה). במצב <b>מול הממוצע</b>: אדום = מאבדת שם יותר מהממוצע. הקו הלבן תוחם את השליש של הקבוצה, איבוד שם הוא הכי מסוכן. מסודר מהקבוצה שמאבדת הכי מעט בשליש שלה.">
+    Same pitches as the ball wins, now for open-play losses (failed pass, dispossessed, failed take-on, bad touch). In
+    <b>v average</b> mode, red = loses it there more than average. The white line marks the club's own third, where a loss
+    hurts most. Ordered from the fewest losses in the own third.</p>
+  <div class="cmp-controls"><div class="seg" role="group" id="lossMode">
+    <button class="seg-btn active" data-m="rel" data-he="מול הממוצע">V average</button>
+    <button class="seg-btn" data-m="abs" data-he="כמות">Volume</button></div></div>
+  <div class="mini-grid" id="cmpLosses"></div>
+
+  <!-- 11 · pass sonar -->
+  <h2 class="tp-h" data-he="11 · סונאר מסירות">11 · Pass sonar</h2>
+  <p class="hint" data-he-html="לאן הקבוצה מוסרת: כל פלח הוא כיוון (למעלה = לעבר שער היריבה), האורך הוא חלק המסירות בכיוון הזה, והצבע הוא האורך הממוצע שלהן: <b style='color:#9fd0ff'>תכלת</b> = קצרות, <b style='color:#3b82f6'>כחול כהה</b> = ארוכות. רק משחק פתוח. המספר בכותרת = אחוז המסירות קדימה.">
+    Where a club passes: each wedge is a direction (up = towards the opponent's goal), its length is the share of passes
+    that way and its colour their average length: <b style="color:#9fd0ff">pale blue</b> = short, <b style="color:#3b82f6">deep blue</b>
+    = long. Open play only. The number in the header = share of passes played forward.</p>
+  <div class="mini-grid sonar-grid" id="cmpSonar"></div>
+
+  <!-- 12 · goal dependence -->
+  <h2 class="tp-h" data-he="12 · תלות בכובשים">12 · Who scores the goals</h2>
+  <p class="hint" data-he-html="השערים של כל קבוצה לפי כובש (בלי שערים עצמיים של היריבה): ארבעת הכובשים המובילים בצבעים, השאר באפור. מסודר מהקבוצה הכי תלויה בכובש אחד.">
+    Each club's goals by scorer (opponents' own goals left out): the top four scorers in colour, the rest in grey.
+    Ordered from the club that leans most on one scorer.</p>
+  <div class="card cmp-card"><div id="cmpDepend"></div></div>
+
+  <!-- 13 · set pieces -->
+  <h2 class="tp-h" data-he="13 · מצבים נייחים">13 · Set pieces</h2>
+  <p class="hint" data-he-html="כמה xG כל קבוצה מייצרת ממצבים נייחים (קרנות, בעיטות חופשיות) וכמה היא מאפשרת, למשחק. הפס הימני = בעד, השמאלי = נגד.">
+    How much xG each club creates from set pieces (corners, free kicks) and how much it allows, per game. Right bar = for, left bar = against.</p>
+  <div class="card cmp-card"><div id="cmpSet"></div></div>
+
+  <!-- 14 · home v away -->
+  <h2 class="tp-h" data-he="14 · בית מול חוץ">14 · Home v away</h2>
+  <p class="hint" data-he-html="נקודות למשחק בבית ובחוץ, רק בשלב הליגה או הבתים: בנוקאאוט משחקים על הסכום של שני משחקים, והגמר במגרש ניטרלי. קו ארוך = קבוצה שתלויה במגרש הביתי שלה. במדגם של 3-4 משחקים בכל צד, פער קטן הוא רעש.">
+    Points per game at home and away, league or group phase only: knockout legs are played for the aggregate and the final
+    is on neutral ground, so they are left out. A long line = a club that leans on its home ground. With 3-4 games on
+    each side, a small gap is noise.</p>
+  <div class="card cmp-card"><div id="cmpHome"></div></div>
+</main>
+<div id="tooltip" class="tooltip"></div>
+<footer class="site-foot"><span id="footNote"></span></footer>
+
+<script src="data/index.js?v=ab6a9efba4"></script>
+<script src="compare.js?v=18df523773"></script>
+</body>
+</html>
