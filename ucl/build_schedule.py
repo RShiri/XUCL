@@ -184,9 +184,12 @@ def _fetch_json(url: str, retries: int = 3) -> "dict | None":
         except Exception as exc:
             if attempt == retries:
                 print(f"  ! {url.split('?')[-1]} failed after {retries} tries: {exc}")
-                return None
+                break
             time.sleep(1.5 * attempt)
-    return None
+    # FotMob's API answers 401 without a signed x-mas header (since 30 Nov 2026); its public
+    # pages still embed the same payload, so read that instead (see fotmob_pages.py).
+    from fotmob_pages import fetch_via_page
+    return fetch_via_page(url)
 
 
 def _looks_like_match(obj) -> bool:

@@ -71,3 +71,21 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 6106389,2026-11-04,league,Fortuna Arena,Slavia Prague,Arsenal,1,2,2.11,1.49,0
 6106416,2026-11-04,league,Stade Bollaert-Delelis,Lens,Como,1,9,0.98,4.18,0
 6106420,2026-11-04,league,Lyse Arena,Viking,Sabah FK,4,1,2.59,1.59,0
+6106317,2026-11-24,league,Aspmyra Stadion,Bodø/Glimt,LASK,1,0,1.22,0.33,0
+6106339,2026-11-24,league,RAMS Park,Galatasaray,Aston Villa,1,0,0.49,0.59,0
+6106243,2026-11-24,league,Estadio Bernabéu,Real Madrid,PSV Eindhoven,5,1,4.89,1.75,0
+6106256,2026-11-24,league,Etihad Stadium,Manchester City,Napoli,2,2,1.34,0.71,0
+6106259,2026-11-24,league,Emirates Stadium,Arsenal,Borussia Dortmund,1,1,2.83,1.15,0
+6106307,2026-11-24,league,Stadion Feijenoord,Feyenoord,FC Porto,0,1,1.07,0.85,0
+6106325,2026-11-24,league,Red Bull Arena,RB Leipzig,Lens,3,1,1.86,1.05,0
+6106394,2026-11-24,league,Štadión Tehelné pole,Slovan Bratislava,Real Betis,0,2,0.65,1.56,0
+6106412,2026-11-24,league,Stadio Giuseppe Sinigaglia,Como,AEK Athens,1,0,1.83,0.54,0
+6106391,2026-11-25,league,Fortuna Arena,Slavia Prague,Villarreal,0,1,0.97,1.05,0
+6106421,2026-11-25,league,Bakı Olimpiya Stadionu,Sabah FK,Barcelona,1,4,1.14,4.13,0
+6106235,2026-11-25,league,Parc des Princes,Paris Saint-Germain,Roma,2,2,1.73,2.65,0
+6106253,2026-11-25,league,Stadio Giuseppe Meazza,Inter,VfB Stuttgart,2,0,2.57,1.06,0
+6106269,2026-11-25,league,Riyadh Air Metropolitano,Atlético Madrid,Viking,2,0,1.92,0.46,0
+6106279,2026-11-25,league,Estádio José Alvalade,Sporting CP,Manchester United,2,2,2.52,1.08,0
+6106294,2026-11-25,league,Jan Breydelstadion,Club Brugge,Liverpool,0,3,1.23,2.18,0
+6106310,2026-11-25,league,Decathlon Arena - Stade Pierre-Mauroy,Lille,Bayern München,2,1,1.94,0.95,0
+6106336,2026-11-25,league,Stamford Bridge,Shakhtar Donetsk,Fenerbahçe,0,1,0.6,1.75,0
