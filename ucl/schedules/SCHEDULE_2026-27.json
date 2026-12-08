@@ -3,7 +3,7 @@
   "competition": "Champions League",
   "format": "league",
   "fotmob_league_id": "42",
-  "generated_utc": "2026-12-08T18:10:16.408912+00:00",
+  "generated_utc": "2026-12-08T18:34:05.810520+00:00",
   "matches": [
     {
       "fotmob_id": 6106295,
@@ -1366,7 +1366,7 @@
       "away_id": "951893",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false,
       "stage": "league"
     },
@@ -1381,7 +1381,7 @@
       "away_id": "10235",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false,
       "stage": "league"
     },

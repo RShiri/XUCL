@@ -3,7 +3,7 @@
  "stat": "Distance per match",
  "unit": "km/match",
  "source": "https://data.fotmob.com/stats/42/season/47760/phys_tdc_team.json",
- "fetched_utc": "2026-12-08T18:10:22+00:00",
+ "fetched_utc": "2026-12-08T18:34:11+00:00",
  "teams": [
   {
    "team": "Bodø/Glimt",
