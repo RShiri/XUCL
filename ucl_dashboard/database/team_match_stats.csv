@@ -179,3 +179,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 6106310,2026-11-25,Bayern München,Lille,away,1,2,65,13,11,748,91,2,1,2,11,33,0.95
 6106336,2026-11-25,Shakhtar Donetsk,Fenerbahçe,home,0,1,54,8,3,483,89,1,1,4,12,50,0.6
 6106336,2026-11-25,Fenerbahçe,Shakhtar Donetsk,away,1,0,46,13,7,392,85,2,1,2,14,50,1.75
+6106329,2026-12-08,Villarreal,Sabah FK,home,4,2,60,25,18,577,90,10,8,4,12,56,4.89
+6106329,2026-12-08,Sabah FK,Villarreal,away,2,4,40,14,9,373,83,4,3,6,11,44,1.32
+6106419,2026-12-08,Viking,Feyenoord,home,3,2,42,22,13,394,83,5,2,3,15,50,2.67
+6106419,2026-12-08,Feyenoord,Viking,away,2,3,58,21,14,537,88,4,2,5,14,50,2.06

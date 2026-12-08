@@ -13,25 +13,25 @@ position,team,played,won,drawn,lost,gf,ga,gd,points
 12,Inter,5,3,0,2,10,6,4,9
 13,Club Brugge,5,3,0,2,11,10,1,9
 14,Galatasaray,5,3,0,2,9,9,0,9
-15,Bayern München,5,2,2,1,13,7,6,8
-16,Fenerbahçe,5,2,2,1,7,11,-4,8
-17,VfB Stuttgart,5,2,1,2,7,6,1,7
-18,Atlético Madrid,5,2,1,2,6,5,1,7
-19,Manchester United,5,2,1,2,10,10,0,7
-20,Bodø/Glimt,5,2,1,2,5,9,-4,7
-21,LASK,5,2,0,3,10,10,0,6
-22,FC Porto,5,2,0,3,7,7,0,6
-23,RB Leipzig,5,2,0,3,8,12,-4,6
-24,Villarreal,5,2,0,3,9,14,-5,6
-25,Roma,5,1,2,2,12,10,2,5
-26,Shakhtar Donetsk,5,1,1,3,4,5,-1,4
-27,Viking,5,1,1,3,9,12,-3,4
+15,Villarreal,6,3,0,3,13,16,-3,9
+16,Bayern München,5,2,2,1,13,7,6,8
+17,Fenerbahçe,5,2,2,1,7,11,-4,8
+18,VfB Stuttgart,5,2,1,2,7,6,1,7
+19,Atlético Madrid,5,2,1,2,6,5,1,7
+20,Manchester United,5,2,1,2,10,10,0,7
+21,Viking,6,2,1,3,12,14,-2,7
+22,Bodø/Glimt,5,2,1,2,5,9,-4,7
+23,LASK,5,2,0,3,10,10,0,6
+24,FC Porto,5,2,0,3,7,7,0,6
+25,RB Leipzig,5,2,0,3,8,12,-4,6
+26,Roma,5,1,2,2,12,10,2,5
+27,Shakhtar Donetsk,5,1,1,3,4,5,-1,4
 28,Napoli,5,1,1,3,8,13,-5,4
 29,Lille,5,1,1,3,6,11,-5,4
 30,PSV Eindhoven,5,1,1,3,4,9,-5,4
 31,AEK Athens,5,1,0,4,5,12,-7,3
-32,Feyenoord,5,1,0,4,4,12,-8,3
-33,Sabah FK,5,1,0,4,5,14,-9,3
+32,Feyenoord,6,1,0,5,6,15,-9,3
+33,Sabah FK,6,1,0,5,7,18,-11,3
 34,Lens,5,1,0,4,5,19,-14,3
 35,Slavia Prague,5,0,1,4,5,10,-5,1
 36,Slovan Bratislava,5,0,0,5,1,19,-18,0

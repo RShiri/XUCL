@@ -3,7 +3,7 @@
  "stat": "Distance per match",
  "unit": "km/match",
  "source": "https://data.fotmob.com/stats/42/season/47760/phys_tdc_team.json",
- "fetched_utc": "2026-12-08T18:34:11+00:00",
+ "fetched_utc": "2026-12-08T20:48:13+00:00",
  "teams": [
   {
    "team": "Bodø/Glimt",
@@ -15,7 +15,7 @@
    "team": "Club Brugge",
    "team_id": "8342",
    "km": 122.83,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "LASK",
@@ -63,25 +63,25 @@
    "team": "Bayern München",
    "team_id": "9823",
    "km": 120.01,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Paris Saint-Germain",
    "team_id": "9847",
    "km": 120.0,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Slavia Prague",
    "team_id": "7787",
    "km": 119.93,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "RB Leipzig",
    "team_id": "178475",
    "km": 119.7,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "PSV Eindhoven",
@@ -117,19 +117,19 @@
    "team": "Barcelona",
    "team_id": "8634",
    "km": 118.6,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Sporting CP",
    "team_id": "9768",
    "km": 118.33,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Napoli",
    "team_id": "9875",
    "km": 118.1,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "VfB Stuttgart",
@@ -159,13 +159,13 @@
    "team": "Manchester City",
    "team_id": "8456",
    "km": 117.21,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Manchester United",
    "team_id": "10260",
    "km": 117.2,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Como",
@@ -177,25 +177,25 @@
    "team": "AEK Athens",
    "team_id": "8563",
    "km": 116.77,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Aston Villa",
    "team_id": "10252",
    "km": 114.92,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Roma",
    "team_id": "8686",
    "km": 114.32,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Galatasaray",
    "team_id": "8637",
    "km": 113.97,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Liverpool",

@@ -89,3 +89,5 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 6106294,2026-11-25,league,Jan Breydelstadion,Club Brugge,Liverpool,0,3,1.23,2.18,0
 6106310,2026-11-25,league,Decathlon Arena - Stade Pierre-Mauroy,Lille,Bayern München,2,1,1.94,0.95,0
 6106336,2026-11-25,league,Stamford Bridge,Shakhtar Donetsk,Fenerbahçe,0,1,0.6,1.75,0
+6106329,2026-12-08,league,Estadio de la Cerámica,Villarreal,Sabah FK,4,2,4.89,1.32,0
+6106419,2026-12-08,league,Lyse Arena,Viking,Feyenoord,3,2,2.67,2.06,0
