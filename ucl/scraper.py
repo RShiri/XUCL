@@ -1022,82 +1022,60 @@ def _mark_uc_broken(exc: Exception) -> None:
                  "for the rest of this run", str(exc).splitlines()[0][:120])
 
 
-def whoscored_fetch_match(ws_url: str, timeout: int = 30) -> dict | None:
-    """
-    Open a WhoScored match URL with Selenium, extract matchCentreData JSON.
-    Returns the parsed dict or None on failure.
-    """
-    driver = None
-    try:
-        if _uc_is_broken():
-            raise RuntimeError("undetected-chromedriver already known broken this run")
-        import undetected_chromedriver as uc
-        options = uc.ChromeOptions()
-        if os.environ.get("UCL_VISIBLE") != "1":
-            options.add_argument("--headless=new")
-        options.add_argument("--no-sandbox")
-        options.add_argument("--disable-dev-shm-usage")
-        options.add_argument("--window-size=1920,1080")
-        driver = uc.Chrome(options=options)
-    except Exception as _uc_exc:
-        # undetected-chromedriver breaks on Chrome version bumps (ImportError OR
-        # SessionNotCreatedException); plain Selenium + Selenium Manager is the robust
-        # fallback and clears WhoScored's Cloudflare fine in practice.
-        _mark_uc_broken(_uc_exc)
-        from selenium import webdriver
-        from selenium.webdriver.chrome.options import Options
-        options = Options()
-        if os.environ.get("UCL_VISIBLE") != "1":
-            options.add_argument("--headless=new")
-        options.add_argument("--no-sandbox")
-        options.add_argument("--disable-dev-shm-usage")
-        options.add_argument("--window-size=1920,1080")
-        options.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36")
-        driver = webdriver.Chrome(options=options)
+def _ws():
+    """The shared, polite WhoScored session (ws_session.py next to this file)."""
+    import importlib
+    return importlib.import_module(Path(__file__).resolve().parent.name + ".ws_session")
 
-    log.info("WhoScored: loading %s …", ws_url)
-    try:
-        driver.get(ws_url)
-        time.sleep(timeout)
 
-        html   = driver.page_source
-        marker = "matchCentreData:"
-        idx    = html.find(marker)
-        if idx == -1:
-            log.warning("WhoScored: matchCentreData not found in page source.")
-            return None
-
-        snippet = html[idx + len(marker):].strip()
-
-        # Extract JSON by matching braces
-        if "matchCentreEventTypeJson" in snippet:
-            json_str = snippet.split("matchCentreEventTypeJson")[0].strip().rstrip(",")
-        else:
-            # Fallback: count braces
-            depth, end = 0, 0
-            for i, ch in enumerate(snippet):
-                if ch == "{":
-                    depth += 1
-                elif ch == "}":
-                    depth -= 1
-                    if depth == 0:
-                        end = i + 1
-                        break
-            json_str = snippet[:end]
-
-        data = json.loads(json_str)
-        log.info("WhoScored: parsed %d events.", len(data.get("events", [])))
-        return data
-
-    except Exception as exc:
-        log.error("WhoScored scrape error: %s", exc)
+def _parse_match_centre(html: str) -> dict | None:
+    marker = "matchCentreData:"
+    idx = html.find(marker)
+    if idx == -1:
         return None
-    finally:
+    snippet = html[idx + len(marker):].strip()
+    if "matchCentreEventTypeJson" in snippet:
+        json_str = snippet.split("matchCentreEventTypeJson")[0].strip().rstrip(",")
+    else:
+        depth, end = 0, 0
+        for i, ch in enumerate(snippet):
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    end = i + 1
+                    break
+        json_str = snippet[:end]
+    return json.loads(json_str)
+
+
+def whoscored_fetch_match(ws_url: str, timeout: int = 40) -> dict | None:
+    """Load one WhoScored match page in the shared session and return its matchCentreData.
+
+    One page load per match on a reused Chrome (ws_session.py): no new browser per match, a random
+    pause first, and nothing at all while WhoScored is cooling down after a Cloudflare page or the
+    run/day budget is spent -- the caller then saves the match from FotMob alone."""
+    W = _ws()
+    for attempt in (1, 2):
         try:
-            driver.quit()
-        except Exception:
-            pass
+            log.info("WhoScored: loading %s (attempt %d/2)", ws_url, attempt)
+            W.get(ws_url, match_page=True, settle=3)
+            html = W.wait_for("matchCentreData:", timeout=timeout)
+            data = _parse_match_centre(html)
+            if data is None:
+                log.warning("WhoScored: matchCentreData not on the page (no event data yet?)")
+                return None
+            log.info("WhoScored: parsed %d events.", len(data.get("events", [])))
+            return data
+        except W.Unavailable as exc:
+            log.info("WhoScored skipped: %s", exc)
+            return None
+        except Exception as exc:
+            log.warning("WhoScored fetch failed (%s)%s", str(exc).splitlines()[0][:160],
+                        " -- reopening Chrome" if attempt == 1 else "")
+            W.close()
+    return None
 
 
 # WhoScored uses different names for some teams; map to the slug fragment they use.
@@ -1127,23 +1105,62 @@ def _ws_slug_key(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", lower).strip("-")
 
 
+def _ws_cache_path() -> Path:
+    return Path(__file__).parent / "whoscored_ids.json"
+
+
+def _ws_league_prefix() -> str:
+    base = UCL_WS_BASES[0] if UCL_WS_BASES else ""
+    return base.rstrip("/").rsplit("/", 1)[-1].lower() + "-"
+
+
+def _ws_cache_add(hrefs) -> int:
+    """Remember every match link seen on a fixtures page: id -> slug (one calendar scan then
+    serves every match of those weeks, without loading the page again)."""
+    p = _ws_cache_path()
+    try:
+        cache = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    except Exception:
+        cache = {}
+    added = 0
+    for href in hrefs:
+        m = re.search(r"/matches/(\d+)/(?:live|show|preview|matchreport)/([^/?#]+)", href or "", re.I)
+        if m and m.group(1) not in cache:
+            cache[m.group(1)] = {"slug": m.group(2).lower()}
+            added += 1
+    if added:
+        p.write_text(json.dumps(cache, indent=1, sort_keys=True), encoding="utf-8")
+    return added
+
+
 def _ws_cache_lookup(home_name: str, away_name: str) -> int | None:
-    """Check whoscored_ids.json for a pre-known match ID."""
-    cache_path = Path(__file__).parent / "whoscored_ids.json"
-    if not cache_path.exists():
+    """The newest cached WhoScored id whose slug has the home club BEFORE the away club
+    (so the reverse fixture never matches); newest = this season's."""
+    p = _ws_cache_path()
+    if not p.exists():
         return None
     try:
-        cache = json.loads(cache_path.read_text(encoding="utf-8"))
-        h_key = _ws_slug_key(home_name)
-        a_key = _ws_slug_key(away_name)
-        for ws_id, entry in cache.items():
-            slug = entry.get("slug", "")
-            if h_key in slug and a_key in slug:
-                log.info("WhoScored: cache hit — ID %s for %s vs %s", ws_id, home_name, away_name)
-                return int(ws_id)
+        cache = json.loads(p.read_text(encoding="utf-8"))
     except Exception as exc:
-        log.warning("WhoScored: cache lookup error: %s", exc)
-    return None
+        log.warning("WhoScored: cache read error: %s", exc)
+        return None
+    pre = re.sub(r"[^a-z0-9]", "", _ws_league_prefix())
+    h_keys, a_keys = _ws_team_keys(home_name), _ws_team_keys(away_name)
+    best = None
+    for ws_id, entry in cache.items():
+        s = re.sub(r"[^a-z0-9]", "", (entry.get("slug") or "").lower())
+        s = re.sub(r"^" + pre + r"(\d{4})?(\d{4})?", "", s) if pre else s
+        for hk in h_keys:
+            i = s.find(hk)
+            if i < 0:
+                continue
+            if any(s.find(ak, i + len(hk)) >= 0 for ak in a_keys):
+                if best is None or int(ws_id) > best:
+                    best = int(ws_id)
+                break
+    if best:
+        log.info("WhoScored: cache hit -- ID %s for %s vs %s", best, home_name, away_name)
+    return best
 
 
 def _build_whoscored_url(home_name: str, away_name: str, ws_match_id: int | None) -> str | None:
@@ -1168,107 +1185,39 @@ def _build_whoscored_url(home_name: str, away_name: str, ws_match_id: int | None
 
 
 def whoscored_search_match_id(home_name: str, away_name: str) -> int | None:
-    """Return WhoScored match ID: cache first, then live competition page search."""
+    """WhoScored match id: the id cache first; otherwise ONE load of the competition's main page per
+    run (it lists ~70 recent and upcoming matches), remembering every match link on it. No calendar
+    paging: clicking back week by week was the heaviest traffic we sent and crashed Chrome tabs.
+    A match not found this way is saved from FotMob alone for now."""
     cached = _ws_cache_lookup(home_name, away_name)
     if cached:
         return cached
-
-    driver = None
+    global _WS_LIST_LOADED
+    if globals().get("_WS_LIST_LOADED"):
+        log.info("WhoScored: %s vs %s not in the competition's match list", home_name, away_name)
+        return None
+    W = _ws()
     try:
-        if _uc_is_broken():
-            raise RuntimeError("undetected-chromedriver already known broken this run")
-        import undetected_chromedriver as uc
-        options = uc.ChromeOptions()
-        if os.environ.get("UCL_VISIBLE") != "1":
-            options.add_argument("--headless=new")
-        options.add_argument("--no-sandbox")
-        options.add_argument("--disable-dev-shm-usage")
-        driver = uc.Chrome(options=options)
-    except Exception as _uc_exc:
-        _mark_uc_broken(_uc_exc)
-        from selenium import webdriver
-        from selenium.webdriver.chrome.options import Options
-        options = Options()
-        if os.environ.get("UCL_VISIBLE") != "1":
-            options.add_argument("--headless=new")
-        options.add_argument("--no-sandbox")
-        options.add_argument("--disable-dev-shm-usage")
-        options.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36")
-        driver = webdriver.Chrome(options=options)
-
-    log.info("WhoScored: searching for %s vs %s …", home_name, away_name)
-    try:
-        h_key = re.sub(r"[^a-z0-9]", "", home_name.lower())
-        a_key = re.sub(r"[^a-z0-9]", "", away_name.lower())
-        # WhoScored's tournament page is a WEEKLY calendar: it opens on the current week, so
-        # a match from an earlier matchday is only reachable by paging back with
-        # '#dayChangeBtn-prev'. Without this, any match older than a week came back
-        # "not found" and was saved FotMob-only (2026-10-13: 13 of 14 catch-up matches).
-        # Same approach as XLALIGA's scraper and scrape_whoscored.harvest_ids().
-        from selenium.webdriver.common.by import By
-        weeks_scanned = 0
         for base in UCL_WS_BASES:
-            try:
-                driver.get(base)
-            except Exception as exc:
-                log.warning("WhoScored: failed to load %s (%s)", base, exc)
-                continue
-            time.sleep(14)
-            stage = re.search(r"/Stages/(\d+)/", base)
-            log.info("WhoScored: scanning stage %s …", stage.group(1) if stage else base)
-            for week in range(41):  # 38 matchdays + a little slack
-                weeks_scanned += 1
-                # The page can still be hydrating right after a load or a calendar click:
-                # re-read a few times before deciding this week's list is empty.
-                links = []
-                for _ in range(6):
-                    links = driver.find_elements("css selector", "a[href*='/matches/']")
-                    if links:
-                        break
-                    time.sleep(3)
-                for el in links:
-                    href = el.get_attribute("href") or ""
-                    combined = re.sub(r"[^a-z0-9]", "", href.lower())
-                    if h_key in combined and a_key in combined:
-                        m = re.search(r"/matches/(\d+)/", href)
-                        if m:
-                            mid = int(m.group(1))
-                            log.info("WhoScored: found match ID %d (%d week(s) back)", mid, week)
-                            return mid
-                clicked = False
-                for sel in ("#dayChangeBtn-prev", "button.Calendar-module_dayChangeBtn__sEvC8",
-                            "[id='dayChangeBtn-prev']", "a.previous"):
-                    try:
-                        for btn in driver.find_elements(By.CSS_SELECTOR, sel):
-                            if btn.is_displayed():
-                                driver.execute_script("arguments[0].click();", btn)
-                                clicked = True
-                                break
-                    except Exception:
-                        continue
-                    if clicked:
-                        break
-                if not clicked:
-                    if week == 0:
-                        src = driver.page_source or ""
-                        blocked = any(k in src for k in ("Just a moment", "cf-browser-verification",
-                                                         "Attention Required"))
-                        log.warning("WhoScored: no calendar control on %s (%d match link(s), %d bytes%s)",
-                                    base, len(links), len(src), ", looks Cloudflare-blocked" if blocked else "")
-                    break  # start of the season (or no calendar) — try the next base
-                time.sleep(5)
-        log.warning("WhoScored: match ID not found for %s vs %s (scanned %d week(s))",
-                    home_name, away_name, weeks_scanned)
+            html = W.get(base, settle=6)
+            _WS_LIST_LOADED = True
+            _ws_cache_add(re.findall(r"/[Mm]atches/\d+/[A-Za-z]+/[a-z0-9-]+", html))
+            if _ws_cache_lookup(home_name, away_name):
+                break
+        hit = _ws_cache_lookup(home_name, away_name)
+        if hit:
+            log.info("WhoScored: found match ID %d", hit)
+        else:
+            log.warning("WhoScored: match ID not found for %s vs %s (not in the competition's match list)",
+                        home_name, away_name)
+        return hit
+    except W.Unavailable as exc:
+        log.info("WhoScored skipped: %s", exc)
         return None
     except Exception as exc:
-        log.error("WhoScored search error: %s", exc)
+        log.error("WhoScored search error: %s", str(exc).splitlines()[0][:200])
+        W.close()
         return None
-    finally:
-        try:
-            driver.quit()
-        except Exception:
-            pass
 
 
 # ══════════════════════════════════════════════════════════════════════════

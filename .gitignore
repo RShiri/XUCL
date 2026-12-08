@@ -32,3 +32,6 @@ ucl/matches/20*/*.json
 # Scratch id lists written by the resilient scraper (harvest cache / gap-fill candidates)
 ucl/matches/**/_*.txt
 ucl_dashboard/matches_detail/.calibrated
+
+# WhoScored id cache (machine-local)
+ucl/whoscored_ids.json
