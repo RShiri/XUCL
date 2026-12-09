@@ -82,7 +82,18 @@ def match_xg_map(match_data):
     within a match (~15% of UCL matches have two shots sharing one), so an eventId-keyed
     dict would hand colliding shots each other's xG. Every caller builds this map and
     iterates shots from the SAME match_data, so the id(ev) identities line up."""
-    return _XG.match_xg_by_id(match_data, league=_LEAGUE)
+    out = _XG.match_xg_by_id(match_data, league=_LEAGUE)
+    # A shot saved from FotMob alone (no WhoScored stream) has no assisting pass, big-chance
+    # flag or other context, so our model reads it as a much weaker chance (UCL 26/27, 34
+    # FotMob-only matches: 64.8 xG against 102 goals; FotMob's own 109.6). Use FotMob's own
+    # xG for that shot instead; WhoScored shots keep ours. Ported from XLALIGA (a5a6003).
+    for ev in match_data.get("events") or []:
+        if id(ev) not in out or ev.get("_source") != "fotmob":
+            continue
+        fm = ev.get("_fotmob") or {}
+        if fm.get("expectedGoals") is not None:
+            out[id(ev)] = round(float(fm["expectedGoals"]), 4)
+    return out
 
 
 def match_xgot_by_event(match_data):

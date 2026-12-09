@@ -35,66 +35,66 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 6106315,2026-10-14,league,,Bodø/Glimt,Borussia Dortmund,1,0,1.14,0.61,1
 6106337,2026-10-14,league,,Shakhtar Donetsk,AEK Athens,3,1,1.35,1.68,1
 6106396,2026-10-14,league,,Slovan Bratislava,VfB Stuttgart,0,3,0.87,1.93,1
-6106333,2026-10-20,league,Chobani Stadyumu Fenerbahçe Şükrü Saracoğlu Spor Kompleksi,Fenerbahçe,Slavia Prague,2,2,1.07,1.48,0
-6106422,2026-10-20,league,Bakı Olimpiya Stadionu,Sabah FK,Borussia Dortmund,1,2,1.49,3.73,0
-6106234,2026-10-20,league,Parc des Princes,Paris Saint-Germain,Barcelona,4,2,3.7,2.23,0
-6106248,2026-10-20,league,Anfield,Liverpool,Villarreal,4,3,2.37,1.61,0
-6106257,2026-10-20,league,Etihad Stadium,Manchester City,AEK Athens,5,1,2.74,1.17,0
-6106277,2026-10-20,league,Stadio Olimpico,Roma,Slovan Bratislava,4,0,3.14,0.02,0
-6106287,2026-10-20,league,Estádio Do Dragão,FC Porto,PSV Eindhoven,0,1,1.42,1.91,0
-6106320,2026-10-20,league,Stadio Diego Armando Maradona,Napoli,Bodø/Glimt,4,3,1.53,2.67,0
-6106397,2026-10-20,league,MHPArena,VfB Stuttgart,Atlético Madrid,1,1,1.59,0.9,0
-6106312,2026-10-21,league,Decathlon Arena - Stade Pierre-Mauroy,Lille,Galatasaray,2,4,2.07,1.39,0
-6106410,2026-10-21,league,Stadio Giuseppe Sinigaglia,Como,Manchester United,4,1,2.11,0.99,0
-6106238,2026-10-21,league,Allianz Arena,Bayern München,Arsenal,2,2,2.33,1.69,0
-6106244,2026-10-21,league,Estadio Bernabéu,Real Madrid,RB Leipzig,4,1,3.09,1.49,0
-6106252,2026-10-21,league,Stadio Giuseppe Meazza,Inter,Shakhtar Donetsk,1,0,1.05,0.6,0
-6106281,2026-10-21,league,Estádio José Alvalade,Sporting CP,LASK,2,3,3.24,1.12,0
-6106285,2026-10-21,league,Villa Park,Aston Villa,Viking,3,1,2.7,0.74,0
-6106297,2026-10-21,league,Jan Breydelstadion,Club Brugge,Lens,3,0,2.6,2.03,0
-6106300,2026-10-21,league,Estadio La Cartuja de Sevilla,Real Betis,Feyenoord,1,0,2.14,0.78,0
-6106335,2026-11-03,league,Stamford Bridge,Shakhtar Donetsk,Sporting CP,0,1,1.6,1.52,0
-6106341,2026-11-03,league,RAMS Park,Galatasaray,VfB Stuttgart,2,0,0.98,2.2,0
-6106263,2026-11-03,league,Spotify Camp Nou,Barcelona,Aston Villa,3,0,1.86,0.71,0
-6106266,2026-11-03,league,Riyadh Air Metropolitano,Atlético Madrid,Bayern München,0,2,1.02,1.91,0
-6106291,2026-11-03,league,Old Trafford,Manchester United,Roma,3,2,2.7,1.6,0
-6106306,2026-11-03,league,Stadion Feijenoord,Feyenoord,Inter,0,3,0.73,1.19,0
-6106316,2026-11-03,league,Aspmyra Stadion,Bodø/Glimt,Lille,0,0,0.65,0.59,0
-6106326,2026-11-03,league,Estadio de la Cerámica,Villarreal,Paris Saint-Germain,0,6,0.7,2.37,0
-6106408,2026-11-03,league,Raiffeisen Arena,LASK,Slovan Bratislava,4,0,4.45,0.47,0
-6106330,2026-11-04,league,Chobani Stadyumu Fenerbahçe Şükrü Saracoğlu Spor Kompleksi,Fenerbahçe,Liverpool,3,2,1.78,1.82,0
-6106401,2026-11-04,league,ALLWYN Arena,AEK Athens,Real Madrid,2,3,0.78,3.39,0
-6106271,2026-11-04,league,SIGNAL IDUNA PARK,Borussia Dortmund,Real Betis,2,1,2.5,0.75,0
-6106288,2026-11-04,league,Estádio Do Dragão,FC Porto,Napoli,4,1,3.13,1.42,0
-6106303,2026-11-04,league,Philips Stadion,PSV Eindhoven,Club Brugge,1,2,2.66,1.69,0
-6106322,2026-11-04,league,Red Bull Arena,RB Leipzig,Manchester City,2,3,0.87,2.2,0
-6106389,2026-11-04,league,Fortuna Arena,Slavia Prague,Arsenal,1,2,2.11,1.49,0
-6106416,2026-11-04,league,Stade Bollaert-Delelis,Lens,Como,1,9,0.98,4.18,0
-6106420,2026-11-04,league,Lyse Arena,Viking,Sabah FK,4,1,2.59,1.59,0
-6106317,2026-11-24,league,Aspmyra Stadion,Bodø/Glimt,LASK,1,0,1.22,0.33,0
-6106339,2026-11-24,league,RAMS Park,Galatasaray,Aston Villa,1,0,0.49,0.59,0
-6106243,2026-11-24,league,Estadio Bernabéu,Real Madrid,PSV Eindhoven,5,1,4.89,1.75,0
-6106256,2026-11-24,league,Etihad Stadium,Manchester City,Napoli,2,2,1.34,0.71,0
-6106259,2026-11-24,league,Emirates Stadium,Arsenal,Borussia Dortmund,1,1,2.83,1.15,0
-6106307,2026-11-24,league,Stadion Feijenoord,Feyenoord,FC Porto,0,1,1.07,0.85,0
-6106325,2026-11-24,league,Red Bull Arena,RB Leipzig,Lens,3,1,1.86,1.05,0
-6106394,2026-11-24,league,Štadión Tehelné pole,Slovan Bratislava,Real Betis,0,2,0.65,1.56,0
-6106412,2026-11-24,league,Stadio Giuseppe Sinigaglia,Como,AEK Athens,1,0,1.83,0.54,0
-6106391,2026-11-25,league,Fortuna Arena,Slavia Prague,Villarreal,0,1,0.97,1.05,0
-6106421,2026-11-25,league,Bakı Olimpiya Stadionu,Sabah FK,Barcelona,1,4,1.14,4.13,0
-6106235,2026-11-25,league,Parc des Princes,Paris Saint-Germain,Roma,2,2,1.73,2.65,0
-6106253,2026-11-25,league,Stadio Giuseppe Meazza,Inter,VfB Stuttgart,2,0,2.57,1.06,0
-6106269,2026-11-25,league,Riyadh Air Metropolitano,Atlético Madrid,Viking,2,0,1.92,0.46,0
-6106279,2026-11-25,league,Estádio José Alvalade,Sporting CP,Manchester United,2,2,2.52,1.08,0
-6106294,2026-11-25,league,Jan Breydelstadion,Club Brugge,Liverpool,0,3,1.23,2.18,0
-6106310,2026-11-25,league,Decathlon Arena - Stade Pierre-Mauroy,Lille,Bayern München,2,1,1.94,0.95,0
-6106336,2026-11-25,league,Stamford Bridge,Shakhtar Donetsk,Fenerbahçe,0,1,0.6,1.75,0
-6106329,2026-12-08,league,Estadio de la Cerámica,Villarreal,Sabah FK,4,2,4.89,1.32,0
-6106419,2026-12-08,league,Lyse Arena,Viking,Feyenoord,3,2,2.67,2.06,0
-6106241,2026-12-08,league,Allianz Arena,Bayern München,Slavia Prague,3,5,1.48,0.98,0
-6106262,2026-12-08,league,Spotify Camp Nou,Barcelona,Manchester City,2,1,1.34,0.82,0
-6106275,2026-12-08,league,Stadio Olimpico,Roma,Sporting CP,0,0,0.91,1.52,0
-6106282,2026-12-08,league,Villa Park,Aston Villa,Paris Saint-Germain,1,1,1.82,1.72,0
-6106292,2026-12-08,league,Old Trafford,Manchester United,RB Leipzig,1,1,1.33,2.39,0
-6106319,2026-12-08,league,Stadio Diego Armando Maradona,Napoli,Club Brugge,2,1,2.05,1.29,0
-6106403,2026-12-08,league,ALLWYN Arena,AEK Athens,Galatasaray,3,3,2.52,1.44,0
+6106333,2026-10-20,league,Chobani Stadyumu Fenerbahçe Şükrü Saracoğlu Spor Kompleksi,Fenerbahçe,Slavia Prague,2,2,0.81,0.79,1
+6106422,2026-10-20,league,Bakı Olimpiya Stadionu,Sabah FK,Borussia Dortmund,1,2,1.45,3.41,1
+6106234,2026-10-20,league,Parc des Princes,Paris Saint-Germain,Barcelona,4,2,3.52,2.55,1
+6106248,2026-10-20,league,Anfield,Liverpool,Villarreal,4,3,1.98,1.54,1
+6106257,2026-10-20,league,Etihad Stadium,Manchester City,AEK Athens,5,1,2.35,0.68,1
+6106277,2026-10-20,league,Stadio Olimpico,Roma,Slovan Bratislava,4,0,3.55,0.02,1
+6106287,2026-10-20,league,Estádio Do Dragão,FC Porto,PSV Eindhoven,0,1,1.65,2.28,1
+6106320,2026-10-20,league,Stadio Diego Armando Maradona,Napoli,Bodø/Glimt,4,3,1.02,1.09,1
+6106397,2026-10-20,league,MHPArena,VfB Stuttgart,Atlético Madrid,1,1,1.01,0.53,1
+6106312,2026-10-21,league,Decathlon Arena - Stade Pierre-Mauroy,Lille,Galatasaray,2,4,1.77,1.83,1
+6106410,2026-10-21,league,Stadio Giuseppe Sinigaglia,Como,Manchester United,4,1,1.93,0.82,1
+6106238,2026-10-21,league,Allianz Arena,Bayern München,Arsenal,2,2,1.5,0.84,1
+6106244,2026-10-21,league,Estadio Bernabéu,Real Madrid,RB Leipzig,4,1,3.11,1.31,1
+6106252,2026-10-21,league,Stadio Giuseppe Meazza,Inter,Shakhtar Donetsk,1,0,0.89,0.5,1
+6106281,2026-10-21,league,Estádio José Alvalade,Sporting CP,LASK,2,3,3.24,1.0,1
+6106285,2026-10-21,league,Villa Park,Aston Villa,Viking,3,1,3.49,0.79,1
+6106297,2026-10-21,league,Jan Breydelstadion,Club Brugge,Lens,3,0,2.84,2.45,1
+6106300,2026-10-21,league,Estadio La Cartuja de Sevilla,Real Betis,Feyenoord,1,0,2.11,0.92,1
+6106335,2026-11-03,league,Stamford Bridge,Shakhtar Donetsk,Sporting CP,0,1,1.75,1.51,1
+6106341,2026-11-03,league,RAMS Park,Galatasaray,VfB Stuttgart,2,0,0.87,1.9,1
+6106263,2026-11-03,league,Spotify Camp Nou,Barcelona,Aston Villa,3,0,2.52,0.75,1
+6106266,2026-11-03,league,Riyadh Air Metropolitano,Atlético Madrid,Bayern München,0,2,0.42,1.15,1
+6106291,2026-11-03,league,Old Trafford,Manchester United,Roma,3,2,2.09,1.38,1
+6106306,2026-11-03,league,Stadion Feijenoord,Feyenoord,Inter,0,3,0.67,1.16,1
+6106316,2026-11-03,league,Aspmyra Stadion,Bodø/Glimt,Lille,0,0,0.28,0.48,1
+6106326,2026-11-03,league,Estadio de la Cerámica,Villarreal,Paris Saint-Germain,0,6,0.62,2.45,1
+6106408,2026-11-03,league,Raiffeisen Arena,LASK,Slovan Bratislava,4,0,3.79,0.84,1
+6106330,2026-11-04,league,Chobani Stadyumu Fenerbahçe Şükrü Saracoğlu Spor Kompleksi,Fenerbahçe,Liverpool,3,2,0.96,1.15,1
+6106401,2026-11-04,league,ALLWYN Arena,AEK Athens,Real Madrid,2,3,1.19,3.1,1
+6106271,2026-11-04,league,SIGNAL IDUNA PARK,Borussia Dortmund,Real Betis,2,1,2.69,0.88,1
+6106288,2026-11-04,league,Estádio Do Dragão,FC Porto,Napoli,4,1,2.53,1.2,1
+6106303,2026-11-04,league,Philips Stadion,PSV Eindhoven,Club Brugge,1,2,3.0,1.56,1
+6106322,2026-11-04,league,Red Bull Arena,RB Leipzig,Manchester City,2,3,0.96,2.19,1
+6106389,2026-11-04,league,Fortuna Arena,Slavia Prague,Arsenal,1,2,2.22,2.61,1
+6106416,2026-11-04,league,Stade Bollaert-Delelis,Lens,Como,1,9,0.79,4.0,1
+6106420,2026-11-04,league,Lyse Arena,Viking,Sabah FK,4,1,2.71,1.11,1
+6106317,2026-11-24,league,Aspmyra Stadion,Bodø/Glimt,LASK,1,0,0.71,0.23,1
+6106339,2026-11-24,league,RAMS Park,Galatasaray,Aston Villa,1,0,0.41,0.2,1
+6106243,2026-11-24,league,Estadio Bernabéu,Real Madrid,PSV Eindhoven,5,1,1.65,1.3,1
+6106256,2026-11-24,league,Etihad Stadium,Manchester City,Napoli,2,2,0.79,0.47,1
+6106259,2026-11-24,league,Emirates Stadium,Arsenal,Borussia Dortmund,1,1,1.62,0.76,1
+6106307,2026-11-24,league,Stadion Feijenoord,Feyenoord,FC Porto,0,1,0.9,0.62,1
+6106325,2026-11-24,league,Red Bull Arena,RB Leipzig,Lens,3,1,0.92,0.5,1
+6106394,2026-11-24,league,Štadión Tehelné pole,Slovan Bratislava,Real Betis,0,2,0.55,0.8,1
+6106412,2026-11-24,league,Stadio Giuseppe Sinigaglia,Como,AEK Athens,1,0,1.7,0.33,1
+6106391,2026-11-25,league,Fortuna Arena,Slavia Prague,Villarreal,0,1,0.64,0.5,1
+6106421,2026-11-25,league,Bakı Olimpiya Stadionu,Sabah FK,Barcelona,1,4,0.59,1.99,1
+6106235,2026-11-25,league,Parc des Princes,Paris Saint-Germain,Roma,2,2,1.59,1.65,1
+6106253,2026-11-25,league,Stadio Giuseppe Meazza,Inter,VfB Stuttgart,2,0,1.83,0.9,1
+6106269,2026-11-25,league,Riyadh Air Metropolitano,Atlético Madrid,Viking,2,0,1.08,0.4,1
+6106279,2026-11-25,league,Estádio José Alvalade,Sporting CP,Manchester United,2,2,2.12,1.06,1
+6106294,2026-11-25,league,Jan Breydelstadion,Club Brugge,Liverpool,0,3,0.98,0.85,1
+6106310,2026-11-25,league,Decathlon Arena - Stade Pierre-Mauroy,Lille,Bayern München,2,1,0.85,0.57,1
+6106336,2026-11-25,league,Stamford Bridge,Shakhtar Donetsk,Fenerbahçe,0,1,0.37,0.77,1
+6106329,2026-12-08,league,Estadio de la Cerámica,Villarreal,Sabah FK,4,2,1.99,0.81,1
+6106419,2026-12-08,league,Lyse Arena,Viking,Feyenoord,3,2,1.22,1.28,1
+6106241,2026-12-08,league,Allianz Arena,Bayern München,Slavia Prague,3,5,1.19,0.42,1
+6106262,2026-12-08,league,Spotify Camp Nou,Barcelona,Manchester City,2,1,0.88,0.56,1
+6106275,2026-12-08,league,Stadio Olimpico,Roma,Sporting CP,0,0,0.55,0.84,1
+6106282,2026-12-08,league,Villa Park,Aston Villa,Paris Saint-Germain,1,1,1.25,0.86,1
+6106292,2026-12-08,league,Old Trafford,Manchester United,RB Leipzig,1,1,0.58,1.47,1
+6106319,2026-12-08,league,Stadio Diego Armando Maradona,Napoli,Club Brugge,2,1,1.79,1.11,1
+6106403,2026-12-08,league,ALLWYN Arena,AEK Athens,Galatasaray,3,3,1.52,1.25,1

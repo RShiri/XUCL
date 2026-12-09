@@ -100,3 +100,16 @@ def test_repair_undoes_the_old_away_flip_once():
     assert [round(e["x"], 1) for e in d["events"][:2]] == [94.3, 94.3]
     assert d["events"][2]["x"] == 50.0
     assert _repair.repair_match(d) == 0                              # idempotent
+
+
+def test_fotmob_only_shot_uses_fotmobs_xg():
+    """A FotMob-only shot has no assisting pass or big-chance flag, so it takes FotMob's xG;
+    a WhoScored shot in the same match keeps our model's."""
+    fm = _ev(1, "Goal", 1, 96, 50, ("RightFoot",))
+    fm["_source"] = "fotmob"
+    fm["_fotmob"] = {"expectedGoals": 0.61}
+    ws = _ev(2, "MissedShots", 2, 96, 50, ("RightFoot", "OpenPlay"))
+    m = _match([fm, ws])
+    xg = xg_model.match_xg_map(m)
+    assert xg[id(fm)] == 0.61
+    assert xg[id(ws)] != 0.61
