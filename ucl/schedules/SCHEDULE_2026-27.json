@@ -3,7 +3,7 @@
   "competition": "Champions League",
   "format": "league",
   "fotmob_league_id": "42",
-  "generated_utc": "2026-12-08T23:03:08.610377+00:00",
+  "generated_utc": "2026-12-09T20:48:08.614840+00:00",
   "matches": [
     {
       "fotmob_id": 6106295,
@@ -1499,10 +1499,10 @@
       "away": "Como",
       "home_id": "8603",
       "away_id": "10171",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false,
+      "home_score": 0,
+      "away_score": 0,
+      "status": "F",
+      "finished": true,
       "stage": "league"
     },
     {
@@ -1514,10 +1514,10 @@
       "away": "Shakhtar Donetsk",
       "home_id": "6019",
       "away_id": "9728",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false,
+      "home_score": 0,
+      "away_score": 3,
+      "status": "F",
+      "finished": true,
       "stage": "league"
     },
     {
@@ -1531,7 +1531,7 @@
       "away_id": "9773",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false,
       "stage": "league"
     },
@@ -1546,7 +1546,7 @@
       "away_id": "8633",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false,
       "stage": "league"
     },
@@ -1561,7 +1561,7 @@
       "away_id": "8636",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false,
       "stage": "league"
     },
@@ -1576,7 +1576,7 @@
       "away_id": "9906",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false,
       "stage": "league"
     },
@@ -1591,7 +1591,7 @@
       "away_id": "8639",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false,
       "stage": "league"
     },
@@ -1606,7 +1606,7 @@
       "away_id": "8695",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false,
       "stage": "league"
     },
@@ -1621,7 +1621,7 @@
       "away_id": "8402",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false,
       "stage": "league"
     },

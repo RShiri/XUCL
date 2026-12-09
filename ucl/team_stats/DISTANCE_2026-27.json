@@ -3,13 +3,13 @@
  "stat": "Distance per match",
  "unit": "km/match",
  "source": "https://data.fotmob.com/stats/42/season/47760/phys_tdc_team.json",
- "fetched_utc": "2026-12-08T23:03:14+00:00",
+ "fetched_utc": "2026-12-09T20:48:15+00:00",
  "teams": [
   {
    "team": "Bodø/Glimt",
    "team_id": "8402",
    "km": 125.23,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Club Brugge",
@@ -18,46 +18,52 @@
    "matches": 6
   },
   {
+   "team": "Viking",
+   "team_id": "8478",
+   "km": 122.17,
+   "matches": 6
+  },
+  {
    "team": "LASK",
    "team_id": "9977",
    "km": 121.95,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Lens",
    "team_id": "8588",
    "km": 121.88,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Inter",
    "team_id": "8636",
    "km": 121.88,
-   "matches": 5
-  },
-  {
-   "team": "Viking",
-   "team_id": "8478",
-   "km": 121.7,
    "matches": 6
   },
   {
    "team": "FC Porto",
    "team_id": "9773",
    "km": 121.66,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Arsenal",
    "team_id": "9825",
    "km": 120.73,
-   "matches": 5
+   "matches": 6
+  },
+  {
+   "team": "Sabah FK",
+   "team_id": "951893",
+   "km": 120.11,
+   "matches": 6
   },
   {
    "team": "Borussia Dortmund",
    "team_id": "9789",
    "km": 120.08,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Bayern München",
@@ -78,39 +84,33 @@
    "matches": 6
   },
   {
-   "team": "RB Leipzig",
-   "team_id": "178475",
-   "km": 119.7,
+   "team": "Feyenoord",
+   "team_id": "10235",
+   "km": 119.9,
    "matches": 6
   },
   {
    "team": "PSV Eindhoven",
    "team_id": "8640",
    "km": 119.62,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Villarreal",
    "team_id": "10205",
-   "km": 119.59,
+   "km": 119.56,
    "matches": 6
   },
   {
-   "team": "Sabah FK",
-   "team_id": "951893",
-   "km": 119.54,
+   "team": "RB Leipzig",
+   "team_id": "178475",
+   "km": 119.08,
    "matches": 6
   },
   {
    "team": "Lille",
    "team_id": "8639",
    "km": 119.0,
-   "matches": 5
-  },
-  {
-   "team": "Feyenoord",
-   "team_id": "10235",
-   "km": 118.8,
    "matches": 6
   },
   {
@@ -135,25 +135,25 @@
    "team": "VfB Stuttgart",
    "team_id": "10269",
    "km": 117.95,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Atlético Madrid",
    "team_id": "9906",
    "km": 117.81,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Slovan Bratislava",
    "team_id": "6019",
    "km": 117.59,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Shakhtar Donetsk",
    "team_id": "9728",
    "km": 117.52,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Manchester City",
@@ -162,16 +162,16 @@
    "matches": 6
   },
   {
-   "team": "Manchester United",
-   "team_id": "10260",
-   "km": 117.2,
-   "matches": 6
-  },
-  {
    "team": "Como",
    "team_id": "10171",
    "km": 117.09,
-   "matches": 5
+   "matches": 6
+  },
+  {
+   "team": "Manchester United",
+   "team_id": "10260",
+   "km": 117.03,
+   "matches": 6
   },
   {
    "team": "AEK Athens",
@@ -201,25 +201,25 @@
    "team": "Liverpool",
    "team_id": "8650",
    "km": 113.82,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Real Betis",
    "team_id": "8603",
    "km": 113.77,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Fenerbahçe",
    "team_id": "8695",
    "km": 113.22,
-   "matches": 5
+   "matches": 6
   },
   {
    "team": "Real Madrid",
    "team_id": "8633",
    "km": 112.61,
-   "matches": 5
+   "matches": 6
   }
  ]
 }

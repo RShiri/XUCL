@@ -197,3 +197,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 6106319,2026-12-08,Club Brugge,Napoli,away,1,2,57,19,14,636,90,3,3,10,7,52,1.75
 6106403,2026-12-08,AEK Athens,Galatasaray,home,3,3,48,14,7,458,81,5,2,12,9,43,2.55
 6106403,2026-12-08,Galatasaray,AEK Athens,away,3,3,52,23,15,488,81,2,1,4,14,57,1.75
+6106301,2026-12-09,Real Betis,Como,home,0,0,44,10,0,425,85,1,1,2,14,46,0.36
+6106301,2026-12-09,Como,Real Betis,away,0,0,56,14,3,565,90,1,1,1,19,54,0.82
+6106395,2026-12-09,Slovan Bratislava,Shakhtar Donetsk,home,0,3,30,8,1,310,81,1,1,4,9,54,0.66
+6106395,2026-12-09,Shakhtar Donetsk,Slovan Bratislava,away,3,0,70,20,7,717,93,3,0,1,11,46,2.28
