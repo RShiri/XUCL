@@ -3,7 +3,7 @@
   "competition": "Champions League",
   "format": "league",
   "fotmob_league_id": "42",
-  "generated_utc": "2026-12-09T20:48:08.614840+00:00",
+  "generated_utc": "2026-12-09T23:03:08.935513+00:00",
   "matches": [
     {
       "fotmob_id": 6106295,
@@ -1529,10 +1529,10 @@
       "away": "FC Porto",
       "home_id": "8650",
       "away_id": "9773",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false,
+      "home_score": 1,
+      "away_score": 2,
+      "status": "F",
+      "finished": true,
       "stage": "league"
     },
     {
@@ -1544,10 +1544,10 @@
       "away": "Real Madrid",
       "home_id": "9825",
       "away_id": "8633",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false,
+      "home_score": 2,
+      "away_score": 4,
+      "status": "F",
+      "finished": true,
       "stage": "league"
     },
     {
@@ -1559,10 +1559,10 @@
       "away": "Inter",
       "home_id": "9789",
       "away_id": "8636",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false,
+      "home_score": 2,
+      "away_score": 1,
+      "status": "F",
+      "finished": true,
       "stage": "league"
     },
     {
@@ -1574,10 +1574,10 @@
       "away": "Atlético Madrid",
       "home_id": "8640",
       "away_id": "9906",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false,
+      "home_score": 1,
+      "away_score": 1,
+      "status": "F",
+      "finished": true,
       "stage": "league"
     },
     {
@@ -1589,10 +1589,10 @@
       "away": "Lille",
       "home_id": "10269",
       "away_id": "8639",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false,
+      "home_score": 0,
+      "away_score": 1,
+      "status": "F",
+      "finished": true,
       "stage": "league"
     },
     {
@@ -1604,10 +1604,10 @@
       "away": "Fenerbahçe",
       "home_id": "9977",
       "away_id": "8695",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false,
+      "home_score": 2,
+      "away_score": 2,
+      "status": "F",
+      "finished": true,
       "stage": "league"
     },
     {
@@ -1619,10 +1619,10 @@
       "away": "Bodø/Glimt",
       "home_id": "8588",
       "away_id": "8402",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false,
+      "home_score": 4,
+      "away_score": 0,
+      "status": "F",
+      "finished": true,
       "stage": "league"
     },
     {

@@ -3,7 +3,7 @@
  "stat": "Distance per match",
  "unit": "km/match",
  "source": "https://data.fotmob.com/stats/42/season/47760/phys_tdc_team.json",
- "fetched_utc": "2026-12-09T20:48:15+00:00",
+ "fetched_utc": "2026-12-09T23:03:15+00:00",
  "teams": [
   {
    "team": "Bodø/Glimt",
@@ -114,15 +114,15 @@
    "matches": 6
   },
   {
-   "team": "Barcelona",
-   "team_id": "8634",
+   "team": "Sporting CP",
+   "team_id": "9768",
    "km": 118.6,
    "matches": 6
   },
   {
-   "team": "Sporting CP",
-   "team_id": "9768",
-   "km": 118.33,
+   "team": "Barcelona",
+   "team_id": "8634",
+   "km": 118.6,
    "matches": 6
   },
   {
@@ -188,7 +188,7 @@
   {
    "team": "Roma",
    "team_id": "8686",
-   "km": 114.32,
+   "km": 114.56,
    "matches": 6
   },
   {

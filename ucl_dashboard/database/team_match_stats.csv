@@ -199,5 +199,19 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 6106403,2026-12-08,Galatasaray,AEK Athens,away,3,3,52,23,15,488,81,2,1,4,14,57,1.75
 6106301,2026-12-09,Real Betis,Como,home,0,0,44,10,0,425,85,1,1,2,14,46,0.36
 6106301,2026-12-09,Como,Real Betis,away,0,0,56,14,3,565,90,1,1,1,19,54,0.82
-6106395,2026-12-09,Slovan Bratislava,Shakhtar Donetsk,home,0,3,30,8,1,310,81,1,1,4,9,54,0.66
-6106395,2026-12-09,Shakhtar Donetsk,Slovan Bratislava,away,3,0,70,20,7,717,93,3,0,1,11,46,2.28
+6106395,2026-12-09,Slovan Bratislava,Shakhtar Donetsk,home,0,3,31,8,1,312,81,1,1,4,9,54,0.66
+6106395,2026-12-09,Shakhtar Donetsk,Slovan Bratislava,away,3,0,69,20,7,719,93,3,0,1,11,46,2.28
+6106247,2026-12-09,Liverpool,FC Porto,home,1,2,59,21,7,421,85,3,2,1,16,53,2.13
+6106247,2026-12-09,FC Porto,Liverpool,away,2,1,41,14,3,297,77,3,2,6,9,47,1.43
+6106258,2026-12-09,Arsenal,Real Madrid,home,2,4,50,17,3,479,91,4,3,1,14,34,1.21
+6106258,2026-12-09,Real Madrid,Arsenal,away,4,2,50,11,6,502,88,6,3,1,4,66,1.96
+6106270,2026-12-09,Borussia Dortmund,Inter,home,2,1,57,9,5,601,89,2,0,2,11,55,1.85
+6106270,2026-12-09,Inter,Borussia Dortmund,away,1,2,43,11,4,439,85,4,3,3,9,45,2.37
+6106302,2026-12-09,PSV Eindhoven,Atlético Madrid,home,1,1,53,9,2,520,81,1,0,3,16,49,0.85
+6106302,2026-12-09,Atlético Madrid,PSV Eindhoven,away,1,1,47,15,5,458,79,3,2,2,12,51,1.86
+6106399,2026-12-09,VfB Stuttgart,Lille,home,0,1,56,12,0,532,84,1,1,4,17,51,0.75
+6106399,2026-12-09,Lille,VfB Stuttgart,away,1,0,44,13,5,432,79,1,0,0,11,49,0.96
+6106407,2026-12-09,LASK,Fenerbahçe,home,2,2,45,16,6,402,81,4,2,3,15,42,2.46
+6106407,2026-12-09,Fenerbahçe,LASK,away,2,2,55,23,5,479,81,3,2,4,8,58,2.55
+6106415,2026-12-09,Lens,Bodø/Glimt,home,4,0,50,14,7,475,83,4,1,2,9,52,1.78
+6106415,2026-12-09,Bodø/Glimt,Lens,away,0,4,50,12,2,475,82,0,0,3,13,48,0.9

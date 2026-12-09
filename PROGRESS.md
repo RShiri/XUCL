@@ -15,6 +15,7 @@ py ucl/progress_log.py lesson --failed "what not to repeat"
 ## Platform updates & changes
 
 <!-- progress:platform -->
+- **2026-12-09** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 960s
 - **2026-12-09** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 571s
 - **2026-12-08** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 464s
 - **2026-12-08** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 20s
@@ -31,6 +32,7 @@ py ucl/progress_log.py lesson --failed "what not to repeat"
 <!-- progress:scrapes -->
 | When | Season | Trigger | Target | Result | Took | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-10 01:13 | 2026-27 | backfill.py | 10 match(es) | ✅ 10 saved | 9m 34s | — |
 | 2026-12-09 22:56 | 2026-27 | backfill.py | 3 match(es) | ✅ 3 saved | 8m 11s | — |
 | 2026-12-09 12:30 | 2026-27 | backfill.py | 34 match(es) | ✅ 34 saved | 12m 31s | --fotmob-only |
 | 2026-12-09 01:12 | 2026-27 | backfill.py | 7 match(es) | ✅ 7 saved | 8m 49s | — |

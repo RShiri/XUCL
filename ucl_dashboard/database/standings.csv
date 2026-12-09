@@ -1,37 +1,37 @@
 position,team,played,won,drawn,lost,gf,ga,gd,points
-1,Barcelona,6,5,0,1,20,8,12,15
-2,Real Madrid,5,5,0,0,18,8,10,15
+1,Real Madrid,6,6,0,0,22,10,12,18
+2,Barcelona,6,5,0,1,20,8,12,15
 3,Paris Saint-Germain,6,4,2,0,23,8,15,14
 4,Como,6,4,1,1,20,6,14,13
 5,Real Betis,6,4,1,1,10,6,4,13
-6,Liverpool,5,4,0,1,17,10,7,12
-7,Arsenal,5,3,2,0,9,4,5,11
+6,Borussia Dortmund,6,4,1,1,10,7,3,13
+7,Liverpool,6,4,0,2,18,12,6,12
 8,Sporting CP,6,3,2,1,10,6,4,11
-9,Aston Villa,6,3,1,2,13,8,5,10
-10,Manchester City,6,3,1,2,15,11,4,10
-11,Borussia Dortmund,5,3,1,1,8,6,2,10
+9,Arsenal,6,3,2,1,11,8,3,11
+10,Aston Villa,6,3,1,2,13,8,5,10
+11,Manchester City,6,3,1,2,15,11,4,10
 12,Galatasaray,6,3,1,2,12,12,0,10
-13,Inter,5,3,0,2,10,6,4,9
-14,Club Brugge,6,3,0,3,12,12,0,9
-15,Villarreal,6,3,0,3,13,16,-3,9
-16,Bayern München,6,2,2,2,16,12,4,8
-17,Manchester United,6,2,2,2,11,11,0,8
-18,Fenerbahçe,5,2,2,1,7,11,-4,8
-19,Shakhtar Donetsk,6,2,1,3,7,5,2,7
-20,VfB Stuttgart,5,2,1,2,7,6,1,7
-21,Atlético Madrid,5,2,1,2,6,5,1,7
-22,Viking,6,2,1,3,12,14,-2,7
-23,Napoli,6,2,1,3,10,14,-4,7
-24,RB Leipzig,6,2,1,3,9,13,-4,7
-25,Bodø/Glimt,5,2,1,2,5,9,-4,7
-26,Roma,6,1,3,2,12,10,2,6
-27,LASK,5,2,0,3,10,10,0,6
-28,FC Porto,5,2,0,3,7,7,0,6
-29,Slavia Prague,6,1,1,4,10,13,-3,4
-30,Lille,5,1,1,3,6,11,-5,4
-31,PSV Eindhoven,5,1,1,3,4,9,-5,4
-32,AEK Athens,6,1,1,4,8,15,-7,4
-33,Feyenoord,6,1,0,5,6,15,-9,3
-34,Sabah FK,6,1,0,5,7,18,-11,3
-35,Lens,5,1,0,4,5,19,-14,3
+13,Inter,6,3,0,3,11,8,3,9
+14,FC Porto,6,3,0,3,9,8,1,9
+15,Club Brugge,6,3,0,3,12,12,0,9
+16,Villarreal,6,3,0,3,13,16,-3,9
+17,Fenerbahçe,6,2,3,1,9,13,-4,9
+18,Bayern München,6,2,2,2,16,12,4,8
+19,Atlético Madrid,6,2,2,2,7,6,1,8
+20,Manchester United,6,2,2,2,11,11,0,8
+21,Shakhtar Donetsk,6,2,1,3,7,5,2,7
+22,LASK,6,2,1,3,12,12,0,7
+23,VfB Stuttgart,6,2,1,3,7,7,0,7
+24,Viking,6,2,1,3,12,14,-2,7
+25,Napoli,6,2,1,3,10,14,-4,7
+26,RB Leipzig,6,2,1,3,9,13,-4,7
+27,Lille,6,2,1,3,7,11,-4,7
+28,Bodø/Glimt,6,2,1,3,5,13,-8,7
+29,Roma,6,1,3,2,12,10,2,6
+30,Lens,6,2,0,4,9,19,-10,6
+31,PSV Eindhoven,6,1,2,3,5,10,-5,5
+32,Slavia Prague,6,1,1,4,10,13,-3,4
+33,AEK Athens,6,1,1,4,8,15,-7,4
+34,Feyenoord,6,1,0,5,6,15,-9,3
+35,Sabah FK,6,1,0,5,7,18,-11,3
 36,Slovan Bratislava,6,0,0,6,1,22,-21,0
