@@ -10,6 +10,17 @@ XLALIGA, which is usually ahead.
 - This repo is self-contained: `ucl/` pipeline, `ucl_dashboard/` site, `xg_core/` model,
   `team_logos/ucl/` crests, `ucl_png/` published PNGs.
 
+## ⚠ OPEN TASK — do this first in the next session (added 2026-12-09)
+
+**UCL 2026-27: the 34 FotMob-only matches still under-count xG** (70.6 xG for 106 goals after
+`repair_fotmob_shots.py`; the 65 WhoScored matches run 231.6 xG for 259 goals). Coordinates are fixed;
+what is missing are the shot tags. The old `_parse_fotmob_shots` dropped them, so every saved FotMob shot is
+"Open Play"/"Penalty" + left/right foot, with no headers, set pieces or big chances. They can't be rebuilt
+offline. Fix: ask Ram before fetching anything, then
+`py ucl/backfill.py --season 2026-27 --redo-partial --fotmob-only` (FotMob only, no Chrome, the 34 matches), then the
+builders with `build_split.py` last, `py -m pytest -q tests`, commit, push, and import into RSoccer
+(`py tools/import_league.py ucl && py tools/make_pages.py`). Check: FotMob-only xG ≈ goals. Then delete this section.
+
 ## The format change (read before touching standings or projection)
 - **2022-23, 2023-24 (`format: "groups"`):** 32 clubs, 8 groups of 4, 6 matchdays, 125 matches.
   Group ties break on head-to-head first. Top 2 → R16, 3rd → Europa League.
