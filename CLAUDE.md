@@ -12,12 +12,13 @@ XLALIGA, which is usually ahead.
 
 ## ⚠ OPEN TASK — do this first in the next session (updated 2026-12-09)
 
-**UCL 2026-27: 34 matches (matchdays 3-6) are still FotMob-only** — WhoScored's Cloudflare blocked the scraper.
-Their shots, tags and xG are fine now (re-fetched from FotMob; FotMob-only shots use FotMob's own xG, as in XLALIGA:
-109.6 xG for 102 shot goals + 4 own goals). Still missing: pass maps, lineups, heatmaps (WhoScored only).
-Fix, once `~/.rsoccer/ws_block.json` has cooled down and with Ram's OK: `py ucl/backfill.py --season 2026-27 --redo-partial`
-(8 pages a run, 40 a day), then the builders (`build_split.py` last), tests, commit, push, and in RSoccer
-`py tools/import_league.py ucl && py tools/make_pages.py`. Then delete this section here and in RSoccer.
+**UCL 2026-27: one match still has no WhoScored data — MD3 Fenerbahçe v Slavia Prague (FotMob-only:
+FotMob's xG, no pass maps / lineups / heatmaps).** The other 33 FotMob-only matches came in from Match Centre pages
+Ram saved by hand (`ucl/import_saved_pages.py`). Fix: Ram saves that match's WhoScored *Match Centre* page (not
+"Head to Head") into `%USERPROFILE%\Downloads\ws_ucl`, then `py ucl/import_saved_pages.py --season 2026-27 --dir ...`,
+`UCL_SKIP_DASHBOARD_REFRESH=1`, `py ucl/render_missing.py --season 2026-27`, `py ucl_dashboard/build_site.py`, tests, push,
+and in RSoccer `py tools/import_league.py ucl && py tools/make_pages.py`. (Or the scraper once `~/.rsoccer/ws_block.json`
+has cooled down, with Ram's OK.) Then delete this section here and in RSoccer.
 
 ## The format change (read before touching standings or projection)
 - **2022-23, 2023-24 (`format: "groups"`):** 32 clubs, 8 groups of 4, 6 matchdays, 125 matches.
