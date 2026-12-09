@@ -113,3 +113,11 @@ def test_fotmob_only_shot_uses_fotmobs_xg():
     xg = xg_model.match_xg_map(m)
     assert xg[id(fm)] == 0.61
     assert xg[id(ws)] != 0.61
+
+
+def test_ascii_name_keeps_nordic_and_slavic_letters():
+    """NFKD alone drops letters like ø/æ/ł ("Martin degaard"); they are transliterated."""
+    assert xg_model.ascii_name("Martin Ødegaard") == "Martin Odegaard"
+    assert xg_model.ascii_name("Maurits Kjærgaard") == "Maurits Kjaergaard"
+    assert xg_model.ascii_name("Łukasz Fabiański") == "Lukasz Fabianski"
+    assert xg_model.ascii_name("Kylian Mbappé") == "Kylian Mbappe"

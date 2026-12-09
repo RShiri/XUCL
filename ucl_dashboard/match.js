@@ -322,7 +322,7 @@
         venue: D.venue || "",
         season: SEASON,
         xg: D.shots && D.shots.length ? [sum("home"), sum("away")] : null,
-        xgNote: D.shots && D.shots.length ? "model-estimated from " + D.shots.length + " shots" : "",
+        xgNote: D.shots && D.shots.length ? (D.xgSource === "fotmob" ? "FotMob xG from " : "model-estimated from ") + D.shots.length + " shots" : "",
         goals: D.goals || [],
         stats: statRows(rec, D),
         shots: D.shots || [],
@@ -429,7 +429,7 @@
     var as = D.shots.filter(function (s) { return s.team === "away"; });
     function sum(a) { return a.reduce(function (t, s) { return t + s.xg; }, 0); }
     xgTxt = '<div class="sb-xg">Expected goals (xG): <b>' + sum(hs).toFixed(2) + "</b> — <b>" +
-      sum(as).toFixed(2) + '</b> <span class="est">· model-estimated from ' + D.shots.length + " shots</span></div>";
+      sum(as).toFixed(2) + '</b> <span class="est">· ' + (D.xgSource === "fotmob" ? "FotMob xG from " : "model-estimated from ") + D.shots.length + " shots</span></div>";
 
     var goals = D.goals.map(function (g) {
       var as = g.assist ? '<span class="as">(' + esc(g.assist) + ")</span>" : "";
