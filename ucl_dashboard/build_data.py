@@ -198,7 +198,6 @@ def build_matches(season, schedule):
         if rich:
             ms = rich.get("match_stats") or {}
             stats = _stat_line(ms)
-            xg_home, xg_away = stats["xg"][0], stats["xg"][1]
             sources = rich.get("_sources", [])
             has_events = bool(rich.get("events"))
             # WhoScored is authoritative for the score whenever we have its event data. FotMob's
@@ -218,13 +217,18 @@ def build_matches(season, schedule):
                     hs = rhs
                 if as_ is None:
                     as_ = ras
-            if (xg_home is None or xg_away is None) and rich.get("events"):
+            # Our own model is the xG of the site: the Match Centre, the shot maps and the PNGs all
+            # sum the same shot events. match_stats.xg is FotMob's number whenever FotMob was one of
+            # the sources (the merged stat line keeps the first value it saw), so it is only a
+            # fallback for a match with no shot events of ours (ported from XLALIGA).
+            if rich.get("events"):
                 ch, ca = team_xg_from_events(rich)
                 if ch is not None:
                     xg_home, xg_away, xg_estimated = ch, ca, True
                     stats["xg"] = [xg_home, xg_away]
-            if rich.get("events"):
                 ppda_home, ppda_away = team_ppda_from_events(rich)
+            if xg_home is None or xg_away is None:
+                xg_home, xg_away = stats["xg"][0], stats["xg"][1]
 
         played = hs is not None and as_ is not None
         has_stats = stats["xg"][0] is not None or stats["shots"][0] is not None
