@@ -79,6 +79,45 @@ _fetched_ids: set[int] = set()  # avoid re-fetching in the same run
 # uses an odd alias.
 FOTMOB_NAME_OVERRIDES: dict[str, str] = {}
 
+# FotMob shotmap coordinates are pitch metres, not WhoScored's 0-100 grid.
+FOTMOB_PITCH_X = 105.0
+FOTMOB_PITCH_Y = 68.0
+FOTMOB_COORDS_VERSION = "ws100"  # stamped on saved matches; see repair_fotmob_shots.py
+
+
+def fotmob_xy_to_ws(x, y) -> tuple[float, float]:
+    """FotMob shotmap x/y (metres, shooting team attacking toward x=105) -> WhoScored's
+    0-100 grid (attacking toward x=100). FotMob already gives every shot from its own
+    team's attacking perspective, exactly like WhoScored events and xg_core's fixed
+    x_sb=120 target, so neither side is flipped."""
+    return (float(x if x is not None else 52.5) * 100.0 / FOTMOB_PITCH_X,
+            float(y if y is not None else 34.0) * 100.0 / FOTMOB_PITCH_Y)
+
+
+# FotMob shotmap labels -> the WhoScored qualifier names xg_core reads
+# (xg_core_v3/features.py extract_qualifiers).
+FOTMOB_SHOT_TYPE_QUAL = {"leftfoot": "LeftFoot", "rightfoot": "RightFoot", "header": "Head"}
+FOTMOB_SITUATION_QUAL = {"penalty": "Penalty", "freekick": "DirectFreekick",
+                         "fastbreak": "FastBreak", "setpiece": "SetPiece",
+                         "throwinsetpiece": "SetPiece", "fromcorner": "FromCorner"}
+
+
+def fotmob_shot_qualifiers(s: dict) -> list[dict]:
+    """WhoScored-style qualifiers for one FotMob shotmap shot: big chance, situation
+    (penalty / free kick / corner / set piece / fast break) and body part. The old
+    mapping only kept penalties and turned every non-right-foot shot, headers
+    included, into "LeftFoot"."""
+    names = []
+    if s.get("isBigChance"):
+        names.append("BigChance")
+    sit = FOTMOB_SITUATION_QUAL.get(re.sub(r"[^a-z]", "", str(s.get("situation") or "").lower()))
+    if sit:
+        names.append(sit)
+    body = FOTMOB_SHOT_TYPE_QUAL.get(re.sub(r"[^a-z]", "", str(s.get("shotType") or "").lower()))
+    if body:
+        names.append(body)
+    return [{"type": {"displayName": n}} for n in names]
+
 # ══════════════════════════════════════════════════════════════════════════
 # SCHEDULE HELPERS – team name resolution without FotMob
 # ══════════════════════════════════════════════════════════════════════════
@@ -811,6 +850,29 @@ def _parse_fotmob_stats(fm_data: dict) -> dict:
     return stats
 
 
+# FotMob shotmap fields copied onto each fallback shot event (as "_fotmob").
+_FOTMOB_SHOT_KEEP = ("expectedGoals", "expectedGoalsOnTarget", "isOnTarget", "isBlocked",
+                     "isOwnGoal", "isFromInsideBox", "isSavedOffLine", "shotType",
+                     "situation", "eventType", "goalCrossedY", "goalCrossedZ",
+                     "blockedX", "blockedY", "keeperId", "playerName", "minAdded", "period")
+
+
+def _fotmob_shot_type(s: dict) -> str:
+    """WhoScored event type for one FotMob shot. Blocked shots become BlockedShot (the
+    old map sent them to MissedShots, so the Match Centre never showed a block) and
+    FotMob's "Post" becomes ShotOnPost."""
+    et = str(s.get("eventType") or "")
+    if et == "Goal":
+        return "Goal"
+    if s.get("isBlocked"):
+        return "BlockedShot"
+    if et in ("Post", "ShotOnPost"):
+        return "ShotOnPost"
+    if et in ("AttemptSaved", "SavedShot") or s.get("isOnTarget"):
+        return "SavedShot"
+    return "MissedShots"
+
+
 def _parse_fotmob_shots(fm_data: dict, home_id: int, away_id: int) -> list[dict]:
     """
     Convert FotMob shotmap shots into WhoScored-compatible event dicts.
@@ -825,55 +887,56 @@ def _parse_fotmob_shots(fm_data: dict, home_id: int, away_id: int) -> list[dict]
     events = []
     for s in shots_raw:
         tid = s.get("teamId")
-        # FotMob x/y are 0-100 from attacking perspective; flip away team
-        x = float(s.get("x", 50))
-        y = float(s.get("y", 50))
-        if tid == away_id:
-            x = 100 - x
-            y = 100 - y
+        # No flip for the away side, plus a metres -> 0-100 rescale (fotmob_xy_to_ws).
+        # The old `if tid == away_id: x = 100-x; y = 100-y` re-mirrored already
+        # attacking-perspective away shots back toward their own goal, so in a
+        # FotMob-only match every away shot scored ~0.002 xG, and the missing rescale
+        # left home shots ~15 m off-centre. Seen on all 9 FotMob-only 2026-27 matches,
+        # (ported from XEPL; in XUCL 2026-27 the 34 FotMob-only matches had 38 xG for 106 goals).
+        # XLALIGA dropped the same flip on 2026-09-13.
+        x, y = fotmob_xy_to_ws(s.get("x"), s.get("y"))
 
-        outcome_map = {
-            "Goal":          "Goal",
-            "SavedShot":     "SavedShot",
-            "AttemptSaved":  "SavedShot",
-            "Miss":          "MissedShots",
-            "BlockedShot":   "MissedShots",
-            "ShotOnPost":    "ShotOnPost",
-        }
-        ev_type = outcome_map.get(s.get("eventType", ""), "MissedShots")
+        ev_type = _fotmob_shot_type(s)
         is_goal = ev_type == "Goal"
 
-        quals = []
-        if s.get("isOnTarget"):
-            pass
-        if s.get("isBigChance"):
-            quals.append({"type": {"displayName": "BigChance"}})
-        bp = s.get("situation", "")
-        if "Penalty" in bp:
-            quals.append({"type": {"displayName": "Penalty"}})
-        foot = s.get("shotType", "")
-        if foot:
-            quals.append({"type": {"displayName": "RightFoot" if "right" in foot.lower() else "LeftFoot"}})
+        quals = fotmob_shot_qualifiers(s)
+        if s.get("isOwnGoal"):
+            quals.append({"type": {"displayName": "OwnGoal"}})
+        if s.get("goalCrossedY") is not None:
+            # Where it crossed the goal line, across the pitch: FotMob metres (0-68) ->
+            # WhoScored's 0-100 GoalMouthY (posts at ~45.2 / 54.8). Feeds the Match
+            # Centre's "where in the goal" map. GoalMouthZ is left out: FotMob's height
+            # unit isn't confirmed against WhoScored's.
+            quals.append({"type": {"displayName": "GoalMouthY"},
+                          "value": str(round(float(s["goalCrossedY"]) * 100.0 / FOTMOB_PITCH_Y, 1))})
 
+        # WhoScored's "minute" already includes stoppage time (90+3 -> 93); match that.
+        minute = (s.get("min", 0) or 0) + (s.get("minAdded") or 0)
+        period = str(s.get("period") or "")
+        half2 = period.startswith("Second") or (not period and (s.get("min", 0) or 0) > 45)
         events.append({
             "id":           float(s.get("id", 0)),
             "eventId":      s.get("id", 0),
-            "minute":       s.get("min", 0),
+            "minute":       minute,
             "second":       0,
             "teamId":       tid,
             "x":            x,
             "y":            y,
-            "expandedMinute": s.get("min", 0),
-            "period":       {"displayName": "FirstHalf" if s.get("min", 0) <= 45 else "SecondHalf",
-                             "value": 1 if s.get("min", 0) <= 45 else 2},
+            "expandedMinute": minute,
+            "period":       {"displayName": period or ("SecondHalf" if half2 else "FirstHalf"),
+                             "value": 2 if half2 else 1},
             "type":         {"displayName": ev_type, "value": 16 if is_goal else 13},
             "outcomeType":  {"displayName": "Successful" if is_goal else "Unsuccessful",
                              "value": 1 if is_goal else 0},
             "qualifiers":   quals,
             "satisfiedEventsTypes": [],
             "isTouch":      True,
+            "isOwnGoal":    bool(s.get("isOwnGoal")),
             "playerId":     s.get("playerId"),
             "_source":      "fotmob",
+            # FotMob's own per-shot numbers and flags, kept verbatim so nothing the
+            # fallback fetched is thrown away (comparison, xGOT, later re-derivation).
+            "_fotmob":      {k: s.get(k) for k in _FOTMOB_SHOT_KEEP if s.get(k) is not None},
         })
 
     return events
@@ -1483,6 +1546,9 @@ def build_match_json(fm_data: dict, ws_data: dict | None,
         # shot list by build_match_details.py (team+player+minute; no shared id).
         "_fotmob_shots": (_fotmob_shot_xg_list(fm_data, home_id, away_id)
                           if not fotmob_unavailable else []),
+        # Marks FotMob-sourced shot events as already on the WhoScored 0-100 grid, so
+        # ucl/repair_fotmob_shots.py never converts this file a second time.
+        "_fotmob_coords": FOTMOB_COORDS_VERSION,
     }
 
 

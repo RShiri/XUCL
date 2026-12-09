@@ -127,7 +127,12 @@ def main() -> None:
     # Best-effort: a miss keeps the previous file and never fails the weekly run.
     _run([PY, "ucl/fetch_team_stats.py", "--season", season])
     _run([PY, "ucl/fetch_match_extras.py", "--season", season])  # Match Centre "More match stats"
-    rc2 = _run([PY, "ucl/backfill.py", "--season", season])
+    # Idempotent: converts FotMob-only shots saved by the pre-2026-12-09 scraper (flipped
+    # away side, metres not 0-100) before backfill's rebuild reads them.
+    _run([PY, "ucl/repair_fotmob_shots.py", "--season", season, "--rebuild"])
+    # --redo-partial: every run also retries matches still saved from FotMob alone, so a
+    # one-off WhoScored miss gets its pass/dribble maps, lineups and big-chance tags back.
+    rc2 = _run([PY, "ucl/backfill.py", "--season", season, "--redo-partial"])
     # FotMob player ids → headshots, for matches saved without them (scrape_whoscored runs).
     _run([PY, "ucl/backfill_fotmob_player_ids.py", "--season", season, "--workers", "3", "--rebuild"])
 

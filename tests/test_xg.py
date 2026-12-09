@@ -74,3 +74,29 @@ def test_fotmob_xg_is_only_a_fallback(monkeypatch):
     m = _build(monkeypatch, _rich(False))
     assert (m["xg_home"], m["xg_away"]) == (2.5, 0.3)
     assert m["xg_estimated"] is False
+
+
+# FotMob-only matches: shotmap x/y are metres from the shooter's own attacking side.
+sys.path.insert(0, os.path.dirname(DASH))
+from ucl import scraper as _scraper  # noqa: E402
+from ucl import repair_fotmob_shots as _repair  # noqa: E402
+
+
+def test_fotmob_shots_are_rescaled_and_never_flipped():
+    shot = {"teamId": 2, "x": 99, "y": 34, "eventType": "Goal", "isBigChance": True,
+            "situation": "RegularPlay", "shotType": "Header", "id": 1, "min": 10}
+    ev = _scraper._parse_fotmob_shots({"content": {"shotmap": {"shots": [shot]}}}, 1, 2)[0]
+    assert ev["x"] > 90 and abs(ev["y"] - 50) < 0.01      # away shot stays at the goal it attacks
+    names = [q["type"]["displayName"] for q in ev["qualifiers"]]
+    assert "BigChance" in names and "Head" in names
+
+
+def test_repair_undoes_the_old_away_flip_once():
+    d = {"away": {"teamId": 2}, "events": [
+        {"_source": "fotmob", "teamId": 2, "x": 1.0, "y": 66.0},     # old: 100 - metres
+        {"_source": "fotmob", "teamId": 1, "x": 99.0, "y": 34.0},    # old: raw metres
+        {"teamId": 1, "x": 50.0, "y": 50.0}]}                        # WhoScored event: untouched
+    assert _repair.repair_match(d) == 2
+    assert [round(e["x"], 1) for e in d["events"][:2]] == [94.3, 94.3]
+    assert d["events"][2]["x"] == 50.0
+    assert _repair.repair_match(d) == 0                              # idempotent
