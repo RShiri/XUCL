@@ -35,7 +35,7 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 6106315,2026-10-14,league,,Bodø/Glimt,Borussia Dortmund,1,0,1.14,0.61,1
 6106337,2026-10-14,league,,Shakhtar Donetsk,AEK Athens,3,1,1.35,1.68,1
 6106396,2026-10-14,league,,Slovan Bratislava,VfB Stuttgart,0,3,0.87,1.93,1
-6106333,2026-10-20,league,Chobani Stadyumu Fenerbahçe Şükrü Saracoğlu Spor Kompleksi,Fenerbahçe,Slavia Prague,2,2,1.07,1.48,1
+6106333,2026-10-20,league,,Fenerbahçe,Slavia Prague,2,2,1.27,1.51,1
 6106422,2026-10-20,league,Bakı Olimpiya Stadionu,Sabah FK,Borussia Dortmund,1,2,1.45,3.41,1
 6106234,2026-10-20,league,Parc des Princes,Paris Saint-Germain,Barcelona,4,2,3.52,2.55,1
 6106248,2026-10-20,league,Anfield,Liverpool,Villarreal,4,3,1.98,1.54,1
