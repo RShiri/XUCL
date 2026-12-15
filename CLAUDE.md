@@ -10,18 +10,6 @@ XLALIGA, which is usually ahead.
 - This repo is self-contained: `ucl/` pipeline, `ucl_dashboard/` site, `xg_core/` model,
   `team_logos/ucl/` crests, `ucl_png/` published PNGs.
 
-## ⚠ OPEN TASK — do this first in the next session (updated 2026-12-10)
-
-**UCL 2026-27: 9 matchday-6 matches (played 2026-12-09) are FotMob-only** (FotMob's xG, no pass maps / lineups /
-heatmaps): Real Betis v Como, Slovan Bratislava v Shakhtar Donetsk, Liverpool v FC Porto, Arsenal v Real Madrid,
-Borussia Dortmund v Inter, PSV Eindhoven v Atletico Madrid, VfB Stuttgart v Lille, LASK v Fenerbahce, Lens v Bodo/Glimt.
-Every earlier match is full (Fenerbahce v Slavia came in from a hand-saved page on 2026-12-10).
-Fix: the scraper once `~/.rsoccer/ws_block.json` has cooled down (with Ram's OK), or Ram saves each WhoScored
-*Match Centre* page (file ends in "Live.htm") into `%USERPROFILE%\Downloads\ws_ucl` and
-`py ucl/import_saved_pages.py --season 2026-27 --dir ...`; then `UCL_SKIP_DASHBOARD_REFRESH=1`,
-`py ucl/render_missing.py --season 2026-27`, `py ucl_dashboard/build_site.py`, tests, push, and in RSoccer
-`py tools/import_league.py ucl && py tools/make_pages.py`. Then delete this section here and in RSoccer.
-
 ## The format change (read before touching standings or projection)
 - **2022-23, 2023-24 (`format: "groups"`):** 32 clubs, 8 groups of 4, 6 matchdays, 125 matches.
   Group ties break on head-to-head first. Top 2 → R16, 3rd → Europa League.
