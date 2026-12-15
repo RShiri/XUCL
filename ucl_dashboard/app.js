@@ -537,7 +537,9 @@
     ms.forEach(function (m) { var k = roundKey(m); (byMd[k] = byMd[k] || []).push(m); });
     var out = Object.keys(byMd).sort(function (a, b) { return roundOrder(a) - roundOrder(b); }).map(function (md) {
       var group = byMd[md].sort(function (a, b) { return (a.kickoff || a.date).localeCompare(b.kickoff || b.date) || String(a.group || "").localeCompare(String(b.group || "")); });
-      return '<div class="md-block"><h3 class="md-head">' + roundHtml(md) + "</h3>" +
+      // one round on screen: its written round-up (matchday_roundup.js); the league-phase table line only for league-phase rounds
+      var ru = (mdFilter !== "all" && !q && window.MD_ROUNDUP) ? window.MD_ROUNDUP(D.matches, md, { key: roundKey, table: md.indexOf("md") === 0 && !isGroups(), tableFilter: isFirst }) : "";
+      return '<div class="md-block"><h3 class="md-head">' + roundHtml(md) + "</h3>" + ru +
         '<div class="match-grid">' + group.map(matchRow).join("") + "</div></div>";
     }).join("");
     list.innerHTML = out;

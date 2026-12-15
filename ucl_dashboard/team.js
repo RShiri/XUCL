@@ -87,6 +87,12 @@
       "</div>";
   }
 
+  /* ---------- season story: team_story.js (shared with the league team pages) ---------- */
+  function renderStory() {
+    var host = document.getElementById("tpStory");
+    if (host && window.TEAM_STORY) window.TEAM_STORY(host, D, team, { cup: true });
+  }
+
   /* ---------- scouting report ---------- */
   function renderReport() {
     var T = TP.teams[team], mt = T.metrics || {}, n = TP.n || 20, L = TP.league || {};
@@ -347,7 +353,7 @@
     var ts = document.getElementById("teamSel");
     ts.innerHTML = teams.map(function (t) { return "<option" + (t === team ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
     writeHash();
-    renderHero(); renderReport(); renderXI();
+    renderHero(); renderStory(); renderReport(); renderXI();
     var T = TP.teams[team];
     goalMap("tpConcededMap", T.conceded, T.shotsAgainst, true);
     sumBlock("tpConcededSum", T.concededSum, T.conceded.length, leagueShares("concededSum"), true);

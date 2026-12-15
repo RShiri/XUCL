@@ -733,3 +733,9 @@ table.gt td.gt-cell { text-align: center; font-variant-numeric: tabular-nums; fo
 a.plink { color: inherit; text-decoration: none; }
 a.plink:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 a.plink.pl-prof { margin-inline-start: 12px; font: 600 12px var(--font-label, inherit); text-transform: uppercase; letter-spacing: .05em; color: var(--accent); white-space: nowrap; }
+
+/* Matchday round-up (matchday_roundup.js) */
+.md-roundup { max-width: 80ch; margin: 2px 0 14px; padding: 12px 16px; border-inline-start: 3px solid var(--accent); background: rgba(255,255,255,.03); }
+.md-roundup p { margin: 0 0 6px; line-height: 1.55; font-size: 14px; }
+.md-roundup p:last-child { margin-bottom: 0; }
+html[data-site-lang="he"] .md-roundup { direction: rtl; text-align: right; }
