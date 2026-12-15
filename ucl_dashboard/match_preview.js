@@ -172,7 +172,7 @@
       col("h", M.home, rec.home + " win", "ניצחון " + rec.home, crest(rec.home)) + col("d", M.draw, "Draw", "תיקו") + col("a", M.away, rec.away + " win", "ניצחון " + rec.away, crest(rec.away)) +
       '<div class="mp-bar2">' + seg("h", M.home, rec.home + " win · " + pc(M.home)) + seg("d", M.draw, "Draw · " + pc(M.draw)) + seg("a", M.away, rec.away + " win · " + pc(M.away)) + "</div></div>";
   }
-  // 2 · expected goals + likeliest scores (bars), and the score grid (one neutral hue, darker = likelier)
+  // 2 · expected goals + likeliest scores (bars), and the score grid (one neutral hue, lighter = likelier on the dark surface)
   function goalsBlock(rec, M) {
     var mx = M.top[0][2];
     var list = M.top.map(function (s) {
@@ -198,8 +198,8 @@
         "<h4>" + sp("Likeliest scores", "התוצאות הסבירות") + '</h4><div class="mp-scores" dir="ltr">' + list + "</div></div>" +
       '<div class="mp-card"><h4>' + sp("Every score, % chance", "כל תוצאה, סיכוי ב־%") + "</h4>" +
         '<div class="mp-grid-wrap" dir="ltr"><div class="mp-g-yl">' + esc(rec.home) + ' →</div><div><div class="mp-g-xl">' + esc(rec.away) + ' →</div><div class="mp-grid">' + cells + "</div></div></div>" +
-        '<p class="mp-cap">' + sp("Darker = likelier. Below the diagonal " + rec.home + " win, above it " + rec.away + ", on it a draw.",
-          "כהה יותר = סביר יותר. מתחת לאלכסון " + rec.home + " מנצחת, מעליו " + rec.away + ", ועליו תיקו.") + "</p></div></div>";
+        '<p class="mp-cap">' + sp("Lighter = likelier; the framed square is the likeliest score. Below the diagonal " + rec.home + " win, above it " + rec.away + ", on it a draw.",
+          "בהיר יותר = סביר יותר; הריבוע הממוסגר הוא התוצאה הסבירה ביותר. מתחת לאלכסון " + rec.home + " מנצחת, מעליו " + rec.away + ", ועליו תיקו.") + "</p></div></div>";
   }
   // 3 · the tale of the tape: mirrored bars on the league's own scale, better value in bold, league rank beside it
   function tapeBlock(rec, M) {
