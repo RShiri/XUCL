@@ -142,6 +142,7 @@
         '<div class="sb-team away">' + logoImg(rec.away) + '<span class="nm">' + esc(rec.away) + "</span></div>" +
       '</h1><div class="sb-meta">' + parts.map(esc).join(" · ") + "</div></div>" +
       '<section class="mv-block"><h2 class="mv-title">Match preview</h2><div id="mv-preview"></div></section>';
+    window.MATCH_PREVIEW_LOGO = LOGO;
     window.MATCH_PREVIEW.render(document.getElementById("mv-preview"), rec, window.WC_DATA);
   }
 
