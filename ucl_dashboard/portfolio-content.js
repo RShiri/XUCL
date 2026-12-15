@@ -209,7 +209,7 @@ window.RS_I18N = {
   "Match Centre": "מרכז המשחק", "← All matches": "← כל המשחקים", "⬇ Download image": "⬇ הורדת תמונה",
   "Pipeline PNG": "תמונת ה-Pipeline", "Expected goals (xG):": "שערים צפויים (xG):",
   "Match sections": "אזורי המשחק", "Infographic rendered by the pipeline": "אינפוגרפיקה שהופקה ב-Pipeline",
-  "Match analysis": "ניתוח המשחק", "Match stats": "נתוני המשחק", "Win probability": "הסתברות ניצחון", "On-target shots": "בעיטות למסגרת",
+  "Match analysis": "ניתוח המשחק", "Match preview": "לקראת המשחק", "Match stats": "נתוני המשחק", "Win probability": "הסתברות ניצחון", "On-target shots": "בעיטות למסגרת",
   "Pass explorer": "סייר המסירות", "Dribbles": "דריבלים", "Pass network": "רשת מסירות",
   "Average position": "מיקום ממוצע", "Line-ups": "הרכבים", "All goals map": "מפת כל השערים",
   "Goal replays": "שחזורי שערים", "Possession": "החזקת כדור", "Big chances": "הזדמנויות גדולות",

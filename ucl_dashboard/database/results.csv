@@ -98,12 +98,12 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 6106292,2026-12-08,league,,Manchester United,RB Leipzig,1,1,1.51,1.84,1
 6106319,2026-12-08,league,,Napoli,Club Brugge,2,1,2.49,1.75,1
 6106403,2026-12-08,league,,AEK Athens,Galatasaray,3,3,2.55,1.75,1
-6106301,2026-12-09,league,Estadio La Cartuja de Sevilla,Real Betis,Como,0,0,0.36,0.82,1
-6106395,2026-12-09,league,Štadión Tehelné pole,Slovan Bratislava,Shakhtar Donetsk,0,3,0.51,2.3,1
-6106247,2026-12-09,league,Anfield,Liverpool,FC Porto,1,2,2.14,1.52,1
-6106258,2026-12-09,league,Emirates Stadium,Arsenal,Real Madrid,2,4,1.32,2.1,1
-6106270,2026-12-09,league,SIGNAL IDUNA PARK,Borussia Dortmund,Inter,2,1,1.89,1.87,1
-6106302,2026-12-09,league,Philips Stadion,PSV Eindhoven,Atlético Madrid,1,1,0.86,2.09,1
-6106399,2026-12-09,league,MHPArena,VfB Stuttgart,Lille,0,1,0.85,1.06,1
-6106407,2026-12-09,league,Raiffeisen Arena,LASK,Fenerbahçe,2,2,2.44,2.46,1
-6106415,2026-12-09,league,Stade Bollaert-Delelis,Lens,Bodø/Glimt,4,0,1.95,0.86,1
+6106301,2026-12-09,league,,Real Betis,Como,0,0,0.49,0.9,1
+6106395,2026-12-09,league,,Slovan Bratislava,Shakhtar Donetsk,0,3,0.77,2.6,1
+6106247,2026-12-09,league,,Liverpool,FC Porto,1,2,1.95,1.45,1
+6106258,2026-12-09,league,,Arsenal,Real Madrid,2,4,1.43,3.13,1
+6106270,2026-12-09,league,,Borussia Dortmund,Inter,2,1,1.8,1.85,1
+6106302,2026-12-09,league,,PSV Eindhoven,Atlético Madrid,1,1,0.99,1.97,1
+6106399,2026-12-09,league,,VfB Stuttgart,Lille,0,1,0.76,1.04,1
+6106407,2026-12-09,league,,LASK,Fenerbahçe,2,2,2.31,2.21,1
+6106415,2026-12-09,league,,Lens,Bodø/Glimt,4,0,1.76,0.89,1

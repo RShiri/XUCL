@@ -326,7 +326,7 @@
       return "<button class='pc-sim' data-k='" + esc(key(o.q)) + "'>" + (crestUrl(o.q.team) ? "<img src='" + esc(crestUrl(o.q.team)) + "' width='18' height='18' alt=''>" : "") +
         "<span><b>" + esc(o.q.name) + "</b><em>" + esc(o.q.team) + " · " + esc(o.q.code) + (scope === "any" ? " · " + grpName(o.q.grp) : "") + "</em></span><i>" + Math.round(o.sim) + "%</i></button>";
     }).join("");
-    host.innerHTML = head + "<div class='pc-body'><div>" + pizza(p) + legend + "</div><div class='pc-sims'><div class='tp-h4'>" + bi("Most similar players", "השחקנים הכי דומים") + "</div>" + scopeBtns + sims +
+    host.innerHTML = head + "<div class='pc-report' id='pcReport'></div><div class='pc-body'><div>" + pizza(p) + legend + "</div><div class='pc-sims'><div class='tp-h4'>" + bi("Most similar players", "השחקנים הכי דומים") + "</div>" + scopeBtns + sims +
       "<p class='tp-note'>" + (scope === "any"
         ? bi("Players from other positions with the closest profile, with every outfield player as the yardstick: a full-back who plays like a midfielder, a midfielder who defends like a centre-back.",
              "שחקנים מעמדות אחרות עם הפרופיל הכי קרוב, כשכל שחקני השדה הם קנה המידה: מגן שמשחק כמו קשר, קשר שמגן כמו בלם.")
@@ -341,7 +341,96 @@
     });
     if (boardK) renderBoard(false);
     document.getElementById("pcExport").addEventListener("click", exportProfile);
+    renderReport();
     renderExtra();
+  }
+
+  /* ---------- written scouting report (every player) ----------
+     Every number in it comes from the player's own row, percentiles and match list: the text is
+     assembled from rules, nothing is estimated or invented. */
+  var G1 = { CB: ["centre-back", "בלם"], FB: ["full-back", "מגן"], CM: ["central midfielder", "קשר"], AM: ["attacking midfielder or winger", "קשר התקפי או כנף"],
+    FW: ["forward", "חלוץ"], GK: ["keeper", "שוער"] };
+  function roleScore(q) {
+    var ks = ROLE[q.grp] || [], s = 0, c = 0;
+    ks.forEach(function (k) { if (q.pct[k] != null) { s += q.pct[k]; c++; } });
+    return c ? s / c : null;
+  }
+  function statTxt(p, k, heb) {
+    var x = v(p, k), name = heb ? M[k].he : M[k].en;
+    var pre = "";
+    // lower-is-better stats: named by the strength ("Ball security"), with the raw stat spelled out next to its value
+    if (PZ_LAB[k]) { pre = (heb ? M[k].he : M[k].en.toLowerCase()) + " "; name = heb ? PZ_LAB[k][1] : PZ_LAB[k][0]; }
+    var val = pre + fmt(k, x) + (M[k].p90 ? (heb ? " למשחק" : " per 90") : (k === "pass_pct" || k === "save_pct" ? "%" : ""));
+    return name + " (" + val + (heb ? ", אחוזון " : ", percentile ") + p.pct[k] + ")";
+  }
+  function renderReport() {
+    var host = document.getElementById("pcReport"); if (!host) return;
+    if (!cur) { host.innerHTML = ""; return; }
+    var p = cur, g1 = G1[p.grp] || ["player", "שחקן"], gp = (GROUPS.filter(function (g) { return g[0] === p.grp; })[0] || ["", "players", "שחקנים"]);
+    var lines = [];
+    // 1 · overall: role score and its rank among the same position
+    var peers = POOL.filter(function (q) { return q.grp === p.grp; }).map(function (q) { return { q: q, s: roleScore(q) }; })
+      .filter(function (o) { return o.s != null; }).sort(function (a, b) { return b.s - a.s; });
+    var at = peers.map(function (o) { return o.q; }).indexOf(p), rs = roleScore(p);
+    if (rs != null && at >= 0) {
+      var tier = rs >= 80 ? ["one of the league's elite", "מהטובים בליגה"] : rs >= 65 ? ["clearly above average", "מעל הממוצע בבירור"] :
+        rs >= 50 ? ["solid", "סולידי"] : rs >= 35 ? ["below the league's average", "מתחת לממוצע הליגה"] : ["among the weakest", "מהחלשים"];
+      lines.push(bi(p.name + " is " + tier[0] + (/^[aeiou]/i.test(g1[0]) ? " as an " : " as a ") + g1[0] + ": " + ordinal(at + 1) + " of " + peers.length + " " + gp[1].toLowerCase() +
+          " on our role score (" + Math.round(rs) + "/100), from " + p.mins + " minutes in " + p.mp + " games.",
+        p.name + " " + tier[1] + " כ" + g1[1] + ": מקום " + (at + 1) + " מתוך " + peers.length + " " + gp[2] + " בציון התפקיד שלנו (" + Math.round(rs) + "/100), אחרי " +
+          p.mins + " דקות ב־" + p.mp + " משחקים.", "p"));
+    }
+    // 2 · strengths and weak spots: percentiles within the position
+    var ks = metricsFor(p.grp).filter(function (k) { return p.pct[k] != null; }).sort(function (a, b) { return p.pct[b] - p.pct[a]; });
+    var top = ks.filter(function (k) { return p.pct[k] >= 70; }).slice(0, 3), low = ks.filter(function (k) { return p.pct[k] <= 30; }).reverse().slice(0, 2);
+    if (top.length) lines.push(bi("Stands out in " + top.map(function (k) { return statTxt(p, k, false); }).join(", ") + ".",
+      "בולט ב" + top.map(function (k) { return statTxt(p, k, true); }).join(", ") + ".", "p"));
+    else lines.push(bi("No single stat in the top 30% of his position: an all-round profile rather than a specialist.",
+      "אין לו מדד אחד ב־30% העליונים בעמדה: פרופיל כללי ולא מומחה לדבר אחד.", "p"));
+    if (low.length) lines.push(bi("Weaker in " + low.map(function (k) { return statTxt(p, k, false); }).join(", ") + ".",
+      "חלש יחסית ב" + low.map(function (k) { return statTxt(p, k, true); }).join(", ") + ".", "p"));
+    else lines.push(bi("No clear weak spot: nothing in the bottom 30% of his position.", "אין נקודת חולשה בולטת: שום מדד ב־30% התחתונים בעמדה.", "p"));
+    // 3 · finishing against expectation (outfield) or shot-stopping (keepers)
+    if (p.grp === "GK") {
+      var gpv = p.gk_goals_prevented;
+      if (gpv != null) lines.push(bi(gpv >= 0.5 ? "Has saved about " + gpv.toFixed(1) + " goals more than an average keeper would from the shots he faced."
+          : gpv <= -0.5 ? "Has conceded about " + (-gpv).toFixed(1) + " goals more than an average keeper would from the shots he faced."
+          : "Is conceding about what an average keeper would from the shots he faced.",
+        gpv >= 0.5 ? "מנע בערך " + gpv.toFixed(1) + " שערים יותר משוער ממוצע היה מונע מהבעיטות שקיבל."
+          : gpv <= -0.5 ? "ספג בערך " + (-gpv).toFixed(1) + " שערים יותר משוער ממוצע היה סופג מהבעיטות שקיבל."
+          : "סופג בערך כמו שוער ממוצע מהבעיטות שקיבל.", "p"));
+    } else if ((p.npxg || 0) >= 1) {
+      var npg = p.npg != null ? p.npg : p.g, d = npg - p.npxg, band = 1.645 * Math.sqrt(p.npxg);
+      var en = npg + " non-penalty goals from " + p.npxg.toFixed(1) + " xG", hb = npg + " שערים בלי פנדלים מ־" + p.npxg.toFixed(1) + " xG";
+      lines.push(bi(Math.abs(d) > band ? en + (d > 0 ? ": finishing well above what his chances were worth, which rarely lasts a whole season." : ": well below what his chances were worth, so more goals should come if he keeps getting these chances.")
+          : Math.abs(d) >= 1.5 ? en + (d > 0 ? ": above what his chances were worth, though over this many chances that is still within normal variation." : ": below what his chances were worth, though over this many chances that is still within normal variation.")
+          : en + ": finishing about in line with the quality of his chances.",
+        Math.abs(d) > band ? hb + (d > 0 ? ": מסיים הרבה מעל שווי המצבים שלו, ודבר כזה לרוב לא מחזיק עונה שלמה." : ": הרבה מתחת לשווי המצבים שלו, כך שאם ימשיך לקבל מצבים כאלה השערים צפויים להגיע.")
+          : Math.abs(d) >= 1.5 ? hb + (d > 0 ? ": מעל שווי המצבים שלו, אבל בכמות מצבים כזו זה עדיין בגבול התנודה הרגילה." : ": מתחת לשווי המצבים שלו, אבל בכמות מצבים כזו זה עדיין בגבול התנודה הרגילה.")
+          : hb + ": מסיים בערך לפי איכות המצבים שלו.", "p"));
+    }
+    // 4 · closest profile in the league
+    var sim = similar(p, 1, false)[0];
+    if (sim) lines.push(bi("Closest profile in the league: " + sim.q.name + " (" + sim.q.team + "), " + Math.round(sim.sim) + "% similar.",
+      "הפרופיל הכי דומה בליגה: " + sim.q.name + " (" + sim.q.team + "), " + Math.round(sim.sim) + "% דמיון.", "p"));
+    // 5 · recent form, from the match list (player_pages, once loaded)
+    var r = ((window.LL_PLAYERPAGE || {})[season] || {})[key(p)];
+    if (r && r.f && r.f.length >= 6) {
+      var F = r.f.filter(function (m) { return m[5] > 0; }), last = F.slice(-5);
+      var avg = function (L) { var a = L.filter(function (m) { return m[6] != null; }); return a.length ? a.reduce(function (s, m) { return s + m[6]; }, 0) / a.length : null; };
+      var ra = avg(last), rsn = avg(F), gl = last.reduce(function (s, m) { return s + (m[7] || 0); }, 0), as = last.reduce(function (s, m) { return s + (m[8] || 0); }, 0);
+      if (ra != null && rsn != null) {
+        var trend = ra - rsn >= 0.25 ? ["in better form than his season average", "בכושר טוב יותר מהממוצע העונתי שלו"] : rsn - ra >= 0.25 ? ["below his season average", "מתחת לממוצע העונתי שלו"] : ["close to his season average", "קרוב לממוצע העונתי שלו"];
+        lines.push(bi("Last 5 games: average WhoScored rating " + ra.toFixed(2) + " against " + rsn.toFixed(2) + " for the season, " + trend[0] +
+            (p.grp !== "GK" ? ", with " + gl + (gl === 1 ? " goal" : " goals") + " and " + as + (as === 1 ? " assist" : " assists") : "") + ".",
+          "5 המשחקים האחרונים: ציון WhoScored ממוצע " + ra.toFixed(2) + " מול " + rsn.toFixed(2) + " בכל העונה, " + trend[1] +
+            (p.grp !== "GK" ? ", עם " + gl + " שערים ו־" + as + " בישולים" : "") + ".", "p"));
+      }
+    }
+    if (p.mins < SMALL) lines.push(bi("Small sample (" + p.mins + " minutes): read this as a first impression.", "מדגם קטן (" + p.mins + " דקות): כדאי לקרוא את זה כרושם ראשוני.", "p"));
+    host.innerHTML = "<div class='tp-h4'>" + bi("Scouting report", "דוח סקאוטינג") + "</div>" + lines.join("") +
+      "<p class='tp-note'>" + bi("Written automatically from this page's data: every number comes from the stats and percentiles here.",
+        "נכתב אוטומטית מהנתונים בעמוד: כל מספר מגיע מהסטטיסטיקה והאחוזונים כאן.") + "</p>";
   }
 
   /* ---------- profile extras: where they play, passing partners, form (player_pages/<season>.js, on demand) ---------- */
@@ -356,6 +445,7 @@
     }
     var r = PP[key(cur)];
     if (!r) { host.innerHTML = ""; return; }
+    renderReport();   // adds the recent-form line now that the match list is here
     host.innerHTML = "<div class='pc-x3'><div class='pc-xcard'><div class='tp-h4'>" + bi("Where they play", "איפה הוא משחק") + "</div>" + heatSvg(r.h) +
       "<p class='tp-note'>" + bi("Every touch this season, attacking left to right.", "כל הנגיעות העונה, בהתקפה משמאל לימין.") + "</p></div>" +
       "<div class='pc-xcard'><div class='tp-h4'>" + bi("Passing partners", "שותפי מסירה") + "</div>" + partners(r) + "</div></div>" +

@@ -479,7 +479,7 @@
         var legs = t.legs.map(function (id) {
           var m = byId[id]; if (!m) return "";
           var txt = m.played ? esc(m.home) + " " + m.hs + "-" + m.as + " " + esc(m.away) : esc(m.home) + " v " + esc(m.away) + " · " + esc(fmtDate(m.date));
-          return m.has_events ? '<a href="match.html?season=' + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id) + '">' + txt + "</a>" : txt;
+          return (m.has_events || !m.played) ? '<a href="match.html?season=' + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id) + '">' + txt + "</a>" : txt;
         }).join("<br>");
         var extra = [];
         if (t.aet) extra.push("aet");
@@ -505,7 +505,7 @@
     return bits.length ? bits.join(" · ") + " · " : "";
   }
   function matchRow(m) {
-    var link = m.has_events ? ("match.html?season=" + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id)) : null;
+    var link = (m.has_events || !m.played) ? ("match.html?season=" + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id)) : null;
     var inner =
       '<div class="mc-side home"><span class="nm">' + esc(m.home) + "</span>" + logoImg(m.home) + "</div>" +
       '<div class="mc-score">' + scoreCell(m) + "</div>" +

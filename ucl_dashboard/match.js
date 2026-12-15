@@ -117,11 +117,33 @@
 
   // Load the season bundle (head-to-head stats), then the match's own event file.
   loadSeasonData(function () {
+    var rec0 = matchRecord();
+    if (rec0 && !rec0.played && window.MATCH_PREVIEW) { bootPreview(rec0); return; }
     loadScript("matches_detail/" + encodeURIComponent(id) + ".js" + VER, function () {
       if (window.MATCH_DETAIL) boot(window.MATCH_DETAIL);
       else fail("Match data loaded but was empty.");
     }, function () { fail("No detailed data for this match (it may not have shot/pass events yet)."); });
   });
+
+  // An upcoming match has no detail file: show its header and the written preview (match_preview.js)
+  // with the odds, from the season bundle alone.
+  function bootPreview(rec) {
+    document.title = rec.home + " v " + rec.away + " · " + document.title.split(" · ").pop();
+    var ko = rec.kickoff ? new Date(rec.kickoff) : null, parts = [];
+    if (rec.matchday) parts.push("Matchday " + rec.matchday);
+    if (ko && !isNaN(ko)) parts.push(ko.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + ", " +
+      ko.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }));
+    else if (rec.date) parts.push(rec.date);
+    if (rec.venue) parts.push(rec.venue);
+    document.getElementById("matchRoot").innerHTML =
+      '<div class="scoreboard"><h1 class="sb-main">' +
+        '<div class="sb-team home"><span class="nm">' + esc(rec.home) + "</span>" + logoImg(rec.home) + "</div>" +
+        '<div class="sb-score">v</div>' +
+        '<div class="sb-team away">' + logoImg(rec.away) + '<span class="nm">' + esc(rec.away) + "</span></div>" +
+      '</h1><div class="sb-meta">' + parts.map(esc).join(" · ") + "</div></div>" +
+      '<section class="mv-block"><h2 class="mv-title">Match preview</h2><div id="mv-preview"></div></section>';
+    window.MATCH_PREVIEW.render(document.getElementById("mv-preview"), rec, window.WC_DATA);
+  }
 
   function fail(msg) {
     document.getElementById("matchRoot").innerHTML =
