@@ -74,12 +74,30 @@
     return (lang === "he" ? m.sh : m.s).replace("{v}", m.f(v));
   }
 
+  /* ---------- the club's colours: a two-colour stripe down the hero's edge (LL_INDEX.teamColors) ----------
+     a thin light outline keeps a black half (Juventus) visible on the dark card */
+  function kitStripe(el) {
+    var tc = IDX.teamColors || {}, f = function (s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+    var k = tc[team];
+    if (!k) for (var t in tc) if (f(t) === f(team)) { k = tc[t]; break; }
+    var lum = function (h) {
+      var n = parseInt(String(h || "").replace("#", ""), 16);
+      if (isNaN(n)) return -1;
+      var c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(function (v) { v /= 255; return v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92; });
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    var cs = (k || []).filter(function (c) { return lum(c) >= 0; });   // a near-black half keeps a light outline (team.css)
+    el.classList.toggle("tp-kit", cs.length > 0);
+    if (cs.length) { el.style.setProperty("--k1", cs[0]); el.style.setProperty("--k2", cs[1] || cs[0]); }
+  }
+
   /* ---------- hero ---------- */
   function renderHero() {
     var row = (D.standings || []).filter(function (r) { return r.team === team; })[0] || {};
     var T = TP.teams[team] || { formations: [] }, mt = T.metrics || {};
     var form = (row.form || []).map(function (r) { return '<i class="tp-form ' + (r === "W" ? "w" : r === "L" ? "l" : "d") + '">' + r + "</i>"; }).join("");
     var kpi = function (v, en, he) { return '<div class="tp-kpi"><b>' + v + "</b>" + bi(en, he) + "</div>"; };
+    kitStripe(document.getElementById("tpHero"));
     document.getElementById("tpHero").innerHTML =
       '<div class="tp-id">' + crest(team, 64) + "<div><h2>" + esc(team) + "</h2>" +
       '<div class="tp-sub">' + bi("Season", "עונה") + " " + esc(season.replace("-", "/")) +
