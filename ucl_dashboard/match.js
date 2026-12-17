@@ -131,8 +131,8 @@
     document.title = rec.home + " v " + rec.away + " · " + document.title.split(" · ").pop();
     var ko = rec.kickoff ? new Date(rec.kickoff) : null, parts = [];
     if (rec.matchday) parts.push("Matchday " + rec.matchday);
-    if (ko && !isNaN(ko)) parts.push(ko.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + ", " +
-      ko.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }));
+    if (ko && !isNaN(ko)) parts.push(ko.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + ", " +
+      ko.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }));
     else if (rec.date) parts.push(rec.date);
     if (rec.venue) parts.push(rec.venue);
     document.getElementById("matchRoot").innerHTML =
@@ -341,7 +341,7 @@
         home: { name: D.home.name, color: D.home.color, score: D.home.score },
         away: { name: D.away.name, color: D.away.color, score: D.away.score },
         matchday: rec && rec.matchday,
-        date: dt && !isNaN(dt) ? dt.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : D.date,
+        date: dt && !isNaN(dt) ? dt.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : D.date,
         venue: D.venue || "",
         season: SEASON,
         xg: D.shots && D.shots.length ? [sum("home"), sum("away")] : null,
@@ -476,7 +476,7 @@
     else if (D.stage && !/group stage/i.test(D.stage)) parts.push(D.stage);
     if (D.date) {
       var dt = new Date(D.date + "T00:00:00");
-      parts.push(isNaN(dt) ? D.date : dt.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }));
+      parts.push(isNaN(dt) ? D.date : dt.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }));
     }
     if (D.venue) parts.push(D.venue);
     if (SEASON) parts.push("Champions League " + SEASON.replace("-", "/"));

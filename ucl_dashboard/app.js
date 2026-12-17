@@ -165,7 +165,7 @@
     if (!d) return "";
     var dt = new Date(d + "T00:00:00");
     if (isNaN(dt)) return d;
-    return dt.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    return dt.toLocaleDateString("en-GB", { weekday: "short", month: "short", day: "numeric" });
   }
 
   /* ---------------- Shared scatter engine (ported verbatim from the WC2026 dashboard) ---- */
@@ -495,7 +495,7 @@
   function scoreCell(m) {
     if (m.played) return '<span class="sc">' + m.hs + " – " + m.as + "</span>";
     var t = m.kickoff ? new Date(m.kickoff) : null;
-    var time = (t && !isNaN(t)) ? t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+    var time = (t && !isNaN(t)) ? t.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) : "";
     return '<span class="sc up">' + (time || "vs") + "</span>";
   }
   function matchMeta(m) {
@@ -2361,6 +2361,13 @@
     heavyDirty.standouts = true; heavyDirty.teamlab = true; heavyDirty.playerlab = true;
     var active = document.querySelector("nav.tabs button.active");
     if (active) renderHeavyIfNeeded(active.dataset.view);
+    var upd = document.getElementById("updStamp"), gen = String(ALL.generated || "");
+    if (upd && gen) {
+      var gd = new Date(gen.slice(0, 10) + "T12:00:00"), gs = isNaN(gd) ? gen.slice(0, 10) : gd.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+      upd.textContent = "Updated " + gs + ", " + gen.slice(11, 16);
+      upd.setAttribute("data-he", "עודכן " + gs + ", " + gen.slice(11, 16));
+      upd.title = "When this competition's data was last built";
+    }
     var hud = document.getElementById("hudStatus");
     if (hud) hud.innerHTML = (D.stageNow && !isFirst({ stage: D.stageNow }) ? "<b>" + esc(STAGE_SHORT[D.stageNow] || "") + "</b>" : "MD <b>" + (D.counts.current_matchday || 0) + "</b>") + " · <b>" + (D.counts.played || 0) + "</b>/" +
       (D.counts.total || 0) + " played · <b>" + (D.counts.with_xg || 0) + "</b> xG · upd " + esc(String(ALL.generated || "").slice(5, 16));

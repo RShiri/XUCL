@@ -34,6 +34,10 @@
   function readHash() {
     var p = location.hash.replace(/^#/, "").split("/");
     var t = ""; try { t = decodeURIComponent(p[1] || ""); } catch (e) {}
+    if (!p[0]) {   // a shared link in query form: team.html?season=2026-27&team=Sevilla
+      var q = new URLSearchParams(location.search);
+      return { season: q.get("season") || "", team: q.get("team") || "" };
+    }
     return { season: p[0] || "", team: t };
   }
   function writeHash() { history.replaceState(null, "", "#" + season + "/" + encodeURIComponent(team)); }
@@ -353,11 +357,19 @@
     if (!D) { document.getElementById("tpHero").innerHTML = '<div class="empty"><b>Missing data for ' + esc(season) + "</b><span>Run build_data.py and build_split.py.</span></div>"; return; }
     if (!Object.keys(TP.teams).length) { renderNoRich(); return; }
     var teams = Object.keys(TP.teams).sort();
-    if (!TP.teams[team]) team = ((D.standings || [])[0] || {}).team || teams[0];
+    var asked = team, notFound = false;
+    if (team && !TP.teams[team]) {   // "sevilla", "Atletico Madrid" for "Atlético Madrid": match without case and accents
+      var fold = function (x) { return String(x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); };
+      team = teams.filter(function (t) { return fold(t) === fold(asked); })[0] || teams.filter(function (t) { return fold(t).indexOf(fold(asked)) >= 0; })[0] || "";
+      notFound = !team;
+    }
+    if (!TP.teams[team]) team = ((D.standings || []).filter(function (r) { return TP.teams[r.team]; })[0] || {}).team || teams[0];
     var ts = document.getElementById("teamSel");
     ts.innerHTML = teams.map(function (t) { return "<option" + (t === team ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
     writeHash();
     renderHero(); renderStory(); renderReport(); renderXI();
+    if (notFound) document.getElementById("tpHero").insertAdjacentHTML("afterbegin", '<p class="tp-notfound" data-he="' + esc("לא נמצא מועדון בשם \"" + asked + "\" בעונה " + season.replace("-", "/") + ". מוצג " + team + ".") + '">' +
+      esc('No club called "' + asked + '" in ' + season.replace("-", "/") + ". Showing " + team + ".") + "</p>");
     var T = TP.teams[team];
     goalMap("tpConcededMap", T.conceded, T.shotsAgainst, true);
     sumBlock("tpConcededSum", T.concededSum, T.conceded.length, leagueShares("concededSum"), true);

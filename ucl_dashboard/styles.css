@@ -739,3 +739,6 @@ a.plink.pl-prof { margin-inline-start: 12px; font: 600 12px var(--font-label, in
 .md-roundup p { margin: 0 0 6px; line-height: 1.55; font-size: 14px; }
 .md-roundup p:last-child { margin-bottom: 0; }
 html[data-site-lang="he"] .md-roundup { direction: rtl; text-align: right; }
+
+/* when the data was last built, beside the season picker (app.js) */
+.upd-stamp { font: 600 11px/1.2 var(--font-display, inherit); letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #8b929d); margin-inline-end: 12px; white-space: nowrap; }
