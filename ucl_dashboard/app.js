@@ -389,9 +389,35 @@
     }).join("");
   }
 
+  // xG for / against and expected points (xPts) per club over the first-phase games with xG
+  function xptsByTeam() {
+    var xs = {};
+    (D.matches || []).forEach(function (m) {
+      if (!m.played || !isFirst(m) || m.xg_home == null || m.xg_away == null) return;
+      var xp = matchXpts(m.xg_home, m.xg_away);
+      [[m.home, m.xg_home, m.xg_away, xp[0]], [m.away, m.xg_away, m.xg_home, xp[1]]].forEach(function (q) {
+        var o = xs[q[0]] || (xs[q[0]] = { n: 0, f: 0, a: 0, p: 0 });
+        o.n++; o.f += q[1]; o.a += q[2]; o.p += q[3];
+      });
+    });
+    return xs;
+  }
   function standingsTable(rows, opts) {
     opts = opts || {};
     var total = rows.length;
+    var xs = opts.compact ? {} : xptsByTeam(), hx = siteHe();
+    var showX = !opts.compact && rows.filter(function (r) { var o = xs[r.team]; return o && o.n >= r.P * 0.8; }).length >= total / 2;
+    function xCells(r) {
+      var o = xs[r.team];
+      if (!o || !o.n) return "<td class='c-x'>–</td><td class='c-x'>–</td><td class='c-xpts'>–</td>";
+      var d = r.Pts - o.p, sd = (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1);
+      var part = o.n < r.P ? (hx ? " (" + o.n + " משחקים עם xG)" : " (" + o.n + " games with xG)") : "";
+      var tip = (hx ? "נקודות צפויות " + o.p.toFixed(1) + ", בפועל " + r.Pts + " (" + sd + ")"
+                    : "Expected points " + o.p.toFixed(1) + ", actual " + r.Pts + " (" + sd + ")") + part;
+      return "<td class='c-x'>" + o.f.toFixed(1) + "</td><td class='c-x'>" + o.a.toFixed(1) + "</td>" +
+        "<td class='c-xpts' title='" + esc(tip) + "'>" + o.p.toFixed(1) +
+        "<small class='xd" + (d >= 2 ? " up" : d <= -2 ? " dn" : "") + "'>" + sd + "</small></td>";
+    }
     var body = rows.map(function (r) {
       return '<tr class="' + zoneOf(r.rank, total) + '">' +
         '<td class="pos">' + r.rank + "</td>" +
@@ -399,13 +425,18 @@
         "<td>" + r.P + "</td><td>" + r.W + "</td><td>" + r.D + "</td><td>" + r.L + "</td>" +
         (opts.compact ? "" : "<td>" + r.GF + "</td><td>" + r.GA + "</td>") + "<td>" + (r.GD > 0 ? "+" + r.GD : r.GD) + "</td>" +
         '<td class="pts">' + r.Pts + "</td>" +
-        (opts.compact ? "" : "<td>" + (r.ppda != null ? r.ppda.toFixed(1) : "–") + "</td>") +
+        (showX ? xCells(r) : "") +
+        (opts.compact ? "" : "<td class='c-ppda'>" + (r.ppda != null ? r.ppda.toFixed(1) : "–") + "</td>") +
         (opts.compact ? "" : '<td class="form-cell">' + formDots(r.form) + "</td>") +
         (opts.reach ? "<td>" + reachChip(r.team) + "</td>" : "") + "</tr>";
     }).join("");
     return "<table class='standings'><thead><tr><th>#</th><th class='team'>Team</th>" +
       "<th>P</th><th>W</th><th>D</th><th>L</th>" + (opts.compact ? "" : "<th>GF</th><th>GA</th>") + "<th>GD</th><th>Pts</th>" +
-      (opts.compact ? "" : "<th title='Passes allowed per defensive action in your defensive two-thirds — season average, lower = more intense pressing'>PPDA</th>" +
+      (showX ? "<th class='c-x' title='" + (hx ? "סך ה-xG שהקבוצה יצרה" : "Expected goals created") + "'>xGF</th>" +
+        "<th class='c-x' title='" + (hx ? "סך ה-xG שהקבוצה ספגה" : "Expected goals conceded") + "'>xGA</th>" +
+        "<th class='c-xpts' title='" + (hx ? "נקודות צפויות לפי ה-xG בכל משחק; המספר הקטן: נקודות בפועל פחות צפויות"
+          : "Expected points from each match's xG; the small number is actual points minus expected") + "'>xPts</th>" : "") +
+      (opts.compact ? "" : "<th class='c-ppda' title='Passes allowed per defensive action in your defensive two-thirds — season average, lower = more intense pressing'>PPDA</th>" +
         "<th class='form-cell'>Form</th>") +
       (opts.reach ? "<th><span data-he='הגיעה עד'>Went on to</span></th>" : "") +
       "</tr></thead><tbody>" + body + "</tbody></table>";
@@ -519,6 +550,20 @@
     var ko = m.played && (m.aet || m.pens) ? '<div class="mc-xg">' + (m.pens ? "Penalties " + m.pens.join("-") : "After extra time") + "</div>" : "";
     return open + '<div class="mc-date">' + esc(matchMeta(m)) + fmtDate(m.date) + "</div>" + inner + xg + ko + close;
   }
+  // data/stars_<season>.js (RSoccer's make_pages.py): each match's best-rated player, for the round-up's
+  // player of the round. Loaded the first time a single round is shown; cb redraws once it is in.
+  var _starsLoading = {};
+  function starsFor(cb) {
+    var S = window.LL_STARS && window.LL_STARS[season];
+    if (S || _starsLoading[season]) return S || null;
+    _starsLoading[season] = true;
+    var sc = document.createElement("script"), s0 = season;
+    sc.src = "data/stars_" + encodeURIComponent(s0) + ".js?v=" + encodeURIComponent(IDX.v || "");
+    sc.onload = function () { if (s0 === season && window.LL_STARS && window.LL_STARS[s0]) cb(); };
+    sc.onerror = function () { sc.remove(); };   // no file (e.g. this repo's own build): the round-up goes without
+    document.head.appendChild(sc);
+    return null;
+  }
   function renderMatches() {
     var q = (mSearch.value || "").toLowerCase().trim();
     var mode = mStatus.value;
@@ -538,7 +583,7 @@
     var out = Object.keys(byMd).sort(function (a, b) { return roundOrder(a) - roundOrder(b); }).map(function (md) {
       var group = byMd[md].sort(function (a, b) { return (a.kickoff || a.date).localeCompare(b.kickoff || b.date) || String(a.group || "").localeCompare(String(b.group || "")); });
       // one round on screen: its written round-up (matchday_roundup.js); the league-phase table line only for league-phase rounds
-      var ru = (mdFilter !== "all" && !q && window.MD_ROUNDUP) ? window.MD_ROUNDUP(D.matches, md, { key: roundKey, table: md.indexOf("md") === 0 && !isGroups(), tableFilter: isFirst }) : "";
+      var ru = (mdFilter !== "all" && !q && window.MD_ROUNDUP) ? window.MD_ROUNDUP(D.matches, md, { key: roundKey, table: md.indexOf("md") === 0 && !isGroups(), tableFilter: isFirst, stars: starsFor(renderMatches) }) : "";
       return '<div class="md-block"><h3 class="md-head">' + roundHtml(md) + "</h3>" + ru +
         '<div class="match-grid">' + group.map(matchRow).join("") + "</div></div>";
     }).join("");
@@ -2243,6 +2288,8 @@
   function pct(x) { return x <= 0 ? "–" : x >= 0.995 ? "99%+" : (x * 100).toFixed(x < 0.1 ? 1 : 0) + "%"; }
   function bar(x, cls) { return '<div class="pbar"><span class="' + cls + '" style="width:' + Math.max(2, x * 100).toFixed(0) + '%"></span><em>' + pct(x) + "</em></div>"; }
   function renderProjection() {
+    var acc = document.getElementById("projAcc");
+    if (acc && window.FORECAST_CHECK) { try { window.FORECAST_CHECK.render(acc, D, season); } catch (e) { acc.innerHTML = ""; } }
     var uclN = 8;
     var host = document.getElementById("projTable");
     var banner = document.getElementById("projChamp");
@@ -2564,7 +2611,24 @@
     return n + " " + w[0] + " · " + ok + " " + w[1] + " · " + (n - ok) + " " + w[2] + " · " + (n ? Math.round(100 * ok / n) : 0) + "%";
   }
 
-  function plEvents(team, name) { var t = ((window.LL_PLAYERLAB || {})[season] || {})[team] || {}; return t[name] || { shots: [], dribbles: [], passes: [] }; }
+  function plEvents(team, name) { var t = plUnpack(team) || {}; return t[name] || { shots: [], dribbles: [], passes: [] }; }
+  // import_league.py packs these files (tools/pack.py pack_lab): every row's last cell, the opponent, is an
+  // index into "_o". Undone once per team, in place.
+  function plUnpack(team) {
+    var S = (window.LL_PLAYERLAB || {})[season] || {}, t = S[team];
+    if (!t || !t._o) return t;
+    var o = t._o, out = {};
+    Object.keys(t).forEach(function (n) {
+      if (n === "_o") return;
+      var pl = t[n], q = {};
+      Object.keys(pl).forEach(function (k) {
+        var v = pl[k];
+        q[k] = Array.isArray(v) ? v.map(function (r) { var c = r.slice(); c[c.length - 1] = o[c[c.length - 1]]; return c; }) : v;
+      });
+      out[n] = q;
+    });
+    return (S[team] = out);
+  }
   function plDataFor(ev, kind) { return kind === "prog" ? (ev.passes || []).filter(function (q) { return q[5]; }) : (ev[kind] || []); }
   function plLoadTeam(team, cb) {
     if (((window.LL_PLAYERLAB || {})[season] || {})[team]) { cb(); return; }

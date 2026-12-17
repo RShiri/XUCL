@@ -12,6 +12,7 @@
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function profUrl(name) { return "player_compare.html#" + season + "/" + encodeURIComponent(team + " @@ " + name); }
+  function ordinal(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
   function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
   function f2(x) { return (Math.round(x * 100) / 100).toFixed(2); }
   function bi(en, he, tag) { tag = tag || "span"; return "<" + tag + ' data-he="' + esc(he) + '">' + esc(en) + "</" + tag + ">"; }
@@ -124,18 +125,38 @@
     var T = TP.teams[team], mt = T.metrics || {}, n = TP.n || 20, L = TP.league || {};
     var keys = Object.keys(M).filter(function (k) { return mt[k]; });
     var strong = keys.filter(function (k) { return mt[k][1] <= 3; }).sort(function (a, b) { return mt[a][1] - mt[b][1]; }).slice(0, 5);
-    var weak = keys.filter(function (k) { return mt[k][1] >= n - 2; }).sort(function (a, b) { return mt[b][1] - mt[a][1]; }).slice(0, 5);
+    // weaknesses: the competition's bottom 3, and also metrics well below the club's OWN level (5+ places under
+    // its median rank and in the bottom half) and clearly worse than the average (half a standard deviation or
+    // more), so a top side's soft spots show too (the same rule as the league team pages)
+    var ranks = keys.map(function (k) { return mt[k][1]; }).sort(function (a, b) { return a - b; });
+    var med = ranks.length ? ranks[Math.floor((ranks.length - 1) / 2)] : n / 2;
+    var relCut = Math.max(Math.ceil(n / 2), med + 5);
+    function badGap(k) {
+      var vals = [], best = null;
+      Object.keys(TP.teams).forEach(function (t) {
+        var q = (TP.teams[t].metrics || {})[k];
+        if (q && q[0] != null) { vals.push(q[0]); if (q[1] === 1) best = q[0]; }
+      });
+      if (vals.length < 4 || best == null) return 1;
+      var mean = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+      var sd = Math.sqrt(vals.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / vals.length);
+      if (!sd) return 0;
+      return (mean - mt[k][0]) * (best >= mean ? 1 : -1) / sd;
+    }
+    function isRel(k) { return mt[k][1] < n - 2 && mt[k][1] >= relCut && badGap(k) >= 0.5; }
+    var weak = keys.filter(function (k) { return mt[k][1] >= n - 2 || isRel(k); }).sort(function (a, b) { return mt[b][1] - mt[a][1]; }).slice(0, 5);
     function item(k, good) {
-      var v = mt[k][0], r = mt[k][1];
+      var v = mt[k][0], r = mt[k][1], rel = !good && isRel(k);
       return '<li class="' + (good ? "pos" : "neg") + '"><span class="tp-rank">' + (good ? "#" + r : "#" + r) + "</span><div><b>" + bi(M[k].en, M[k].he) + "</b>" +
         '<span class="tp-sent" data-he="' + esc(metricText(k, v, "he") + " (ממוצע כל המועדונים " + M[k].f(L[k]) + ")") + '">' +
-        esc(metricText(k, v, "en") + " (all-club avg " + M[k].f(L[k]) + ")") + "</span></div></li>";
+        esc(metricText(k, v, "en") + " (all-club avg " + M[k].f(L[k]) + ")") + "</span>" +
+        (rel ? '<span class="tp-rel" data-he="' + esc("מתחת לרמה של הקבוצה עצמה (בדרך כלל סביב מקום " + med + ")") + '">' + esc("below the club's own level (usually around " + ordinal(med) + ")") + "</span>" : "") + "</div></li>";
     }
     var none = function (en, he) { return '<li class="none">' + bi(en, he) + "</li>"; };
     var cols = '<div class="tp-sw"><h3 class="pos">' + bi("Strengths", "חוזקות") + "</h3><ul>" +
       (strong.length ? strong.map(function (k) { return item(k, true); }).join("") : none("No metric in the top 3 of the competition.", "אין מדד בין 3 הטובים בתחרות.")) +
       '</ul></div><div class="tp-sw"><h3 class="neg">' + bi("Weaknesses", "חולשות") + "</h3><ul>" +
-      (weak.length ? weak.map(function (k) { return item(k, false); }).join("") : none("No metric in the bottom 3 of the competition.", "אין מדד בין 3 החלשים בתחרות.")) + "</ul></div>";
+      (weak.length ? weak.map(function (k) { return item(k, false); }).join("") : none("No clear weakness: no metric in the bottom 3, or well below the club's own level.", "אין חולשה ברורה: אף מדד לא בין 3 החלשים או הרבה מתחת לרמה של הקבוצה.")) + "</ul></div>";
     // full ranking strip: every metric, rank 1 (left) .. 20 (right)
     var strip = keys.sort(function (a, b) { return mt[a][1] - mt[b][1]; }).map(function (k) {
       var r = mt[k][1], pct = (r - 1) / Math.max(1, n - 1) * 100, cls = r <= 3 ? "pos" : r >= n - 2 ? "neg" : "";

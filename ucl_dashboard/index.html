@@ -537,6 +537,7 @@
     </div>
     <div id="projChamp"></div>
     <div class="card" style="padding:0;overflow:hidden;margin-top:16px"><div class="table-scroll" id="projTable"></div></div>
+    <div id="projAcc" class="fc"></div>
   </section>
 
   <div class="footer-note" id="footNote" aria-live="polite"></div>
@@ -548,7 +549,9 @@
      bundle data/<season>.js is fetched on demand by app.js (build_split.py writes both). -->
 <script src="data/index.js?v=a3d48d999e"></script>
 <script src="database/manifest.js"></script>
+<script src="data/domestic.js"></script>   <!-- RSoccer only (make_pages.py): domestic form for the odds; a 404 elsewhere is harmless -->
 <script src="match_preview.js"></script>
+<script src="forecast_check.js"></script>
 <script src="matchday_roundup.js"></script>
 <script src="app.js?v=3fd09eee13"></script>
 </body>
