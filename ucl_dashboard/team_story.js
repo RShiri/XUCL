@@ -33,7 +33,7 @@
     var wdl = [g.filter(function (x) { return x.r === "W"; }).length, g.filter(function (x) { return x.r === "D"; }).length, g.filter(function (x) { return x.r === "L"; }).length];
     if (opts.cup) P.push(bi(team + " have played " + n + " games: " + wdl[0] + " won, " + wdl[1] + " drawn, " + wdl[2] + " lost (" + f2(ppg) + " points a game)" + (row.rank ? "; " + ordinal(row.rank) + " in the league-phase table" : "") + ".",
       team + " שיחקה " + n + " משחקים: " + wdl[0] + " ניצחונות, " + wdl[1] + " תיקו, " + wdl[2] + " הפסדים (" + f2(ppg) + " נקודות למשחק)" + (row.rank ? "; מקום " + row.rank + " בטבלת שלב הליגה" : "") + ".", "p"));
-    else P.push(bi(team + " are " + ordinal(row.rank || 0) + " with " + pts + " points from " + n + " games (" + f2(ppg) + " a game, a pace of about " + Math.round(ppg * rounds) + " over " + rounds + " games).",
+    else P.push(bi(team + (row.rank ? " are " + ordinal(row.rank) : " have") + " with " + pts + " points from " + n + " games (" + f2(ppg) + " a game, a pace of about " + Math.round(ppg * rounds) + " over " + rounds + " games).",
       team + " במקום ה־" + (row.rank || "–") + " עם " + pts + " נקודות מ־" + n + " משחקים (" + f2(ppg) + " למשחק, קצב של כ־" + Math.round(ppg * rounds) + " נקודות ב־" + rounds + " משחקים).", "p"));
     // 2 · points against expected points, and the xG table
     var gx = g.filter(function (x) { return x.xf != null && x.xa != null; });
@@ -67,9 +67,10 @@
     function longest(test) { var best = 0, cur = 0, end = -1; g.forEach(function (x, i) { cur = test(x) ? cur + 1 : 0; if (cur > best) { best = cur; end = i; } }); return { n: best, end: end }; }
     var unb = longest(function (x) { return x.r !== "L"; }), wl = longest(function (x) { return x.r !== "W"; }), ws = longest(function (x) { return x.r === "W"; });
     var runs = [], runsH = [];
-    if (ws.n >= 3) { runs.push("a best winning run of " + ws.n); runsH.push("רצף ניצחונות של " + ws.n); }
-    if (unb.n >= 4 && unb.n > ws.n) { runs.push(unb.n + " unbeaten in a row" + (unb.end === n - 1 ? " (still going)" : "")); runsH.push(unb.n + " משחקים ברצף בלי הפסד" + (unb.end === n - 1 ? " (הרצף עדיין נמשך)" : "")); }
-    if (wl.n >= 4) { runs.push(wl.n + " without a win" + (wl.end === n - 1 ? " (still going)" : "")); runsH.push(wl.n + " משחקים בלי ניצחון" + (wl.end === n - 1 ? " (עדיין נמשך)" : "")); }
+    // the longest run this season; "(still going)" only when it runs up to the latest game
+    if (ws.n >= 3) { runs.push("best winning run " + ws.n + (ws.end === n - 1 ? " (still going)" : "")); runsH.push("רצף הניצחונות הארוך " + ws.n + (ws.end === n - 1 ? " (עדיין נמשך)" : "")); }
+    if (unb.n >= 4 && unb.n > ws.n) { runs.push("longest unbeaten run " + unb.n + (unb.end === n - 1 ? " (still going)" : "")); runsH.push("הרצף הארוך בלי הפסד " + unb.n + (unb.end === n - 1 ? " (עדיין נמשך)" : "")); }
+    if (wl.n >= 4) { runs.push("longest run without a win " + wl.n + (wl.end === n - 1 ? " (still going)" : "")); runsH.push("הרצף הארוך בלי ניצחון " + wl.n + (wl.end === n - 1 ? " (עדיין נמשך)" : "")); }
     if (runs.length) P.push(bi("Runs: " + runs.join("; ") + ".", "רצפים: " + runsH.join("; ") + ".", "p"));
     // 5 · home and away
     var hm = g.filter(function (x) { return x.h; }), aw = g.filter(function (x) { return !x.h; });
@@ -88,8 +89,10 @@
       if (behind && x.pts > 0) { won += x.pts; nw++; }
       if (ahead && x.pts < 3) { lost += 3 - x.pts; nl++; }
     });
-    if (nw || nl) P.push(bi("Character: " + won + " points won after falling behind (" + nw + " games), " + lost + " dropped from winning positions (" + nl + " games).",
-      "אופי: " + won + " נקודות אחרי פיגור (" + nw + " משחקים), " + lost + " נקודות שאבדו ממצב של יתרון (" + nl + " משחקים).", "p"));
+    var pl = function (k, w) { return k + " " + w + (k === 1 ? "" : "s"); };
+    var plH = function (k, one, many) { return k === 1 ? one : k + " " + many; };
+    if (nw || nl) P.push(bi("Character: " + pl(won, "point") + " won after falling behind (" + pl(nw, "game") + "), " + pl(lost, "point") + " dropped from winning positions (" + pl(nl, "game") + ").",
+      "אופי: " + plH(won, "נקודה אחת", "נקודות") + " אחרי פיגור (" + plH(nw, "משחק אחד", "משחקים") + "), " + plH(lost, "נקודה אחת", "נקודות") + " שאבדו ממצב של יתרון (" + plH(nl, "משחק אחד", "משחקים") + ").", "p"));
     // 7 · best and worst results
     var by = function (sgn) { return g.slice().sort(function (p, q) { return sgn * ((q.f - q.a) - (p.f - p.a)) || sgn * (q.f - p.f); })[0]; };
     var best = by(1), worst = by(-1), res = function (x, he) { return (x.h ? (he ? "בבית מול " : "at home to ") : (he ? "בחוץ מול " : "away at ")) + x.opp + " " + x.f + "-" + x.a; };

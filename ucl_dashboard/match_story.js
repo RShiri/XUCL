@@ -5,7 +5,7 @@
    row in the season bundle (may be null), season the bundle itself (for form streaks).
    English with Hebrew in data-he (the site's language switch swaps it). */
 (function () {
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function bi(en, he, tag, cls) { tag = tag || "p"; return "<" + tag + (cls ? ' class="' + cls + '"' : "") + ' data-he="' + esc(he) + '">' + esc(en) + "</" + tag + ">"; }
   function sum(a, f) { return a.reduce(function (t, x) { return t + (f(x) || 0); }, 0); }
   function f2(x) { return (Math.round(x * 100) / 100).toFixed(2); }

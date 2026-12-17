@@ -4,7 +4,7 @@
    rated least likely, from match_preview.js when it is loaded), the result that went against the
    chances (xG), the game with the most chances, and the top of the table after the round. */
 (function () {
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function bi(en, he) { return '<p data-he="' + esc(he) + '">' + esc(en) + "</p>"; }
   function f2(x) { return (Math.round(x * 100) / 100).toFixed(2); }
   function pc(x) { return Math.round(x * 100) + "%"; }
@@ -69,10 +69,22 @@
     var open = withXg.slice().sort(function (a, b) { return (b.xg_home + b.xg_away) - (a.xg_home + a.xg_away); })[0];
     if (open && open.xg_home + open.xg_away >= 3.5) P.push(bi("Most chances: " + sc(open) + ", with " + f2(open.xg_home + open.xg_away) + " xG between them.",
       "הכי הרבה מצבים: " + sc(open) + ", עם " + f2(open.xg_home + open.xg_away) + " xG בסך הכול."));
-    // 5 · the table after the round (games up to the last kick-off of this matchday)
-    var last = round.map(when).sort().pop();
+    // 5 · games moved well away from the round's dates (postponed, or played early)
+    var days = function (m) { return Date.parse(when(m).slice(0, 10)) / 864e5; };
+    var ds = all.filter(function (m) { return when(m); }).map(days).sort(function (a, b) { return a - b; });
+    var mid = ds.length ? ds[Math.floor(ds.length / 2)] : null;
+    var moved = mid == null ? [] : round.filter(function (m) { return Math.abs(days(m) - mid) > 6; });
+    if (moved.length) {
+      var md0 = function (m) { var d = new Date(when(m).slice(0, 10) + "T12:00:00Z"); return d.getUTCDate() + "." + (d.getUTCMonth() + 1); };
+      P.push(bi("Played on another date: " + moved.map(function (m) { return sc(m) + " (" + md0(m) + ")"; }).join(", ") + ".",
+        "שוחק בתאריך אחר: " + moved.map(function (m) { return sc(m) + " (" + md0(m) + ")"; }).join(", ") + "."));
+    }
+    // 6 · the table after the round: only once most of it is played, up to its last kick-off
+    //     on the round's own dates (a game moved weeks away doesn't pull later results in)
+    var inRound = round.filter(function (m) { return moved.indexOf(m) < 0; });
+    var last = inRound.map(when).sort().pop();
     var T = table(played.filter(function (m) { return when(m) <= last && (!opts.tableFilter || opts.tableFilter(m)); }));
-    if (opts.table !== false && T.length >= 2) {
+    if (opts.table !== false && T.length >= 2 && last && round.length * 2 >= all.length) {
       var gap = T[0].p - T[1].p;
       P.push(bi("After the round " + T[0].t + " lead on " + T[0].p + " points, " + (gap ? gap + " clear of " + T[1].t : "level with " + T[1].t + " on points") + ".",
         "אחרי המחזור " + T[0].t + " בראש עם " + T[0].p + " נקודות, " + (gap ? gap + " לפני " + T[1].t : "בשוויון נקודות עם " + T[1].t) + "."));

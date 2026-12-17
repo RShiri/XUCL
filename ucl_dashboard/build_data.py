@@ -194,8 +194,12 @@ def build_matches(season, schedule):
         sources = []
         ppda_home = ppda_away = None
 
+        xg_home_fotmob = xg_away_fotmob = None
         rich = _load_rich(season, fid)
         if rich:
+            # FotMob's own xG, kept aside for the Match Centre's xG source comparison
+            fm_xg = (rich.get("stats_by_source") or {}).get("fotmob", {}).get("xg") or {}
+            xg_home_fotmob, xg_away_fotmob = fm_xg.get("home"), fm_xg.get("away")
             ms = rich.get("match_stats") or {}
             stats = _stat_line(ms)
             sources = rich.get("_sources", [])
@@ -250,6 +254,7 @@ def build_matches(season, schedule):
             "has_events": has_events,
             "xg_home": xg_home, "xg_away": xg_away,
             "xg_estimated": xg_estimated,
+            "xg_home_fotmob": xg_home_fotmob, "xg_away_fotmob": xg_away_fotmob,
             "png": _find_png(season, fid),
             "stats": stats,
             "sources": sources,

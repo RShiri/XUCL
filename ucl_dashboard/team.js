@@ -44,8 +44,10 @@
     xga:    { en: "Chances allowed", he: "מצבים ליריבה", s: "allows {v} xG per game", sh: "מאפשרת {v} xG למשחק", f: f2 },
     gf:     { en: "Goals scored", he: "שערי זכות", s: "scores {v} goals per game", sh: "כובשת {v} שערים למשחק", f: f2 },
     ga:     { en: "Goals conceded", he: "שערי חובה", s: "concedes {v} goals per game", sh: "סופגת {v} שערים למשחק", f: f2 },
-    finish: { en: "Finishing vs xG", he: "גימור מול xG", s: "scores {v} per game more than its chances are worth", sh: "כובשת {v} למשחק יותר משווי המצבים שלה", f: f2, signed: true },
-    keep:   { en: "Defending vs xG", he: "הגנה מול xG", s: "concedes {v} per game fewer than the chances it allows", sh: "סופגת {v} למשחק פחות משווי המצבים שהיא מאפשרת", f: f2, signed: true },
+    finish: { en: "Finishing vs xG", he: "גימור מול xG", s: "scores {v} per game more than its chances are worth", sh: "כובשת {v} למשחק יותר משווי המצבים שלה",
+              sn: "scores {v} per game fewer than its chances are worth", shn: "כובשת {v} למשחק פחות משווי המצבים שלה", f: f2, signed: true },
+    keep:   { en: "Defending vs xG", he: "הגנה מול xG", s: "concedes {v} per game fewer than the chances it allows are worth", sh: "סופגת {v} למשחק פחות משווי המצבים שהיא מאפשרת",
+              sn: "concedes {v} per game more than the chances it allows are worth", shn: "סופגת {v} למשחק יותר משווי המצבים שהיא מאפשרת", f: f2, signed: true },
     shots:  { en: "Shots", he: "בעיטות", s: "takes {v} shots per game", sh: "בועטת {v} פעמים למשחק", f: f1 },
     shotsA: { en: "Shots allowed", he: "בעיטות ליריבה", s: "allows {v} shots per game", sh: "מאפשרת {v} בעיטות למשחק", f: f1 },
     bigA:   { en: "Big chances allowed", he: "הזדמנויות גדולות ליריבה", s: "allows {v} big chances per game", sh: "מאפשרת {v} הזדמנויות גדולות למשחק", f: f2 },
@@ -62,8 +64,10 @@
     crossA: { en: "Crosses allowed", he: "הגבהות ליריבה", s: "allows {v} completed crosses per game", sh: "מאפשרת {v} הגבהות מוצלחות למשחק", f: f1 }
   };
   function metricText(k, v, lang) {
-    var m = M[k], val = (m.signed && v > 0 ? "+" : "") + m.f(v);
-    return (lang === "he" ? m.sh : m.s).replace("{v}", val);
+    var m = M[k];
+    // a signed metric reads by its sign: "-0.42 fewer" said the opposite of what it meant
+    if (m.signed && v < 0) return (lang === "he" ? m.shn : m.sn).replace("{v}", m.f(-v));
+    return (lang === "he" ? m.sh : m.s).replace("{v}", m.f(v));
   }
 
   /* ---------- hero ---------- */
