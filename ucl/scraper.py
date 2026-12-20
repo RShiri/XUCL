@@ -1128,6 +1128,7 @@ def whoscored_fetch_match(ws_url: str, timeout: int = 30) -> dict | None:
         marker = "matchCentreData:"
         idx    = html.find(marker)
         if idx == -1:
+            _note_block(html)
             log.warning("WhoScored: matchCentreData not found in page source.")
             return None
 
@@ -1190,6 +1191,30 @@ def _ws_slug_key(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", lower).strip("-")
 
 
+def _ws_ordered(text: str, h_keys, a_keys) -> bool:
+    """True when the home club's name comes before the away club's. WhoScored slugs are
+    <competition>-<season>-<home>-<away>, and both clubs also meet the other way round that
+    season: checking only that both names are there could return the reverse fixture."""
+    for h in h_keys:
+        i = text.find(h) if h else -1
+        if i >= 0 and any(a and text.rfind(a) >= i + len(h) for a in a_keys):
+            return True
+    return False
+
+
+# Set when WhoScored answered with a Cloudflare page; backfill.py reads it to stop asking.
+WS_STATUS = {"blocked": False}
+_CF_MARKS = ("Just a moment", "cf-browser-verification", "Attention Required",
+             "Enable JavaScript and cookies")
+
+
+def _note_block(html: str) -> bool:
+    hit = any(m in (html or "") for m in _CF_MARKS)
+    if hit:
+        WS_STATUS["blocked"] = True
+    return hit
+
+
 def _ws_cache_lookup(home_name: str, away_name: str) -> int | None:
     """Check whoscored_ids.json for a pre-known match ID."""
     cache_path = Path(__file__).parent / "whoscored_ids.json"
@@ -1201,7 +1226,7 @@ def _ws_cache_lookup(home_name: str, away_name: str) -> int | None:
         a_key = _ws_slug_key(away_name)
         for ws_id, entry in cache.items():
             slug = entry.get("slug", "")
-            if h_key in slug and a_key in slug:
+            if _ws_ordered(slug, [h_key], [a_key]):
                 log.info("WhoScored: cache hit — ID %s for %s vs %s", ws_id, home_name, away_name)
                 return int(ws_id)
     except Exception as exc:
@@ -1293,7 +1318,7 @@ def whoscored_search_match_id(home_name: str, away_name: str) -> int | None:
                 for el in links:
                     href = el.get_attribute("href") or ""
                     combined = re.sub(r"[^a-z0-9]", "", href.lower())
-                    if h_key in combined and a_key in combined:
+                    if _ws_ordered(combined, [h_key], [a_key]):
                         m = re.search(r"/matches/(\d+)/", href)
                         if m:
                             mid = int(m.group(1))
@@ -1315,8 +1340,7 @@ def whoscored_search_match_id(home_name: str, away_name: str) -> int | None:
                 if not clicked:
                     if week == 0:
                         src = driver.page_source or ""
-                        blocked = any(k in src for k in ("Just a moment", "cf-browser-verification",
-                                                         "Attention Required"))
+                        blocked = _note_block(src)
                         log.warning("WhoScored: no calendar control on %s (%d match link(s), %d bytes%s)",
                                     base, len(links), len(src), ", looks Cloudflare-blocked" if blocked else "")
                     break  # start of the season (or no calendar) — try the next base
@@ -1390,6 +1414,11 @@ def _merge_sources(by_source: "dict[str, dict]") -> dict:
 # BUILD UCL MATCH JSON
 # ══════════════════════════════════════════════════════════════════════════
 
+def _schedule_row(match_id) -> dict:
+    """This match in our own schedule: the fallback when a source's score or date can't be read."""
+    return next((m for m in _load_schedule() if str(m.get("fotmob_id")) == str(match_id)), {})
+
+
 def build_match_json(fm_data: dict, ws_data: dict | None,
                      xml_match: dict | None = None) -> dict:
     """
@@ -1408,7 +1437,7 @@ def build_match_json(fm_data: dict, ws_data: dict | None,
         away_name = FOTMOB_NAME_OVERRIDES.get(xml_match.get("away", {}).get("name", "Away"), xml_match.get("away", {}).get("name", "Away"))
         home_id   = xml_match.get("home", {}).get("id")
         away_id   = xml_match.get("away", {}).get("id")
-        score_str = xml_match.get("status", {}).get("scoreStr", "0 - 0")
+        score_str = xml_match.get("status", {}).get("scoreStr") or ""
         utc_time  = xml_match.get("status", {}).get("utcTime", "")
         general   = {"matchId": xml_match.get("id", 0)}
     else:
@@ -1421,7 +1450,7 @@ def build_match_json(fm_data: dict, ws_data: dict | None,
         away_id   = away_info.get("id")
         home_name = FOTMOB_NAME_OVERRIDES.get(home_info.get("name", "Home"), home_info.get("name", "Home"))
         away_name = FOTMOB_NAME_OVERRIDES.get(away_info.get("name", "Away"), away_info.get("name", "Away"))
-        score_str = header.get("status", {}).get("scoreStr", "0 - 0")
+        score_str = header.get("status", {}).get("scoreStr") or ""
         utc_time  = header.get("status", {}).get("utcTime", "")
 
     try:
@@ -1429,13 +1458,21 @@ def build_match_json(fm_data: dict, ws_data: dict | None,
         home_score = int(parts[0].strip())
         away_score = int(parts[1].strip())
     except Exception:
-        home_score = away_score = 0
+        # Never invent a 0-0: use our schedule's score, or WhoScored's goals below; with neither
+        # the scrape fails and is tried again on the next run.
+        row = _schedule_row(general.get("matchId"))
+        home_score, away_score = row.get("home_score"), row.get("away_score")
+        if (home_score is None or away_score is None) and not (ws_data and ws_data.get("events")):
+            raise ValueError(f"no readable score for {home_name} v {away_name} ({score_str!r})")
 
     try:
         dt = datetime.fromisoformat(utc_time.replace("Z", "+00:00"))
         date_str = dt.strftime("%Y-%m-%d")
     except Exception:
-        date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        row = _schedule_row(general.get("matchId"))
+        date_str = str(row.get("kickoff_utc") or row.get("date") or (ws_data or {}).get("startDate") or "")[:10]
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_str):   # today's date would file it on the wrong day
+            raise ValueError(f"no readable date for {home_name} v {away_name} ({utc_time!r})")
 
     venue_info = _parse_fotmob_venue(fm_data) if not fotmob_unavailable else {
         "venue": "", "city": "", "country": "", "stage": "Champions League"
@@ -1756,8 +1793,10 @@ def fetch_and_save(fotmob_id: int, season: str = "2025-26", fotmob_only: bool = 
                         fotmob_id, out_path.name)
             return None
 
-    with open(out_path, "w", encoding="utf-8") as fh:
+    tmp = Path(str(out_path) + ".part")      # a shutdown mid-write must not leave half a match file
+    with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(match_json, fh, indent=2)
+    os.replace(tmp, out_path)
 
     _fetched_ids.add(fotmob_id)
     log.info("Saved → %s", out_path)
