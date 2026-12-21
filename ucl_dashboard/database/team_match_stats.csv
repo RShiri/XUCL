@@ -5,8 +5,8 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 6106404,2026-09-08,LASK,AEK Athens,away,0,1,52,11,3,473,79,3,3,2,15,33,1.28
 6106242,2026-09-08,Real Madrid,Inter,home,2,1,36,16,8,377,85,9,7,7,12,49,4.01
 6106242,2026-09-08,Inter,Real Madrid,away,1,2,64,21,7,671,91,4,3,6,10,51,2.04
-6106272,2026-09-08,Borussia Dortmund,Villarreal,home,3,2,52,19,6,557,88,6,4,5,15,44,3.31
-6106272,2026-09-08,Villarreal,Borussia Dortmund,away,2,3,48,14,6,505,85,2,2,4,10,56,1.29
+6106272,2026-09-08,Borussia Dortmund,Villarreal,home,3,2,52,18,6,557,88,6,4,5,15,44,3.31
+6106272,2026-09-08,Villarreal,Borussia Dortmund,away,2,3,48,13,6,505,85,2,2,4,10,56,1.29
 6106286,2026-09-08,FC Porto,Manchester City,home,0,2,36,5,0,376,80,0,0,8,10,51,0.18
 6106286,2026-09-08,Manchester City,FC Porto,away,2,0,64,20,10,670,91,6,4,0,17,49,2.73
 6106311,2026-09-08,Lille,Real Betis,home,2,3,44,6,2,476,85,1,0,2,11,49,0.6
@@ -19,7 +19,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 6106237,2026-09-09,Slovan Bratislava,Paris Saint-Germain,away,1,6,28,9,4,302,75,1,0,8,6,55,0.74
 6106246,2026-09-09,Liverpool,Atlético Madrid,home,2,1,45,14,5,456,82,4,3,3,11,54,1.86
 6106246,2026-09-09,Atlético Madrid,Liverpool,away,1,2,55,9,4,551,84,1,0,3,10,46,0.66
-6106280,2026-09-09,Sporting CP,Galatasaray,home,3,1,39,9,5,391,81,2,1,3,13,54,1.58
+6106280,2026-09-09,Sporting CP,Galatasaray,home,3,1,39,8,5,391,81,2,1,3,13,54,1.58
 6106280,2026-09-09,Galatasaray,Sporting CP,away,1,3,61,10,3,622,86,2,2,2,11,46,1.33
 6106318,2026-09-09,Napoli,Arsenal,home,0,1,42,5,3,473,84,0,0,6,12,44,0.27
 6106318,2026-09-09,Arsenal,Napoli,away,1,0,58,26,8,645,90,5,5,3,11,56,3.59
@@ -54,7 +54,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 6106417,2026-10-13,Viking,Bayern München,home,3,3,35,8,5,328,71,1,0,5,12,58,0.61
 6106417,2026-10-13,Bayern München,Viking,away,3,3,65,25,8,619,86,3,1,2,8,42,2.88
 6106309,2026-10-14,Feyenoord,Como,home,3,2,48,13,5,547,86,0,0,3,19,45,0.56
-6106309,2026-10-14,Como,Feyenoord,away,2,3,52,12,5,589,90,3,1,3,18,55,1.21
+6106309,2026-10-14,Como,Feyenoord,away,2,3,52,11,5,589,90,3,1,3,18,55,1.21
 6106405,2026-10-14,LASK,Liverpool,home,3,6,36,12,4,340,78,4,2,2,7,40,1.99
 6106405,2026-10-14,Liverpool,LASK,away,6,3,64,26,9,616,89,5,2,1,4,60,2.91
 6106254,2026-10-14,Manchester City,Paris Saint-Germain,home,2,4,54,27,9,550,83,6,6,6,10,63,3.05
@@ -69,7 +69,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 6106315,2026-10-14,Borussia Dortmund,Bodø/Glimt,away,0,1,52,9,4,630,83,1,1,2,8,39,0.61
 6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,home,3,1,54,12,4,468,89,2,1,2,16,42,1.35
 6106337,2026-10-14,AEK Athens,Shakhtar Donetsk,away,1,3,46,13,3,402,84,5,4,1,17,58,1.68
-6106396,2026-10-14,Slovan Bratislava,VfB Stuttgart,home,0,3,36,16,1,377,80,1,1,6,11,47,0.87
+6106396,2026-10-14,Slovan Bratislava,VfB Stuttgart,home,0,3,36,15,1,377,80,1,1,6,11,47,0.87
 6106396,2026-10-14,VfB Stuttgart,Slovan Bratislava,away,3,0,64,16,8,674,86,5,4,1,15,53,1.93
 6106333,2026-10-20,Fenerbahçe,Slavia Prague,home,2,2,49,15,4,446,80,2,1,2,12,55,1.27
 6106333,2026-10-20,Slavia Prague,Fenerbahçe,away,2,2,51,15,4,461,81,3,1,2,15,45,1.51
@@ -86,10 +86,10 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 6106287,2026-10-20,FC Porto,PSV Eindhoven,home,0,1,40,14,4,450,81,3,3,2,7,47,1.65
 6106287,2026-10-20,PSV Eindhoven,FC Porto,away,1,0,60,18,3,659,86,4,3,3,9,53,2.28
 6106320,2026-10-20,Napoli,Bodø/Glimt,home,4,3,43,17,8,522,88,3,2,3,7,61,1.85
-6106320,2026-10-20,Bodø/Glimt,Napoli,away,3,4,57,16,6,688,90,5,3,5,5,39,2.8
+6106320,2026-10-20,Bodø/Glimt,Napoli,away,3,4,57,15,6,688,90,5,3,5,5,39,2.8
 6106397,2026-10-20,VfB Stuttgart,Atlético Madrid,home,1,1,54,18,5,557,86,2,2,2,15,44,1.36
 6106397,2026-10-20,Atlético Madrid,VfB Stuttgart,away,1,1,46,10,3,479,83,0,0,4,7,56,0.54
-6106312,2026-10-21,Lille,Galatasaray,home,2,4,56,16,5,552,86,4,2,1,9,46,1.77
+6106312,2026-10-21,Lille,Galatasaray,home,2,4,56,15,5,552,86,4,2,1,9,46,1.77
 6106312,2026-10-21,Galatasaray,Lille,away,4,2,44,10,4,449,80,5,2,4,10,54,1.83
 6106410,2026-10-21,Como,Manchester United,home,4,1,55,11,8,697,89,4,1,3,10,47,1.93
 6106410,2026-10-21,Manchester United,Como,away,1,4,45,13,4,579,87,1,0,4,11,53,0.82
@@ -102,7 +102,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 6106281,2026-10-21,Sporting CP,LASK,home,2,3,62,16,4,621,89,5,3,4,10,58,3.24
 6106281,2026-10-21,LASK,Sporting CP,away,3,2,38,11,7,377,82,1,0,2,22,42,1.0
 6106285,2026-10-21,Aston Villa,Viking,home,3,1,54,21,10,554,89,8,6,2,7,51,3.49
-6106285,2026-10-21,Viking,Aston Villa,away,1,3,46,11,3,463,87,1,0,8,14,49,0.79
+6106285,2026-10-21,Viking,Aston Villa,away,1,3,46,10,3,463,87,1,0,8,14,49,0.79
 6106297,2026-10-21,Club Brugge,Lens,home,3,0,57,11,5,721,88,4,1,6,6,53,2.84
 6106297,2026-10-21,Lens,Club Brugge,away,0,3,43,19,7,558,84,6,6,2,10,47,2.45
 6106300,2026-10-21,Real Betis,Feyenoord,home,1,0,47,23,10,541,89,2,1,2,8,48,2.11
@@ -135,7 +135,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 6106288,2026-11-04,Napoli,FC Porto,away,1,4,49,11,6,526,83,2,1,4,11,45,1.2
 6106303,2026-11-04,PSV Eindhoven,Club Brugge,home,1,2,62,27,9,664,85,4,4,1,8,58,3.0
 6106303,2026-11-04,Club Brugge,PSV Eindhoven,away,2,1,38,10,3,416,75,4,2,7,10,42,1.56
-6106322,2026-11-04,RB Leipzig,Manchester City,home,2,3,35,15,6,393,84,2,1,3,20,38,0.96
+6106322,2026-11-04,RB Leipzig,Manchester City,home,2,3,35,14,6,393,84,2,1,3,20,38,0.96
 6106322,2026-11-04,Manchester City,RB Leipzig,away,3,2,65,12,5,704,90,4,2,4,7,62,2.19
 6106389,2026-11-04,Slavia Prague,Arsenal,home,1,2,44,18,6,394,83,4,3,3,15,41,2.22
 6106389,2026-11-04,Arsenal,Slavia Prague,away,2,1,56,12,5,508,83,6,4,4,10,59,2.61
@@ -144,7 +144,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 6106420,2026-11-04,Viking,Sabah FK,home,4,1,50,21,8,513,81,4,2,3,5,53,2.71
 6106420,2026-11-04,Sabah FK,Viking,away,1,4,50,16,4,492,80,1,0,4,9,47,1.11
 6106317,2026-11-24,Bodø/Glimt,LASK,home,1,0,66,9,2,832,90,1,1,0,5,51,0.85
-6106317,2026-11-24,LASK,Bodø/Glimt,away,0,1,34,6,0,436,81,1,1,1,14,49,0.41
+6106317,2026-11-24,LASK,Bodø/Glimt,away,0,1,34,5,0,436,81,1,1,1,14,49,0.41
 6106339,2026-11-24,Galatasaray,Aston Villa,home,1,0,45,9,2,397,78,1,0,0,13,59,0.65
 6106339,2026-11-24,Aston Villa,Galatasaray,away,0,1,55,4,0,480,86,0,0,1,12,41,0.18
 6106243,2026-11-24,Real Madrid,PSV Eindhoven,home,5,1,61,24,9,656,90,8,5,0,6,63,3.95
@@ -153,7 +153,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 6106256,2026-11-24,Napoli,Manchester City,away,2,2,38,9,3,430,82,2,1,5,9,40,0.96
 6106259,2026-11-24,Arsenal,Borussia Dortmund,home,1,1,63,30,4,625,85,4,4,3,7,58,2.31
 6106259,2026-11-24,Borussia Dortmund,Arsenal,away,1,1,37,13,4,362,78,2,1,3,13,42,1.32
-6106307,2026-11-24,Feyenoord,FC Porto,home,0,1,57,22,7,554,83,1,1,3,10,55,1.11
+6106307,2026-11-24,Feyenoord,FC Porto,home,0,1,57,21,7,554,83,1,1,3,10,55,1.11
 6106307,2026-11-24,FC Porto,Feyenoord,away,1,0,43,9,3,424,83,1,1,6,13,45,0.95
 6106325,2026-11-24,RB Leipzig,Lens,home,3,1,58,16,7,595,87,3,1,2,12,49,1.69
 6106325,2026-11-24,Lens,RB Leipzig,away,1,3,42,11,3,423,79,3,2,4,13,51,1.16
@@ -176,7 +176,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 6106294,2026-11-25,Club Brugge,Liverpool,home,0,3,53,17,5,576,83,1,1,1,9,44,1.06
 6106294,2026-11-25,Liverpool,Club Brugge,away,3,0,47,13,4,506,82,3,1,5,13,56,1.97
 6106310,2026-11-25,Lille,Bayern München,home,2,1,36,15,3,433,82,4,3,7,2,63,1.97
-6106310,2026-11-25,Bayern München,Lille,away,1,2,64,13,7,783,89,2,1,2,11,37,1.06
+6106310,2026-11-25,Bayern München,Lille,away,1,2,64,12,7,783,89,2,1,2,11,37,1.06
 6106336,2026-11-25,Shakhtar Donetsk,Fenerbahçe,home,0,1,55,8,2,515,87,1,1,4,12,50,0.54
 6106336,2026-11-25,Fenerbahçe,Shakhtar Donetsk,away,1,0,45,13,5,429,82,2,1,2,14,50,1.31
 6106329,2026-12-08,Villarreal,Sabah FK,home,4,2,60,25,10,607,89,10,8,4,12,47,5.16
