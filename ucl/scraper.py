@@ -35,6 +35,8 @@ from pathlib import Path
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_REPO_ROOT))
 
+from ucl.shot_rules import team_counts  # noqa: E402
+
 try:
     from dotenv import load_dotenv
     load_dotenv(_REPO_ROOT / ".env", override=False)
@@ -657,7 +659,6 @@ def _compute_ws_stats(events: list, home_tid, away_tid) -> dict:
     xG is intentionally absent — WhoScored events carry no expected-goals data.
     """
     SHOT_ALL = {"Goal", "SavedShot", "MissedShots", "ShotOnPost", "BlockedShot"}
-    SHOT_ON  = {"Goal", "SavedShot"}
     DUEL     = {"Aerial", "Tackle", "TakeOn"}
 
     # Drop penalty-shootout kicks (period 5): they decide the tie but are not match
@@ -671,9 +672,9 @@ def _compute_ws_stats(events: list, home_tid, away_tid) -> dict:
         return {"home": fn(home_tid), "away": fn(away_tid)}
 
     shots = per_team(lambda tid: sum(1 for e in events if _t(e) in SHOT_ALL and e.get("teamId") == tid))
-    sot   = per_team(lambda tid: sum(1 for e in events if _t(e) in SHOT_ON  and e.get("teamId") == tid))
-    # Save events belong to the goalkeeper's (defending) team.
-    saves = per_team(lambda tid: sum(1 for e in events if _t(e) == "Save" and e.get("teamId") == tid))
+    # Blocked shots are not on target, and a Save event can be an outfield block: see shot_rules.py.
+    counts = team_counts(events, home_tid, away_tid)
+    sot, saves = counts["shots_on_target"], counts["saves"]
     # A Foul event is logged twice — Successful for the team that won it,
     # Unsuccessful for the team that committed it. "Fouls" = fouls committed.
     fouls = per_team(lambda tid: sum(1 for e in events
@@ -864,8 +865,8 @@ def _fotmob_shot_type(s: dict) -> str:
     et = str(s.get("eventType") or "")
     if et == "Goal":
         return "Goal"
-    if s.get("isBlocked"):
-        return "BlockedShot"
+    if s.get("isBlocked"):          # cleared off the goal line: on target, as FotMob counts it
+        return "SavedShot" if s.get("isSavedOffLine") else "BlockedShot"
     if et in ("Post", "ShotOnPost"):
         return "ShotOnPost"
     if et in ("AttemptSaved", "SavedShot") or s.get("isOnTarget"):

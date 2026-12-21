@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from xg_core_v3.score import XGScorer   # v3: 23-feature, event-based (needs the whole match)
 from xg_core.xa_score import XAScorer   # xA unchanged (new artifact is a drop-in)
 from xgot_core.score import XGOTScorer  # placement-based xGOT (on-target shots only)
+from ucl.shot_rules import is_on_target  # noqa: E402
 
 _LEAGUE = "UCL"           # per-league calibration shift inside the artifacts
 _XG = XGScorer()          # loads xg_core_v3/xg_artifact.json
@@ -96,6 +97,19 @@ def match_xg_map(match_data):
     return out
 
 
+# The xGOT model was trained while blocked shots still counted as on target (they arrive as SavedShot,
+# see ucl/shot_rules.py), so on the shots that really reached the goal it came out 5% low: 10,467 xGOT
+# for 11,018 goals. Corrected on the log-odds, fitted 2026-12-21 on those 36,588 shots (all six
+# competitions, 2022-27); with each season held out, goals / xGOT went from 1.03-1.08 to 0.98-1.02.
+_XGOT_CAL = (1.037, 0.138)
+
+
+def _recalibrate_xgot(p):
+    p = min(max(p, 0.001), 0.999)
+    z = _XGOT_CAL[0] * math.log(p / (1 - p)) + _XGOT_CAL[1]
+    return round(min(1 / (1 + math.exp(-z)), 0.97), 3)
+
+
 def match_xgot_by_event(match_data):
     """id(event) -> calibrated xGOT for every on-target shot (Goal/SavedShot,
     non-penalty) in the match. Same id(event)-not-eventId reasoning as
@@ -111,9 +125,11 @@ def match_xgot_by_event(match_data):
         dn = t.get("displayName") if isinstance(t, dict) else None
         if dn == "Pass":
             prev_pass = ev
+        if not is_on_target(ev):          # off target, or blocked before it reached the goal
+            continue
         xgot = _XGOT.xgot_from_shot_event(ev, byid, prev_pass, league=_LEAGUE)
         if xgot is not None:
-            out[id(ev)] = xgot
+            out[id(ev)] = _recalibrate_xgot(xgot)
     return out
 
 

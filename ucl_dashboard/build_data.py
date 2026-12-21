@@ -25,6 +25,8 @@ import shutil
 import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from ucl.shot_rules import team_counts  # noqa: E402
 from xg_model import team_xg_from_events, team_ppda_from_events  # shared shot-extraction + xG (matches the PNGs)
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from ucl.stages import format_of, assign_stages, FIRST_PHASE  # noqa: E402  (groups vs league phase, KO rounds)
@@ -202,6 +204,13 @@ def build_matches(season, schedule):
             xg_home_fotmob, xg_away_fotmob = fm_xg.get("home"), fm_xg.get("away")
             ms = rich.get("match_stats") or {}
             stats = _stat_line(ms)
+            # The stored counts of matches scraped before 2026-12-21 include blocked shots (and
+            # outfield blocks as saves): count both again from the events. FotMob-only matches
+            # carry FotMob's own numbers, which are right.
+            if "whoscored" in (rich.get("_sources") or ["whoscored"]) and rich.get("events"):
+                tc = team_counts(rich["events"], rich.get("home", {}).get("teamId"), rich.get("away", {}).get("teamId"))
+                stats["sot"] = [tc["shots_on_target"]["home"], tc["shots_on_target"]["away"]]
+                stats["saves"] = [tc["saves"]["home"], tc["saves"]["away"]]
             sources = rich.get("_sources", [])
             has_events = bool(rich.get("events"))
             # WhoScored is authoritative for the score whenever we have its event data. FotMob's

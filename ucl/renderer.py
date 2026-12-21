@@ -34,6 +34,7 @@ from matplotlib.patches import FancyBboxPatch
 from matplotlib.lines import Line2D
 from mplsoccer import Pitch, VerticalPitch
 
+from ucl.shot_rules import is_on_target
 from ucl.team_colors import get_team_colors
 
 # ── Coordinate + shot helpers (inlined — renderer is self-contained) ────────
@@ -170,7 +171,7 @@ def build_shot_df(match_data: dict, team_name: str) -> pd.DataFrame:
             "player":       _player_name(match_data, ev.get("playerId")),
             "full_name":    _player_full_name(match_data, ev.get("playerId")),
             "is_goal":      type_name == "Goal",
-            "is_on_target": type_name in ("SavedShot", "Goal"),
+            "is_on_target": is_on_target(ev),
             "xG":           xg_by_event.get(id(ev), 0.0),
             "body_part":    body,
             "situation":    situation,
