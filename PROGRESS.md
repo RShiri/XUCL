@@ -34,6 +34,7 @@ py ucl/progress_log.py lesson --failed "what not to repeat"
 <!-- progress:scrapes -->
 | When | Season | Trigger | Target | Result | Took | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-21 07:00 | 2026-27 | backfill.py | 0 match(es) | ⚠️ no data | 1s | — |
 | 2026-12-13 01:43 | 2026-27 | backfill.py | 9 match(es) | ✅ 9 saved | 9m 59s | — |
 | 2026-12-10 01:13 | 2026-27 | backfill.py | 10 match(es) | ✅ 10 saved | 9m 34s | — |
 | 2026-12-09 22:56 | 2026-27 | backfill.py | 3 match(es) | ✅ 3 saved | 8m 11s | — |

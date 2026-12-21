@@ -3,12 +3,12 @@
  "stat": "Distance per match",
  "unit": "km/match",
  "source": "https://data.fotmob.com/stats/42/season/47760/phys_tdc_team.json",
- "fetched_utc": "2026-12-12T23:33:16+00:00",
+ "fetched_utc": "2026-12-21T05:00:50+00:00",
  "teams": [
   {
    "team": "Bodø/Glimt",
    "team_id": "8402",
-   "km": 123.5,
+   "km": 125.15,
    "matches": 6
   },
   {
@@ -32,6 +32,12 @@
   {
    "team": "LASK",
    "team_id": "9977",
+   "km": 121.57,
+   "matches": 6
+  },
+  {
+   "team": "Lens",
+   "team_id": "8588",
    "km": 121.57,
    "matches": 6
   },
@@ -60,9 +66,9 @@
    "matches": 6
   },
   {
-   "team": "Lens",
-   "team_id": "8588",
-   "km": 120.29,
+   "team": "FC Porto",
+   "team_id": "9773",
+   "km": 120.74,
    "matches": 6
   },
   {
@@ -96,9 +102,9 @@
    "matches": 6
   },
   {
-   "team": "FC Porto",
-   "team_id": "9773",
-   "km": 119.31,
+   "team": "PSV Eindhoven",
+   "team_id": "8640",
+   "km": 119.33,
    "matches": 6
   },
   {
@@ -117,12 +123,6 @@
    "team": "Napoli",
    "team_id": "9875",
    "km": 118.93,
-   "matches": 6
-  },
-  {
-   "team": "PSV Eindhoven",
-   "team_id": "8640",
-   "km": 118.84,
    "matches": 6
   },
   {
@@ -152,7 +152,7 @@
   {
    "team": "Atlético Madrid",
    "team_id": "9906",
-   "km": 118.13,
+   "km": 118.18,
    "matches": 6
   },
   {
@@ -176,7 +176,7 @@
   {
    "team": "Como",
    "team_id": "10171",
-   "km": 116.73,
+   "km": 116.93,
    "matches": 6
   },
   {
@@ -206,19 +206,19 @@
   {
    "team": "Real Betis",
    "team_id": "8603",
-   "km": 114.21,
+   "km": 113.98,
+   "matches": 6
+  },
+  {
+   "team": "Liverpool",
+   "team_id": "8650",
+   "km": 113.41,
    "matches": 6
   },
   {
    "team": "Real Madrid",
    "team_id": "8633",
    "km": 112.8,
-   "matches": 6
-  },
-  {
-   "team": "Liverpool",
-   "team_id": "8650",
-   "km": 112.76,
    "matches": 6
   }
  ]
