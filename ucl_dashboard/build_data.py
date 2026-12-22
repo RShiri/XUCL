@@ -26,7 +26,7 @@ import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from ucl.shot_rules import team_counts  # noqa: E402
+from ucl.shot_rules import team_counts, final_score, has_extra_time  # noqa: E402
 from xg_model import team_xg_from_events, team_ppda_from_events  # shared shot-extraction + xG (matches the PNGs)
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from ucl.stages import format_of, assign_stages, FIRST_PHASE  # noqa: E402  (groups vs league phase, KO rounds)
@@ -223,7 +223,12 @@ def build_matches(season, schedule):
             # both wrong once the match is scraped. The rich fulltime score matches the event-derived
             # score for every match in every season, so trust it when events exist; else fall back
             # to the schedule (and fill a missing schedule score from the rich file if we have one).
-            rhs, ras = rich.get("home", {}).get("score"), rich.get("away", {}).get("score")
+            # WhoScored's fulltime score is the 90-minute one: a match that went to extra time takes
+            # its score from the goal events (final_score). If the schedule says extra time but the
+            # events carry no extra-time period, the schedule's score is the one to trust.
+            rhs, ras = final_score(rich)
+            if f.get("aet") and not has_extra_time(rich.get("events")) and hs is not None and as_ is not None:
+                rhs, ras = hs, as_
             if rich.get("events"):
                 if rhs is not None:
                     hs = rhs
@@ -247,21 +252,34 @@ def build_matches(season, schedule):
             if xg_home is None or xg_away is None:
                 xg_home, xg_away = stats["xg"][0], stats["xg"][1]
 
+        # Postponed, abandoned or cancelled (schedule status "C"): never counts in the table,
+        # even when a rich file holds the events of an abandoned game.
+        cancelled = f.get("status") == "C" or bool(f.get("cancelled"))
+        if cancelled:
+            hs = as_ = None
         played = hs is not None and as_ is not None
         has_stats = stats["xg"][0] is not None or stats["shots"][0] is not None
+        # Penalty shoot-out: FotMob's schedule leaves it out for some ties, so fall back to the
+        # kicks WhoScored recorded (the raw file's penalty_score).
+        pens = f.get("pens")
+        if not pens and rich:
+            ph, pa = (rich.get("home") or {}).get("penalty_score"), (rich.get("away") or {}).get("penalty_score")
+            if ph is not None and pa is not None:
+                pens = [int(ph), int(pa)]
         matches.append({
             "id": str(fid),
             "fotmob_id": fid,
             "date": f.get("date") or "",
             "matchday": f.get("matchday"),
             "stage": f.get("stage"), "group": f.get("group"), "leg": f.get("leg"),
-            "aet": bool(f.get("aet")), "pens": f.get("pens"),
+            "aet": bool(f.get("aet") or pens or (rich and has_extra_time(rich.get("events")))), "pens": pens,
             "venue": (rich or {}).get("meta", {}).get("venue", "") if rich else "",
             "home": home, "away": away,
             "home_id": f.get("home_id"), "away_id": f.get("away_id"),
             "hs": hs, "as": as_,
             "played": played,
             "upcoming": not played,
+            **({"cancelled": True} if cancelled else {}),
             "kickoff": f.get("kickoff_utc") or "",
             "has_stats": bool(has_stats),
             "has_events": has_events,
