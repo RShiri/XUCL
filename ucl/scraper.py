@@ -35,7 +35,7 @@ from pathlib import Path
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_REPO_ROOT))
 
-from ucl.shot_rules import team_counts  # noqa: E402
+from ucl.shot_rules import team_counts, has_extra_time, goals_from_events  # noqa: E402
 
 try:
     from dotenv import load_dotenv
@@ -913,6 +913,11 @@ def _parse_fotmob_shots(fm_data: dict, home_id: int, away_id: int) -> list[dict]
         minute = (s.get("min", 0) or 0) + (s.get("minAdded") or 0)
         period = str(s.get("period") or "")
         half2 = period.startswith("Second") or (not period and (s.get("min", 0) or 0) > 45)
+        # WhoScored's period numbers: extra time is 3 / 4 and a penalty shoot-out 5, so a
+        # FotMob-only knockout match keeps its extra-time goals and leaves the shoot-out out.
+        _pl = period.lower()
+        period_value = (5 if "shoot" in _pl or "penalt" in _pl else
+                        (3 if "first" in _pl else 4) if "extra" in _pl else 2 if half2 else 1)
         events.append({
             "id":           float(s.get("id", 0)),
             "eventId":      s.get("id", 0),
@@ -923,7 +928,7 @@ def _parse_fotmob_shots(fm_data: dict, home_id: int, away_id: int) -> list[dict]
             "y":            y,
             "expandedMinute": minute,
             "period":       {"displayName": period or ("SecondHalf" if half2 else "FirstHalf"),
-                             "value": 2 if half2 else 1},
+                             "value": period_value},
             "type":         {"displayName": ev_type, "value": 16 if is_goal else 13},
             "outcomeType":  {"displayName": "Successful" if is_goal else "Unsuccessful",
                              "value": 1 if is_goal else 0},
@@ -1368,6 +1373,12 @@ _FLOAT_STATS = {"xg"}
 # larger" rule must not be applied per side (maxing both sides would push the sum past
 # 100). Keep one source's coherent pair instead -- the one summing closest to 100.
 _PAIR_STATS = {"possession", "duels_won"}
+# FotMob measures these two directly (possession by time on the ball, duels from its own
+# feed), while the WhoScored line derives them from pass counts / events: FotMob's pair wins.
+_PREFER_FOTMOB = {"possession", "duels_won"}
+# Source name of the stat line counted from FotMob's shotmap in a match saved from FotMob alone
+# (never "whoscored": no WhoScored data went into it).
+FOTMOB_SHOTMAP_SOURCE = "fotmob_shotmap"
 
 
 def _merge_sources(by_source: "dict[str, dict]") -> dict:
@@ -1391,6 +1402,13 @@ def _merge_sources(by_source: "dict[str, dict]") -> dict:
         pairs = [d[k] for d in by_source.values() if isinstance(d.get(k), dict)]
         if not pairs:
             continue
+        if k in _PREFER_FOTMOB:
+            fm = [d[k] for n, d in by_source.items()
+                  if n.startswith("fotmob") and n != FOTMOB_SHOTMAP_SOURCE and isinstance(d.get(k), dict)
+                  and d[k].get("home") is not None and d[k].get("away") is not None]
+            if fm:
+                merged[k] = {"home": fm[0]["home"], "away": fm[0]["away"]}
+                continue
         if k in _PAIR_STATS:
             def _imbalance(p):
                 h, a = p.get("home"), p.get("away")
@@ -1406,6 +1424,12 @@ def _merge_sources(by_source: "dict[str, dict]") -> dict:
                     continue
                 v = max(vals)
                 merged.setdefault(k, {})[side] = round(v, 2) if k in _FLOAT_STATS else int(round(v))
+    # Pass accuracy from the merged counts, so the three numbers agree (the larger accuracy of
+    # two sources need not belong to the larger pass counts).
+    pt, pa = merged.get("passes_total") or {}, merged.get("passes_accurate") or {}
+    for side in ("home", "away"):
+        if pt.get(side) and pa.get(side) is not None:
+            merged.setdefault("passes_accuracy", {})[side] = int(round(100 * pa[side] / pt[side]))
     return merged
 
 
@@ -1520,6 +1544,11 @@ def build_match_json(fm_data: dict, ws_data: dict | None,
                 away_score = _ga
             log.info("WhoScored fulltime missing — derived score %d-%d from goal events",
                      home_score, away_score)
+        # WhoScored's fulltime is the 90-minute score: after extra time the result is the
+        # goals in the events (own goals for the other side, shoot-out kicks left out).
+        if has_extra_time(events):
+            home_score, away_score = goals_from_events(events, home_tid, away_tid)
+            log.info("Extra time: score %d-%d from the goal events", home_score, away_score)
         # Patch names into WhoScored data if FotMob was unavailable
         if fotmob_unavailable:
             ws_home["name"] = home_name
@@ -1571,7 +1600,7 @@ def build_match_json(fm_data: dict, ws_data: dict | None,
         ws_stats = _compute_ws_stats(events, home_tid, away_tid)
         ws_stats["big_chances_missed"] = {"home": _bc_missed(home_tid),
                                           "away": _bc_missed(away_tid)}
-        stats_by_source["whoscored"] = ws_stats
+        stats_by_source["whoscored" if (ws_data and ws_data.get("events")) else FOTMOB_SHOTMAP_SOURCE] = ws_stats
 
     match_stats = _merge_sources(stats_by_source)
 
