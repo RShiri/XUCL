@@ -15,6 +15,7 @@ py ucl/progress_log.py lesson --failed "what not to repeat"
 ## Platform updates & changes
 
 <!-- progress:platform -->
+- **2026-12-21** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 356s
 - **2026-12-13** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 1067s
 - **2026-12-10** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 622s
 - **2026-12-09** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 960s
