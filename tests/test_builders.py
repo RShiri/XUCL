@@ -179,22 +179,21 @@ def test_weekly_update_never_stages_everything():
     assert src.index("log_platform(summary") < src.index("_stage()\n        rc, msg = _git(\"commit\"")
 
 
-# --- shipped data: knockout ties after extra time and on penalties ------------------------------
-
-def _season(s):
-    p = os.path.join(ROOT, "ucl_dashboard", "data", f"{s}.js")
-    for line in open(p, encoding="utf-8"):
-        if line.startswith(f'window.LL_DATA.seasons["{s}"]='):
-            return json.loads(line[line.index("=") + 1:].rstrip().rstrip(";"))
-    raise AssertionError(s)
-
+# --- build_data: knockout ties after extra time and on penalties ------------------------------
+# (built from the schedule + raw files on disk; past seasons' shipped data is not rebuilt by routine updates)
 
 @pytest.mark.parametrize("season,mid,score,pens", [
-    ("2024-25", "4737578", [4, 3], None), ("2024-25", "4723905", [3, 1], None),
-    ("2025-26", "5205736", [5, 0], None), ("2025-26", "5161868", [3, 2], None),
-    ("2024-25", "4737558", [1, 0], [2, 4]), ("2024-25", "4737562", [0, 1], [1, 4]),
-    ("2025-26", "5205834", [1, 1], [4, 3])])
-def test_extra_time_scores_and_shootouts_in_the_shipped_data(season, mid, score, pens):
-    m = next(m for m in _season(season)["matches"] if m["id"] == mid)
+    ("2024-25", 4737578, [4, 3], None), ("2024-25", 4723905, [3, 1], None),
+    ("2025-26", 5205736, [5, 0], None), ("2025-26", 5161868, [3, 2], None),
+    ("2024-25", 4737558, [1, 0], [2, 4]), ("2024-25", 4737562, [0, 1], [1, 4]),
+    ("2025-26", 5205834, [1, 1], [4, 3])])
+def test_extra_time_scores_and_shootouts(season, mid, score, pens):
+    import build_data
+    raw = os.path.join(ROOT, "ucl", "matches", season, f"{mid}.json")
+    if not os.path.exists(raw):
+        pytest.skip("raw scrape not on disk (git-ignored)")
+    sched = json.load(open(os.path.join(ROOT, "ucl", "schedules", f"SCHEDULE_{season}.json"), encoding="utf-8"))
+    sched = dict(sched, matches=[m for m in sched["matches"] if m["fotmob_id"] == mid])
+    m = build_data.build_matches(season, sched)[0][0]
     assert [m["hs"], m["as"]] == score and m["aet"]
     assert m["pens"] == pens or (pens is None and not m["pens"])
