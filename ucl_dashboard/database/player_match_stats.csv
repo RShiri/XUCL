@@ -5,7 +5,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106234,2026-10-20,Paris Saint-Germain,Barcelona,432378,Willian Pacho,DC,1,93,0,0,0,0,6.6,0.0,0.0,0,0,32,30,0,43,4,1,1,0,1,2,0,0
 6106234,2026-10-20,Paris Saint-Germain,Barcelona,139186,Lucas Hernandez,DL,1,77,1,0,0,0,7.6,0.04,0.0,1,1,33,26,0,47,4,1,1,0,3,3,1,0
 6106234,2026-10-20,Paris Saint-Germain,Barcelona,384887,Vitinha,MC,1,93,1,0,0,0,7.4,0.03,0.16,1,1,65,56,0,69,1,0,0,0,0,1,0,0
-6106234,2026-10-20,Paris Saint-Germain,Barcelona,465388,Joao Neves,MC,1,93,0,0,0,0,7.8,0.48,0.08,1,1,36,32,6,52,6,2,0,0,3,0,0,0
+6106234,2026-10-20,Paris Saint-Germain,Barcelona,465388,Joao Neves,MC,1,93,0,1,0,0,7.8,0.48,0.08,1,1,36,32,6,52,6,2,0,0,3,0,0,0
 6106234,2026-10-20,Paris Saint-Germain,Barcelona,294193,Fabian Ruiz,MC,1,93,1,0,0,0,7.8,0.82,0.02,5,3,63,57,2,78,2,3,0,1,0,0,0,0
 6106234,2026-10-20,Paris Saint-Germain,Barcelona,433183,Desire Doue,FWR,1,77,1,1,0,0,8.8,0.24,0.23,4,2,33,26,4,54,2,0,0,1,3,0,0,0
 6106234,2026-10-20,Paris Saint-Germain,Barcelona,299513,Ousmane Dembele,FW,1,19,0,0,0,0,6.2,0.06,0.0,1,1,4,2,0,8,0,1,0,0,0,0,0,0
@@ -85,7 +85,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106237,2026-09-09,Slovan Bratislava,Paris Saint-Germain,113515,Kenan Bajric,DC,1,21,0,0,0,0,6.4,0.0,0.0,0,0,7,5,0,15,0,0,0,2,0,4,0,0
 6106237,2026-09-09,Slovan Bratislava,Paris Saint-Germain,437686,Sandro Cruz,DL,1,92,0,0,0,0,5.2,0.0,0.0,0,0,22,16,0,43,4,1,2,0,2,4,0,0
 6106237,2026-09-09,Slovan Bratislava,Paris Saint-Germain,424529,Peter Pokorny,DMC,1,92,0,0,0,0,6.2,0.0,0.0,0,0,30,24,0,47,9,2,0,1,0,2,1,0
-6106237,2026-09-09,Slovan Bratislava,Paris Saint-Germain,203838,Tigran Barseghyan,MR,1,59,0,0,0,0,6.3,0.04,0.0,1,1,18,10,1,26,1,1,1,0,0,1,1,0
+6106237,2026-09-09,Slovan Bratislava,Paris Saint-Germain,203838,Tigran Barseghyan,MR,1,59,0,1,0,0,6.3,0.04,0.0,1,1,18,10,1,26,1,1,1,0,0,1,1,0
 6106237,2026-09-09,Slovan Bratislava,Paris Saint-Germain,553365,Rahim Ibrahim,MC,1,59,0,0,0,0,5.8,0.0,0.0,0,0,11,9,1,21,4,0,0,0,1,2,1,0
 6106237,2026-09-09,Slovan Bratislava,Paris Saint-Germain,318250,Cristian Martinez,MC,1,79,0,0,0,0,5.9,0.0,0.17,0,0,32,28,1,37,1,0,0,1,1,0,0,0
 6106237,2026-09-09,Slovan Bratislava,Paris Saint-Germain,448149,Suleiman Camara,ML,1,92,1,0,0,0,7.2,0.55,0.01,5,2,8,5,0,33,3,1,1,2,0,0,1,0
@@ -136,12 +136,12 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106240,2026-09-10,Bayern München,Bodø/Glimt,371281,Michael Olise,AMR,1,93,2,1,0,0,10.0,0.38,0.4,7,4,63,52,7,103,5,0,0,6,0,1,2,0
 6106240,2026-09-10,Bayern München,Bodø/Glimt,395252,Jamal Musiala,AMC,1,65,1,0,0,0,7.6,0.15,0.12,3,2,16,12,1,31,0,0,0,1,1,0,1,0
 6106240,2026-09-10,Bayern München,Bodø/Glimt,377168,Luis Diaz,AML,1,79,0,0,0,0,6.6,0.43,0.1,1,1,42,41,1,52,0,0,0,1,2,0,2,0
-6106240,2026-09-10,Bayern München,Bodø/Glimt,83532,Harry Kane,FW,1,93,1,0,0,0,8.4,1.0,0.01,6,2,23,20,1,40,1,0,0,1,0,1,0,0
+6106240,2026-09-10,Bayern München,Bodø/Glimt,83532,Harry Kane,FW,1,93,1,1,0,0,8.4,1.0,0.01,6,2,23,20,1,40,1,0,0,1,0,1,0,0
 6106240,2026-09-10,Bayern München,Bodø/Glimt,413272,Josip Stanisic,Sub,0,29,0,0,0,0,6.4,0.04,0.0,1,0,12,11,1,17,0,0,0,0,0,0,0,0
 6106240,2026-09-10,Bayern München,Bodø/Glimt,431282,Tom Bischof,Sub,0,14,0,0,0,0,6.6,0.05,0.0,1,1,15,13,1,17,0,1,0,0,0,0,0,0
 6106240,2026-09-10,Bayern München,Bodø/Glimt,422717,Hiroki Ito,Sub,0,14,0,0,0,0,6.2,0.0,0.0,0,0,8,8,0,11,0,0,0,0,0,0,0,0
 6106240,2026-09-10,Bayern München,Bodø/Glimt,404776,Ismael Saibari,Sub,0,28,0,0,0,0,6.5,0.0,0.0,0,0,12,11,0,18,1,0,0,1,1,0,1,0
-6106240,2026-09-10,Bayern München,Bodø/Glimt,557706,Lennart Karl,Sub,0,14,0,0,0,0,6.6,0.0,0.0,0,0,7,6,1,11,0,0,0,1,0,0,0,0
+6106240,2026-09-10,Bayern München,Bodø/Glimt,557706,Lennart Karl,Sub,0,14,0,1,0,0,6.6,0.0,0.0,0,0,7,6,1,11,0,0,0,1,0,0,0,0
 6106240,2026-09-10,Bodø/Glimt,Bayern München,275011,Nikita Haikin,GK,1,45,0,0,0,0,7.3,0.0,0.0,0,0,17,7,0,29,0,0,0,0,0,0,0,5
 6106240,2026-09-10,Bodø/Glimt,Bayern München,438195,Fredrik Sjovold,DR,1,93,0,0,0,0,5.9,0.0,0.0,0,0,37,32,0,54,3,1,1,0,0,3,1,0
 6106240,2026-09-10,Bodø/Glimt,Bayern München,521876,Villads Nielsen,DC,1,93,0,0,0,0,6.0,0.0,0.0,0,0,53,43,0,65,5,1,0,0,0,6,0,0
@@ -163,7 +163,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106241,2026-12-08,Bayern München,Slavia Prague,327721,Dayot Upamecano,DC,1,93,0,0,0,0,6.0,0.06,0.01,2,0,82,77,0,98,3,3,2,0,2,1,3,0
 6106241,2026-12-08,Bayern München,Slavia Prague,370912,Kim Min-Jae,DC,1,93,0,0,0,0,5.6,0.04,0.01,1,1,93,88,0,102,1,1,6,1,1,1,0,0
 6106241,2026-12-08,Bayern München,Slavia Prague,422717,Hiroki Ito,DL,1,45,1,0,0,0,6.9,0.3,0.09,1,1,35,31,0,46,3,0,2,0,0,0,0,0
-6106241,2026-12-08,Bayern München,Slavia Prague,283323,Joshua Kimmich,DMC,1,93,0,0,0,0,7.0,0.12,0.4,2,0,100,92,8,115,1,0,0,0,0,0,0,0
+6106241,2026-12-08,Bayern München,Slavia Prague,283323,Joshua Kimmich,DMC,1,93,0,1,0,0,7.0,0.12,0.4,2,0,100,92,8,115,1,0,0,0,0,0,0,0
 6106241,2026-12-08,Bayern München,Slavia Prague,431282,Tom Bischof,DMC,1,45,0,0,0,0,6.1,0.04,0.32,1,0,52,49,1,58,1,0,0,0,0,0,0,0
 6106241,2026-12-08,Bayern München,Slavia Prague,371281,Michael Olise,AMR,1,93,1,0,0,0,9.0,0.17,1.05,4,2,59,46,6,102,3,0,0,8,2,1,0,0
 6106241,2026-12-08,Bayern München,Slavia Prague,481079,Aleksandar Pavlovic,AMC,1,93,0,2,0,0,7.8,0.11,0.23,2,1,89,81,3,98,0,1,1,0,0,1,0,0
@@ -182,7 +182,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106241,2026-12-08,Slavia Prague,Bayern München,582333,Wiktor Nowak,MC,1,93,0,1,0,0,7.1,0.0,0.03,0,0,23,21,1,35,2,2,0,1,1,0,0,0
 6106241,2026-12-08,Slavia Prague,Bayern München,607572,Mubarak Suleiman,AMC,1,89,1,0,0,0,8.1,0.13,0.0,2,1,20,16,0,43,6,0,1,0,0,6,1,0
 6106241,2026-12-08,Slavia Prague,Bayern München,631472,Oskar Kubiak,AMC,1,66,2,0,0,0,8.8,0.62,0.0,2,2,17,8,1,35,5,2,1,1,0,2,2,0
-6106241,2026-12-08,Slavia Prague,Bayern München,631474,Emmanuel Ayaosi,FW,1,89,0,0,0,0,6.9,0.0,0.0,0,0,21,15,2,40,4,0,1,1,0,0,5,0
+6106241,2026-12-08,Slavia Prague,Bayern München,631474,Emmanuel Ayaosi,FW,1,89,0,1,0,0,6.9,0.0,0.0,0,0,21,15,2,40,4,0,1,1,0,0,5,0
 6106241,2026-12-08,Slavia Prague,Bayern München,464771,Mojmir Chytil,Sub,0,4,0,0,0,0,6.0,0.0,0.0,0,0,1,0,0,3,0,1,0,0,1,0,0,0
 6106241,2026-12-08,Slavia Prague,Bayern München,485298,Mikulas Konecny,Sub,0,27,0,0,0,0,6.3,0.0,0.0,0,0,6,6,0,11,1,0,1,0,0,3,0,0
 6106241,2026-12-08,Slavia Prague,Bayern München,399384,Ivan Schranz,Sub,0,4,0,0,0,0,6.0,0.0,0.0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
@@ -228,7 +228,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106243,2026-11-24,Real Madrid,PSV Eindhoven,136741,Bernardo Silva,MC,1,93,0,0,0,0,6.6,0.26,0.02,1,0,67,61,0,75,3,1,1,0,0,0,0,0
 6106243,2026-11-24,Real Madrid,PSV Eindhoven,415181,Arda Guler,MC,1,69,0,2,0,0,8.4,0.11,0.37,2,1,52,47,5,75,3,1,0,0,0,0,3,0
 6106243,2026-11-24,Real Madrid,PSV Eindhoven,557000,Yan Diomande,FWR,1,79,0,0,0,0,8.2,0.23,0.26,3,0,35,30,3,60,6,0,1,5,0,1,2,0
-6106243,2026-11-24,Real Madrid,PSV Eindhoven,300713,Kylian Mbappe,FW,1,93,2,0,0,0,9.7,1.71,0.16,9,3,39,38,4,67,0,0,0,3,0,0,1,0
+6106243,2026-11-24,Real Madrid,PSV Eindhoven,300713,Kylian Mbappe,FW,1,93,2,1,0,0,9.7,1.71,0.16,9,3,39,38,4,67,0,0,0,3,0,0,1,0
 6106243,2026-11-24,Real Madrid,PSV Eindhoven,337782,Vinicius Junior,FWL,1,93,1,0,0,0,8.0,1.12,0.05,4,2,42,35,1,58,2,0,0,1,0,0,3,0
 6106243,2026-11-24,Real Madrid,PSV Eindhoven,345957,Ibrahima Konate,Sub,0,48,0,0,0,0,6.8,0.0,0.0,0,0,23,21,0,28,0,0,2,0,0,1,0,0
 6106243,2026-11-24,Real Madrid,PSV Eindhoven,369109,Eduardo Camavinga,Sub,0,24,0,0,1,0,6.2,0.0,0.18,0,0,25,24,0,27,0,0,0,0,1,0,0,0
@@ -261,10 +261,10 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106244,2026-10-21,Real Madrid,RB Leipzig,415181,Arda Guler,AMR,1,77,1,0,0,0,8.3,1.36,0.26,3,3,58,54,2,74,1,0,1,3,0,0,0,0
 6106244,2026-10-21,Real Madrid,RB Leipzig,379868,Jude Bellingham,AMC,1,87,0,0,0,0,7.3,0.08,0.23,2,0,55,47,3,69,0,0,1,2,0,0,1,0
 6106244,2026-10-21,Real Madrid,RB Leipzig,337782,Vinicius Junior,AML,1,69,0,0,0,0,7.0,0.17,0.04,3,2,35,29,0,45,2,0,0,0,0,0,1,0
-6106244,2026-10-21,Real Madrid,RB Leipzig,300713,Kylian Mbappe,FW,1,87,1,0,0,0,8.0,0.51,0.06,4,2,35,31,2,52,0,0,0,0,0,0,3,0
+6106244,2026-10-21,Real Madrid,RB Leipzig,300713,Kylian Mbappe,FW,1,87,1,1,0,0,8.0,0.51,0.06,4,2,35,31,2,52,0,0,0,0,0,0,3,0
 6106244,2026-10-21,Real Madrid,RB Leipzig,317541,Brahim Diaz,Sub,0,16,0,1,0,0,6.6,0.0,0.02,0,0,11,11,1,14,0,0,0,0,0,0,1,0
 6106244,2026-10-21,Real Madrid,RB Leipzig,363496,Marc Cucurella,Sub,0,24,0,0,0,0,6.2,0.0,0.0,0,0,18,17,0,18,0,0,1,0,0,0,0,0
-6106244,2026-10-21,Real Madrid,RB Leipzig,557000,Yan Diomande,Sub,0,24,1,0,0,0,7.4,0.04,0.03,1,1,11,10,1,13,0,0,0,0,0,0,0,0
+6106244,2026-10-21,Real Madrid,RB Leipzig,557000,Yan Diomande,Sub,0,24,1,1,0,0,7.4,0.04,0.03,1,1,11,10,1,13,0,0,0,0,0,0,0,0
 6106244,2026-10-21,Real Madrid,RB Leipzig,516341,Carlos Espi,Sub,0,6,0,0,0,0,6.3,0.03,0.0,1,0,1,0,0,2,0,0,0,0,0,0,0,0
 6106244,2026-10-21,Real Madrid,RB Leipzig,445649,Endrick,Sub,0,6,0,0,0,0,6.0,0.0,0.0,0,0,2,2,1,6,1,0,0,0,0,0,0,0
 6106244,2026-10-21,RB Leipzig,Real Madrid,365332,Maarten Vandevoordt,GK,1,93,0,0,0,0,6.8,0.0,0.0,0,0,35,25,0,53,0,0,1,0,0,1,0,6
@@ -293,7 +293,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106246,2026-09-09,Liverpool,Atlético Madrid,425366,Bradley Barcola,AMR,1,59,0,0,0,0,6.2,0.9,0.0,3,2,13,12,0,23,3,0,0,0,1,0,1,0
 6106246,2026-09-09,Liverpool,Atlético Madrid,394786,Florian Wirtz,AMC,1,95,0,0,0,0,6.7,0.0,0.07,0,0,46,41,3,63,3,1,1,0,1,0,0,0
 6106246,2026-09-09,Liverpool,Atlético Madrid,548566,Rio Ngumoha,AML,1,59,0,0,0,0,6.8,0.12,0.01,2,0,18,13,0,35,0,0,1,2,1,0,2,0
-6106246,2026-09-09,Liverpool,Atlético Madrid,299254,Alexander Isak,FW,1,87,0,0,0,0,6.8,0.14,0.02,2,0,10,5,2,26,1,0,1,1,0,0,2,0
+6106246,2026-09-09,Liverpool,Atlético Madrid,299254,Alexander Isak,FW,1,87,0,1,0,0,6.8,0.14,0.02,2,0,10,5,2,26,1,0,1,1,0,0,2,0
 6106246,2026-09-09,Liverpool,Atlético Madrid,301455,Kostas Tsimikas,Sub,0,8,0,0,0,0,6.2,0.0,0.0,0,0,5,5,0,10,0,2,0,0,0,1,0,0
 6106246,2026-09-09,Liverpool,Atlético Madrid,363884,Ryan Gravenberch,Sub,0,27,0,0,0,0,6.2,0.0,0.02,0,0,20,15,0,26,0,1,0,0,1,1,0,0
 6106246,2026-09-09,Liverpool,Atlético Madrid,392644,Jeremie Frimpong,Sub,0,36,0,0,0,0,6.0,0.0,0.0,0,0,5,3,0,11,0,0,1,0,1,0,1,0
@@ -393,14 +393,14 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106251,2026-10-13,Inter,Club Brugge,439534,Petar Sucic,Sub,0,31,0,0,0,0,6.2,0.07,0.0,1,1,12,10,0,15,3,0,0,0,0,0,0,0
 6106251,2026-10-13,Inter,Club Brugge,447489,Ange-Yoan Bonny,Sub,0,20,1,0,0,0,7.7,0.17,0.19,1,1,5,4,2,10,1,0,1,1,0,0,0,0
 6106251,2026-10-13,Inter,Club Brugge,497222,Francesco Pio Esposito,Sub,0,31,0,0,0,0,6.2,0.08,0.0,1,1,10,7,0,13,0,0,0,0,0,0,0,0
-6106251,2026-10-13,Inter,Club Brugge,459075,Aleksandar Stankovic,Sub,0,10,0,0,0,0,6.3,0.0,0.0,0,0,6,4,1,6,0,0,0,0,0,0,0,0
+6106251,2026-10-13,Inter,Club Brugge,459075,Aleksandar Stankovic,Sub,0,10,0,1,0,0,6.3,0.0,0.0,0,0,6,4,1,6,0,0,0,0,0,0,0,0
 6106251,2026-10-13,Inter,Club Brugge,362219,Djed Spence,Sub,0,20,0,0,0,0,5.3,0.0,0.0,0,0,5,4,0,7,0,0,0,0,0,1,0,0
 6106251,2026-10-13,Club Brugge,Inter,35758,Yann Sommer,GK,1,97,0,0,0,0,7.8,0.0,0.0,0,0,46,36,1,59,0,0,0,0,0,1,0,9
 6106251,2026-10-13,Club Brugge,Inter,459256,Kyriani Sabbe,DR,1,71,0,0,0,0,6.6,0.0,0.25,0,0,37,30,0,51,3,0,0,1,0,2,0,0
 6106251,2026-10-13,Club Brugge,Inter,129832,Brandon Mechele,DC,1,97,0,0,0,0,6.2,0.0,0.0,0,0,55,50,0,66,0,2,0,0,3,2,0,0
 6106251,2026-10-13,Club Brugge,Inter,459085,Jorne Spileers,DC,1,60,0,0,1,0,6.1,0.0,0.04,0,0,32,27,0,40,1,1,0,0,2,3,0,0
 6106251,2026-10-13,Club Brugge,Inter,483461,Joaquin Seys,DL,1,97,0,0,0,0,6.8,0.0,0.47,0,0,35,34,3,49,4,0,2,1,1,3,1,0
-6106251,2026-10-13,Club Brugge,Inter,468850,Carlos Forbs,MR,1,97,0,1,0,0,8.3,0.19,0.3,3,1,27,23,3,42,0,1,0,2,0,1,0,0
+6106251,2026-10-13,Club Brugge,Inter,468850,Carlos Forbs,MR,1,97,0,2,0,0,8.3,0.19,0.3,3,1,27,23,3,42,0,1,0,2,0,1,0,0
 6106251,2026-10-13,Club Brugge,Inter,243567,Hans Vanaken,MC,1,97,0,0,0,0,7.0,0.12,0.11,2,0,68,61,3,81,4,0,1,1,0,1,1,0
 6106251,2026-10-13,Club Brugge,Inter,335698,Hugo Vetlesen,MC,1,60,0,0,0,0,6.4,0.0,0.01,0,0,20,17,1,30,2,1,0,1,1,1,0,0
 6106251,2026-10-13,Club Brugge,Inter,429534,Freddie Potts,MC,1,97,0,0,0,0,6.9,0.43,0.0,1,1,50,42,0,64,5,1,0,1,1,1,0,0
@@ -497,7 +497,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106254,2026-10-14,Paris Saint-Germain,Manchester City,395221,Nuno Mendes,DL,1,94,0,0,0,0,8.0,0.01,0.01,1,1,37,33,0,62,4,3,0,2,1,1,1,0
 6106254,2026-10-14,Paris Saint-Germain,Manchester City,444679,Warren Zaire-Emery,MC,1,83,0,1,1,0,7.0,0.12,0.07,2,1,33,31,1,49,3,0,1,2,1,0,3,0
 6106254,2026-10-14,Paris Saint-Germain,Manchester City,384887,Vitinha,MC,1,94,1,0,0,0,8.5,0.17,0.0,3,3,56,46,1,70,1,3,0,2,1,0,1,0
-6106254,2026-10-14,Paris Saint-Germain,Manchester City,294193,Fabian Ruiz,MC,1,83,0,0,0,0,7.0,0.06,0.02,1,0,46,40,1,60,5,2,0,0,0,1,0,0
+6106254,2026-10-14,Paris Saint-Germain,Manchester City,294193,Fabian Ruiz,MC,1,83,0,1,0,0,7.0,0.06,0.02,1,0,46,40,1,60,5,2,0,0,0,1,0,0
 6106254,2026-10-14,Paris Saint-Germain,Manchester City,426648,Maghnes Akliouche,FWR,1,75,1,0,0,0,7.4,0.06,0.19,1,1,40,36,2,53,2,0,0,0,3,0,3,0
 6106254,2026-10-14,Paris Saint-Germain,Manchester City,299513,Ousmane Dembele,FW,1,75,1,1,0,0,7.6,0.17,0.08,1,1,41,34,3,53,0,0,0,0,0,0,2,0
 6106254,2026-10-14,Paris Saint-Germain,Manchester City,433183,Desire Doue,FWL,1,65,1,1,0,0,8.8,0.04,0.32,1,1,28,27,2,39,2,1,0,0,1,1,1,0
@@ -580,7 +580,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106258,2026-12-09,Arsenal,Real Madrid,238916,Mikel Merino,Sub,0,28,0,0,0,0,5.9,0.0,0.08,0,0,6,6,0,12,0,0,0,0,0,0,1,0
 6106258,2026-12-09,Arsenal,Real Madrid,571994,Max Dowman,Sub,0,19,0,0,0,0,6.4,0.34,0.07,2,0,9,6,1,18,0,0,0,1,0,1,1,0
 6106258,2026-12-09,Real Madrid,Arsenal,73798,Thibaut Courtois,GK,1,93,0,0,0,0,6.0,0.0,0.0,0,0,25,11,0,31,0,0,0,0,0,3,0,1
-6106258,2026-12-09,Real Madrid,Arsenal,344644,Federico Valverde,DR,1,85,0,0,0,0,7.3,0.0,0.06,0,0,40,35,2,49,1,1,0,0,0,3,0,0
+6106258,2026-12-09,Real Madrid,Arsenal,344644,Federico Valverde,DR,1,85,0,1,0,0,7.3,0.0,0.06,0,0,40,35,2,49,1,1,0,0,0,3,0,0
 6106258,2026-12-09,Real Madrid,Arsenal,345957,Ibrahima Konate,DC,1,93,0,0,0,0,6.6,0.0,0.0,0,0,40,39,0,50,1,1,1,0,0,5,0,0
 6106258,2026-12-09,Real Madrid,Arsenal,468852,Dean Huijsen,DC,1,93,0,1,0,0,7.2,0.69,0.0,1,1,62,55,2,70,2,1,0,0,1,2,0,0
 6106258,2026-12-09,Real Madrid,Arsenal,363496,Marc Cucurella,DL,1,93,0,0,0,0,6.7,0.0,0.0,0,0,51,49,0,67,3,0,0,0,1,4,0,0
@@ -599,7 +599,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106259,2026-11-24,Arsenal,Borussia Dortmund,404832,Piero Hincapie,DL,1,94,0,0,0,0,7.3,0.31,0.06,2,1,52,45,2,81,4,2,3,1,0,4,0,0
 6106259,2026-11-24,Arsenal,Borussia Dortmund,332325,Declan Rice,DMC,1,94,0,0,0,0,6.6,0.35,0.07,4,0,83,78,2,99,3,1,1,0,0,0,0,0
 6106259,2026-11-24,Arsenal,Borussia Dortmund,467918,Myles Lewis-Skelly,DMC,1,64,0,0,0,0,6.3,0.0,0.02,0,0,36,30,0,45,2,1,1,0,1,1,0,0
-6106259,2026-11-24,Arsenal,Borussia Dortmund,389935,Noni Madueke,AMR,1,94,0,0,0,0,7.5,0.39,0.18,5,0,37,32,5,57,1,0,1,4,0,0,1,0
+6106259,2026-11-24,Arsenal,Borussia Dortmund,389935,Noni Madueke,AMR,1,94,0,1,0,0,7.5,0.39,0.18,5,0,37,32,5,57,1,0,1,4,0,0,1,0
 6106259,2026-11-24,Arsenal,Borussia Dortmund,247454,Martin Odegaard,AMC,1,94,0,0,0,0,7.6,0.07,0.72,2,0,67,59,9,89,1,0,0,1,0,0,1,0
 6106259,2026-11-24,Arsenal,Borussia Dortmund,399296,Christos Tzolis,AML,1,64,0,0,0,0,6.2,0.09,0.0,3,1,28,18,0,44,1,0,0,0,1,1,1,0
 6106259,2026-11-24,Arsenal,Borussia Dortmund,362815,Viktor Gyokeres,FW,1,86,1,0,0,0,7.6,0.73,0.12,7,2,25,15,1,50,0,0,3,2,1,0,1,0
@@ -720,11 +720,11 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106264,2026-09-09,Barcelona,Feyenoord,301019,Jules Kounde,DR,1,93,0,0,0,0,6.2,0.06,0.01,2,0,92,90,0,108,2,1,1,1,1,5,2,0
 6106264,2026-09-09,Barcelona,Feyenoord,130331,Andreas Christensen,DC,1,93,0,0,0,0,6.6,0.0,0.0,0,0,104,101,0,112,3,0,0,0,0,1,0,0
 6106264,2026-09-09,Barcelona,Feyenoord,498386,Pau Cubarsi,DC,1,93,0,0,0,0,7.1,0.0,0.01,0,0,109,108,0,121,5,0,3,0,1,6,0,0
-6106264,2026-09-09,Barcelona,Feyenoord,128967,Joao Cancelo,DL,1,93,0,0,0,0,7.8,0.26,0.06,2,0,75,65,1,95,5,2,0,3,1,0,0,0
+6106264,2026-09-09,Barcelona,Feyenoord,128967,Joao Cancelo,DL,1,93,0,1,0,0,7.8,0.26,0.06,2,0,75,65,1,95,5,2,0,3,1,0,0,0
 6106264,2026-09-09,Barcelona,Feyenoord,261212,Dani Olmo,MC,1,82,0,0,1,0,7.1,0.25,0.04,5,2,48,40,0,69,2,0,1,1,2,0,2,0
 6106264,2026-09-09,Barcelona,Feyenoord,402197,Pedri,MC,1,62,0,1,0,0,7.7,0.0,0.21,0,0,56,51,3,67,0,1,0,1,0,1,3,0
 6106264,2026-09-09,Barcelona,Feyenoord,303139,Rodri,MC,1,82,0,0,0,0,7.0,0.0,0.04,0,0,85,82,2,93,3,0,1,0,1,1,1,0
-6106264,2026-09-09,Barcelona,Feyenoord,480249,Lamine Yamal,FWR,1,93,1,1,0,0,10.0,0.31,0.27,4,2,44,41,4,74,5,0,0,7,2,0,1,0
+6106264,2026-09-09,Barcelona,Feyenoord,480249,Lamine Yamal,FWR,1,93,1,2,0,0,10.0,0.31,0.27,4,2,44,41,4,74,5,0,0,7,2,0,1,0
 6106264,2026-09-09,Barcelona,Feyenoord,300447,Raphinha,FW,1,70,2,0,0,0,9.3,0.96,0.17,3,2,31,28,4,47,3,0,0,3,0,0,1,0
 6106264,2026-09-09,Barcelona,Feyenoord,392646,Karim Adeyemi,FWL,1,62,1,0,0,0,7.6,0.11,0.0,2,1,35,32,0,53,1,0,0,0,1,0,2,0
 6106264,2026-09-09,Barcelona,Feyenoord,279379,Gabriel Jesus,Sub,0,11,1,0,0,0,7.9,0.09,0.0,2,1,10,10,1,18,0,1,2,1,0,0,0,0
@@ -881,7 +881,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106271,2026-11-04,Borussia Dortmund,Real Betis,418584,Daniel Svensson,DML,1,93,0,0,0,0,6.7,0.46,0.03,2,1,26,23,0,53,2,1,0,0,1,3,1,0
 6106271,2026-11-04,Borussia Dortmund,Real Betis,367783,Felix Nmecha,MC,1,74,0,0,0,0,7.0,0.06,0.02,2,0,31,26,0,46,3,0,1,3,0,0,0,0
 6106271,2026-11-04,Borussia Dortmund,Real Betis,382556,Joey Veerman,MC,1,93,0,0,1,0,6.6,0.03,0.02,1,0,71,61,1,85,4,0,1,0,2,1,0,0
-6106271,2026-11-04,Borussia Dortmund,Real Betis,380655,Fabio Silva,AMC,1,90,1,0,0,0,7.4,0.69,0.05,1,1,31,24,2,38,0,0,0,1,2,0,0,0
+6106271,2026-11-04,Borussia Dortmund,Real Betis,380655,Fabio Silva,AMC,1,90,1,1,0,0,7.4,0.69,0.05,1,1,31,24,2,38,0,0,0,1,2,0,0,0
 6106271,2026-11-04,Borussia Dortmund,Real Betis,422365,Jobe Bellingham,AMC,1,93,0,0,1,0,7.2,0.82,0.03,4,2,48,39,2,73,6,1,2,0,2,0,3,0
 6106271,2026-11-04,Borussia Dortmund,Real Betis,236506,Serhou Guirassy,FW,1,33,0,0,0,0,6.0,0.43,0.0,1,0,10,8,1,11,0,0,0,0,0,0,0,0
 6106271,2026-11-04,Borussia Dortmund,Real Betis,513664,Joane Gadou,Sub,0,19,0,0,0,0,6.2,0.0,0.0,0,0,5,4,0,7,1,0,0,0,0,1,0,0
@@ -946,7 +946,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106274,2026-10-14,Roma,Real Madrid,369570,Manu Kone,MC,1,16,0,0,0,0,6.3,0.0,0.01,0,0,17,17,1,19,0,0,0,0,0,0,0,0
 6106274,2026-10-14,Roma,Real Madrid,85070,Marten de Roon,MC,1,95,1,0,0,0,7.3,0.05,0.03,1,1,55,45,0,65,5,2,0,0,1,1,0,0
 6106274,2026-10-14,Roma,Real Madrid,114863,Paulo Dybala,AMC,1,45,0,0,0,0,6.1,0.35,0.1,1,0,28,24,1,37,1,1,0,0,0,0,0,0
-6106274,2026-10-14,Roma,Real Madrid,425079,Matias Soule,AMC,1,62,0,1,0,0,7.9,0.08,0.39,3,1,41,37,3,54,0,1,0,2,0,0,1,0
+6106274,2026-10-14,Roma,Real Madrid,425079,Matias Soule,AMC,1,62,0,2,0,0,7.9,0.08,0.39,3,1,41,37,3,54,0,1,0,2,0,0,1,0
 6106274,2026-10-14,Roma,Real Madrid,351354,Donyell Malen,FW,1,95,2,0,0,0,8.3,0.81,0.05,4,3,20,17,2,35,0,0,0,1,2,1,3,0
 6106274,2026-10-14,Roma,Real Madrid,362788,Leonardo Balerdi,Sub,0,33,0,0,0,0,5.9,0.0,0.0,0,0,12,8,0,16,2,2,0,0,3,0,0,0
 6106274,2026-10-14,Roma,Real Madrid,457282,Konstantinos Koulierakis,Sub,0,15,0,0,0,0,5.7,0.0,0.0,0,0,7,6,0,9,0,0,0,0,1,0,0,0
@@ -960,7 +960,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106274,2026-10-14,Real Madrid,Roma,363496,Marc Cucurella,DL,1,77,0,0,0,0,6.3,0.08,0.0,1,0,36,32,0,51,4,1,0,0,2,1,0,0
 6106274,2026-10-14,Real Madrid,Roma,353423,Aurelien Tchouameni,DMC,1,69,0,0,0,0,6.2,0.0,0.0,0,0,39,32,1,44,3,2,3,0,1,0,0,0
 6106274,2026-10-14,Real Madrid,Roma,344644,Federico Valverde,DMC,1,95,0,0,0,0,6.6,0.04,0.04,1,0,31,29,0,47,1,2,0,0,0,5,0,0
-6106274,2026-10-14,Real Madrid,Roma,557000,Yan Diomande,AMR,1,77,0,0,0,0,7.7,0.07,0.01,2,0,30,25,1,62,3,4,1,6,0,1,1,0
+6106274,2026-10-14,Real Madrid,Roma,557000,Yan Diomande,AMR,1,77,0,1,0,0,7.7,0.07,0.01,2,0,30,25,1,62,3,4,1,6,0,1,1,0
 6106274,2026-10-14,Real Madrid,Roma,379868,Jude Bellingham,AMC,1,95,0,0,0,0,6.6,0.43,0.02,3,0,44,38,1,62,1,0,0,1,2,1,0,0
 6106274,2026-10-14,Real Madrid,Roma,337782,Vinicius Junior,AML,1,58,0,0,0,0,5.9,0.0,0.08,0,0,15,12,1,22,0,0,0,0,0,0,1,0
 6106274,2026-10-14,Real Madrid,Roma,300713,Kylian Mbappe,FW,1,95,1,0,0,0,8.4,0.13,0.01,4,4,27,19,0,47,0,2,0,1,0,0,2,0
@@ -1054,7 +1054,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106279,2026-11-25,Manchester United,Sporting CP,340105,Lisandro Martinez,DL,1,96,0,0,0,0,6.6,0.0,0.01,0,0,48,40,1,68,2,1,1,1,2,3,0,0
 6106279,2026-11-25,Manchester United,Sporting CP,136345,Youri Tielemans,DMC,1,92,0,0,2,1,5.2,0.0,0.04,0,0,33,27,1,50,5,1,0,0,4,1,1,0
 6106279,2026-11-25,Manchester United,Sporting CP,460260,Kobbie Mainoo,DMC,1,96,0,0,0,0,5.9,0.0,0.0,0,0,60,53,0,70,1,1,0,0,1,1,0,0
-6106279,2026-11-25,Manchester United,Sporting CP,386634,Amad Diallo,AMR,1,76,0,0,0,0,6.9,0.05,0.01,1,0,27,24,2,45,5,0,0,0,0,0,0,0
+6106279,2026-11-25,Manchester United,Sporting CP,386634,Amad Diallo,AMR,1,76,0,1,0,0,6.9,0.05,0.01,1,0,27,24,2,45,5,0,0,0,0,0,0,0
 6106279,2026-11-25,Manchester United,Sporting CP,123761,Bruno Fernandes,AMC,1,91,2,0,0,0,7.8,0.9,0.03,3,2,44,37,0,56,4,0,1,0,1,0,0,0
 6106279,2026-11-25,Manchester United,Sporting CP,353377,Bryan Mbeumo,AML,1,91,0,0,0,0,6.1,0.0,0.07,0,0,31,28,0,43,2,1,0,0,0,0,1,0
 6106279,2026-11-25,Manchester United,Sporting CP,383956,Joshua Zirkzee,FW,1,63,0,0,0,0,6.0,0.11,0.02,2,0,20,14,0,30,0,0,0,0,0,0,1,0
@@ -1274,7 +1274,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106287,2026-10-20,PSV Eindhoven,FC Porto,346767,Mauro Junior,DMC,1,80,0,0,1,0,6.6,0.11,0.05,2,0,65,55,1,83,3,1,1,0,1,2,2,0
 6106287,2026-10-20,PSV Eindhoven,FC Porto,497708,Kodai Sano,DMC,1,95,0,0,0,0,6.8,0.0,0.01,0,0,53,46,0,68,3,0,0,1,1,0,2,0
 6106287,2026-10-20,PSV Eindhoven,FC Porto,445302,Esmir Bajraktarevic,AMR,1,80,0,0,0,0,7.5,0.44,0.24,4,1,35,34,4,57,2,1,1,2,1,0,0,0
-6106287,2026-10-20,PSV Eindhoven,FC Porto,383560,Sven Mijnans,AMC,1,95,0,0,0,0,7.6,0.12,0.17,2,0,46,38,4,61,1,0,1,3,1,1,1,0
+6106287,2026-10-20,PSV Eindhoven,FC Porto,383560,Sven Mijnans,AMC,1,95,0,1,0,0,7.6,0.12,0.17,2,0,46,38,4,61,1,0,1,3,1,1,1,0
 6106287,2026-10-20,PSV Eindhoven,FC Porto,70524,Ivan Perisic,AML,1,87,0,0,0,0,6.8,0.28,0.06,2,0,52,44,2,75,3,1,2,0,1,2,0,0
 6106287,2026-10-20,PSV Eindhoven,FC Porto,322148,Guus Til,FW,1,95,1,0,0,0,7.3,0.8,0.0,4,1,27,25,2,35,0,0,1,0,0,0,0,0
 6106287,2026-10-20,PSV Eindhoven,FC Porto,631386,Amir Bouhamdi,Sub,0,8,0,0,0,0,6.1,0.0,0.0,0,0,2,2,1,4,0,0,0,0,0,0,0,0
@@ -1423,7 +1423,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106294,2026-11-25,Club Brugge,Liverpool,482831,Mamadou Diakhon,Sub,0,19,0,0,0,0,6.1,0.06,0.07,1,1,8,7,2,9,1,0,0,0,0,0,0,0
 6106294,2026-11-25,Club Brugge,Liverpool,444164,Matteo Dams,Sub,0,5,0,0,0,0,6.0,0.0,0.0,0,0,2,2,0,2,0,0,0,0,0,0,0,0
 6106294,2026-11-25,Club Brugge,Liverpool,556477,Cheveyo Tsawa,Sub,0,11,0,0,0,0,6.2,0.06,0.02,1,0,11,10,0,15,1,0,0,0,0,0,0,0
-6106294,2026-11-25,Liverpool,Club Brugge,114147,Alisson Becker,GK,1,93,0,0,0,0,8.0,0.0,0.0,0,0,32,22,1,41,0,0,0,0,0,0,0,5
+6106294,2026-11-25,Liverpool,Club Brugge,114147,Alisson Becker,GK,1,93,0,1,0,0,8.0,0.0,0.0,0,0,32,22,1,41,0,0,0,0,0,0,0,5
 6106294,2026-11-25,Liverpool,Club Brugge,392644,Jeremie Frimpong,DR,1,72,0,0,0,0,6.6,0.0,0.0,0,0,22,20,0,37,3,0,0,0,1,1,1,0
 6106294,2026-11-25,Liverpool,Club Brugge,468827,Jeremy Jacquet,DC,1,93,0,0,0,0,8.0,0.0,0.03,0,0,52,48,1,66,0,1,2,3,4,1,1,0
 6106294,2026-11-25,Liverpool,Club Brugge,384711,Ronald Araujo,DC,1,93,0,0,0,0,7.1,0.0,0.02,0,0,42,35,0,53,0,0,2,0,0,4,0,0
@@ -1437,7 +1437,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106294,2026-11-25,Liverpool,Club Brugge,345319,Alexis Mac Allister,Sub,0,21,0,0,0,0,6.2,0.0,0.0,0,0,7,6,0,8,1,0,0,0,1,0,0,0
 6106294,2026-11-25,Liverpool,Club Brugge,95408,Virgil van Dijk,Sub,0,21,0,0,0,0,6.4,0.0,0.0,0,0,5,5,0,7,1,1,0,0,0,0,0,0
 6106294,2026-11-25,Liverpool,Club Brugge,444539,Luke Chambers,Sub,0,8,0,0,0,0,6.0,0.0,0.0,0,0,2,2,0,3,0,0,0,0,0,0,0,0
-6106294,2026-11-25,Liverpool,Club Brugge,548566,Rio Ngumoha,Sub,0,52,0,0,0,0,7.2,0.17,0.01,1,0,8,5,1,19,0,1,1,4,0,0,1,0
+6106294,2026-11-25,Liverpool,Club Brugge,548566,Rio Ngumoha,Sub,0,52,0,1,0,0,7.2,0.17,0.01,1,0,8,5,1,19,0,1,1,4,0,0,1,0
 6106294,2026-11-25,Liverpool,Club Brugge,492374,Lewis Koumas,Sub,0,8,0,0,0,0,6.0,0.0,0.0,0,0,3,2,0,3,0,0,0,0,0,0,0,0
 6106295,2026-09-08,Club Brugge,Aston Villa,35758,Yann Sommer,GK,1,94,0,0,0,0,5.7,0.0,0.0,0,0,21,19,0,31,1,0,0,0,1,0,0,5
 6106295,2026-09-08,Club Brugge,Aston Villa,459256,Kyriani Sabbe,DR,1,45,0,0,0,0,5.4,0.03,0.21,1,0,47,41,0,60,1,0,0,0,0,0,0,0
@@ -1676,7 +1676,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106304,2026-09-10,Shakhtar Donetsk,PSV Eindhoven,468024,Marlon Gomes,DMC,1,92,0,0,1,0,6.6,0.0,0.15,0,0,29,29,2,43,3,0,0,1,3,1,2,0
 6106304,2026-09-10,Shakhtar Donetsk,PSV Eindhoven,427997,Oleh Ocheretko,DMC,1,92,0,0,0,0,6.2,0.0,0.04,0,0,28,24,1,37,2,0,0,1,1,0,1,0
 6106304,2026-09-10,Shakhtar Donetsk,PSV Eindhoven,475166,Alisson Santana,AMR,1,88,0,0,0,0,6.5,0.18,0.0,4,0,14,9,0,37,3,0,2,1,3,0,3,0
-6106304,2026-09-10,Shakhtar Donetsk,PSV Eindhoven,521087,Isaque,AMC,1,88,0,0,0,0,7.5,0.06,0.01,1,1,27,19,2,49,8,0,0,1,1,0,2,0
+6106304,2026-09-10,Shakhtar Donetsk,PSV Eindhoven,521087,Isaque,AMC,1,88,0,1,0,0,7.5,0.06,0.01,1,1,27,19,2,49,8,0,0,1,1,0,2,0
 6106304,2026-09-10,Shakhtar Donetsk,PSV Eindhoven,519673,Gleiker Mendoza,AML,1,65,1,0,1,0,7.3,0.03,0.0,1,1,18,11,0,36,2,0,0,2,1,1,3,0
 6106304,2026-09-10,Shakhtar Donetsk,PSV Eindhoven,478297,Kaua Elias,FW,1,65,0,0,0,0,6.3,0.0,0.0,0,0,14,8,0,22,0,0,2,0,0,0,0,0
 6106304,2026-09-10,Shakhtar Donetsk,PSV Eindhoven,521271,Lucas Ferreira,Sub,0,4,0,0,0,0,6.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -1703,9 +1703,9 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106306,2026-11-03,Inter,Feyenoord,357897,Carlos Augusto,DC,1,93,0,0,0,0,7.7,0.0,0.09,0,0,34,29,0,61,1,1,2,1,1,13,0,0
 6106306,2026-11-03,Inter,Feyenoord,349126,Yann Bisseck,DC,1,93,1,0,0,0,7.7,0.04,0.0,1,1,55,48,0,71,0,0,1,0,0,2,1,0
 6106306,2026-11-03,Inter,Feyenoord,297390,Manuel Akanji,DC,1,84,0,0,1,0,7.5,0.0,0.0,0,0,34,31,0,51,1,5,1,0,0,7,0,0
-6106306,2026-11-03,Inter,Feyenoord,362219,Djed Spence,DMR,1,93,0,0,0,0,7.8,0.1,0.08,2,1,48,43,2,76,1,1,1,2,0,2,1,0
+6106306,2026-11-03,Inter,Feyenoord,362219,Djed Spence,DMR,1,93,0,1,0,0,7.8,0.1,0.08,2,1,48,43,2,76,1,1,1,2,0,2,1,0
 6106306,2026-11-03,Inter,Feyenoord,255929,Federico Dimarco,DML,1,93,0,0,0,0,6.5,0.06,0.02,2,0,44,32,0,63,7,1,0,0,0,1,0,0
-6106306,2026-11-03,Inter,Feyenoord,148684,Nicolo Barella,MC,1,77,0,0,0,0,7.3,0.0,0.04,0,0,59,51,3,68,3,2,1,0,5,0,0,0
+6106306,2026-11-03,Inter,Feyenoord,148684,Nicolo Barella,MC,1,77,0,1,0,0,7.3,0.0,0.04,0,0,59,51,3,68,3,2,1,0,5,0,0,0
 6106306,2026-11-03,Inter,Feyenoord,118169,Piotr Zielinski,MC,1,77,1,0,0,0,7.9,0.12,0.01,3,2,42,39,0,51,3,0,0,0,1,1,1,0
 6106306,2026-11-03,Inter,Feyenoord,110373,Hakan Calhanoglu,MC,1,56,0,0,1,0,7.2,0.0,0.14,0,0,40,38,1,52,3,1,0,0,1,0,1,0
 6106306,2026-11-03,Inter,Feyenoord,296322,Marcus Thuram,FW,1,56,0,0,0,0,7.2,0.1,0.0,2,1,16,10,2,28,0,0,4,1,1,0,1,0
@@ -1758,7 +1758,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106309,2026-10-14,Feyenoord,Como,486738,Nacho Ferri,FW,1,78,0,0,0,0,6.7,0.04,0.0,1,0,13,6,0,29,2,0,3,1,1,0,4,0
 6106309,2026-10-14,Feyenoord,Como,415927,Luciano Valente,FWL,1,45,0,1,0,0,6.8,0.0,0.03,0,0,38,30,2,41,2,0,0,0,2,0,1,0
 6106309,2026-10-14,Feyenoord,Como,431258,Tsuyoshi Watanabe,Sub,0,15,0,0,0,0,6.1,0.0,0.0,0,0,5,2,1,7,0,0,0,0,0,1,0,0
-6106309,2026-10-14,Feyenoord,Como,568706,Gaoussou Diarra,Sub,0,48,0,0,1,0,6.7,0.07,0.0,2,1,9,7,1,23,1,2,0,1,3,0,0,0
+6106309,2026-10-14,Feyenoord,Como,568706,Gaoussou Diarra,Sub,0,48,0,1,1,0,6.7,0.07,0.0,2,1,9,7,1,23,1,2,0,1,3,0,0,0
 6106309,2026-10-14,Feyenoord,Como,552274,Tobias van den Elshout,Sub,0,15,0,0,0,0,6.1,0.0,0.0,0,0,2,1,0,2,0,0,1,0,0,0,0,0
 6106309,2026-10-14,Feyenoord,Como,604803,Jerayno Schaken,Sub,0,3,0,0,0,0,5.9,0.0,0.0,0,0,0,0,0,1,0,0,0,0,1,1,0,0
 6106309,2026-10-14,Como,Feyenoord,362151,Robert Sanchez,GK,1,93,0,0,0,0,5.4,0.0,0.01,0,0,25,22,0,37,0,0,0,0,0,1,0,3
@@ -1834,7 +1834,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106311,2026-09-08,Real Betis,Lille,512611,Facundo Bernal,DMC,1,66,0,0,1,0,6.4,0.0,0.0,0,0,39,35,0,50,4,1,0,0,6,3,0,0
 6106311,2026-09-08,Real Betis,Lille,364315,Antony,AMR,1,95,0,0,0,0,7.4,0.23,0.05,6,1,55,49,3,75,2,0,0,3,1,0,1,0
 6106311,2026-09-08,Real Betis,Lille,82989,Isco,AMC,1,60,0,1,0,0,7.2,0.21,0.58,3,0,37,33,3,50,0,0,0,0,0,0,1,0
-6106311,2026-09-08,Real Betis,Lille,382631,Rodrigo Riquelme,AML,1,80,0,0,0,0,6.6,0.08,0.01,2,0,33,28,2,48,1,0,0,1,1,0,2,0
+6106311,2026-09-08,Real Betis,Lille,382631,Rodrigo Riquelme,AML,1,80,0,1,0,0,6.6,0.08,0.01,2,0,33,28,2,48,1,0,0,1,1,0,2,0
 6106311,2026-09-08,Real Betis,Lille,384064,Troy Parrott,FW,1,95,1,0,0,0,7.6,0.63,0.01,4,1,21,14,1,34,0,0,4,0,2,0,1,0
 6106311,2026-09-08,Real Betis,Lille,433286,Valentin Gomez,Sub,0,35,0,0,0,0,6.6,0.0,0.0,0,0,18,16,0,23,0,1,1,0,0,3,0,0
 6106311,2026-09-08,Real Betis,Lille,432475,Nelson Deossa,Sub,0,15,0,0,0,0,6.5,0.0,0.0,0,0,7,6,1,14,2,0,1,0,0,2,0,0
@@ -2015,7 +2015,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106319,2026-12-08,Club Brugge,Napoli,483461,Joaquin Seys,DL,1,95,0,0,1,0,7.5,0.12,0.08,3,3,52,48,3,64,2,0,1,0,0,1,0,0
 6106319,2026-12-08,Club Brugge,Napoli,243567,Hans Vanaken,DMC,1,95,0,0,0,0,6.1,0.0,0.09,0,0,66,64,0,71,1,0,0,0,1,0,1,0
 6106319,2026-12-08,Club Brugge,Napoli,429534,Freddie Potts,DMC,1,81,0,0,0,0,5.3,0.08,0.01,1,0,89,88,0,96,2,1,0,0,0,1,0,0
-6106319,2026-12-08,Club Brugge,Napoli,468850,Carlos Forbs,AMR,1,95,0,0,0,0,6.6,0.13,0.1,2,0,43,39,2,57,3,0,0,0,0,0,1,0
+6106319,2026-12-08,Club Brugge,Napoli,468850,Carlos Forbs,AMR,1,95,0,1,0,0,6.6,0.13,0.1,2,0,43,39,2,57,3,0,0,0,0,0,1,0
 6106319,2026-12-08,Club Brugge,Napoli,556477,Cheveyo Tsawa,AMC,1,89,0,0,0,0,6.3,0.38,0.17,2,1,50,49,1,60,0,0,0,0,0,1,0,0
 6106319,2026-12-08,Club Brugge,Napoli,426647,Felix Lemarechal,AML,1,81,0,0,1,0,6.2,0.06,0.2,1,0,34,33,2,48,1,1,0,0,3,1,0,0
 6106319,2026-12-08,Club Brugge,Napoli,432044,Nicolo Tresoldi,FW,1,95,1,0,0,0,7.4,0.95,0.09,9,3,16,12,1,32,1,0,2,0,1,0,1,0
@@ -2169,7 +2169,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106326,2026-11-03,Paris Saint-Germain,Villarreal,399826,Illia Zabarnyi,DC,1,92,0,0,0,0,7.1,0.05,0.0,1,0,67,60,0,74,0,1,1,0,0,2,0,0
 6106326,2026-11-03,Paris Saint-Germain,Villarreal,139186,Lucas Hernandez,DL,1,92,0,0,0,0,7.3,0.05,0.0,2,1,64,58,0,80,5,1,1,0,2,0,1,0
 6106326,2026-11-03,Paris Saint-Germain,Villarreal,384887,Vitinha,MC,1,73,0,1,0,0,7.9,0.0,0.05,0,0,87,81,2,96,1,2,1,0,0,1,0,0
-6106326,2026-11-03,Paris Saint-Germain,Villarreal,465388,Joao Neves,MC,1,92,1,0,0,0,8.9,0.75,0.0,4,2,73,69,2,95,4,0,0,0,0,2,1,0
+6106326,2026-11-03,Paris Saint-Germain,Villarreal,465388,Joao Neves,MC,1,92,1,1,0,0,8.9,0.75,0.0,4,2,73,69,2,95,4,0,0,0,0,2,1,0
 6106326,2026-11-03,Paris Saint-Germain,Villarreal,294193,Fabian Ruiz,MC,1,92,2,0,0,0,9.4,0.64,0.17,4,3,107,98,1,128,1,0,0,1,0,1,1,0
 6106326,2026-11-03,Paris Saint-Germain,Villarreal,426648,Maghnes Akliouche,FWR,1,59,0,2,0,0,8.3,0.08,0.39,1,0,36,33,5,50,0,0,0,0,2,0,1,0
 6106326,2026-11-03,Paris Saint-Germain,Villarreal,513665,Senny Mayulu,FW,1,59,1,0,0,0,8.2,0.36,0.13,1,1,20,20,1,31,0,0,1,0,0,2,1,0
@@ -2189,11 +2189,11 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106328,2026-10-13,Villarreal,Napoli,362735,Santi Comesana,MC,1,82,0,0,0,0,7.3,0.04,0.16,1,0,54,49,3,66,3,2,2,1,1,0,1,0
 6106328,2026-10-13,Villarreal,Napoli,448211,Alberto Moleiro,ML,1,67,0,0,0,0,6.5,0.14,0.12,2,0,32,25,1,51,1,1,0,2,0,0,0,0
 6106328,2026-10-13,Villarreal,Napoli,389020,Georges Mikautadze,FW,1,62,1,0,1,0,6.9,0.3,0.05,2,1,17,12,0,27,2,0,0,0,1,0,3,0
-6106328,2026-10-13,Villarreal,Napoli,97659,Gerard Moreno,FW,1,62,0,0,0,0,6.6,0.06,0.03,1,0,37,33,2,42,0,0,1,0,1,0,0,0
+6106328,2026-10-13,Villarreal,Napoli,97659,Gerard Moreno,FW,1,62,0,1,0,0,6.6,0.06,0.03,1,0,37,33,2,42,0,0,1,0,1,0,0,0
 6106328,2026-10-13,Villarreal,Napoli,335107,Juan Foyth,Sub,0,26,0,0,0,0,6.2,0.0,0.0,0,0,22,21,0,24,1,1,0,0,0,0,0,0
 6106328,2026-10-13,Villarreal,Napoli,445292,Tani Oluwaseyi,Sub,0,31,1,0,0,0,7.1,0.4,0.0,2,2,9,8,0,18,0,0,1,0,0,0,1,0
 6106328,2026-10-13,Villarreal,Napoli,448209,Sergi Cardona,Sub,0,10,0,0,0,0,6.2,0.0,0.0,0,0,3,3,0,9,0,1,0,0,0,0,1,0
-6106328,2026-10-13,Villarreal,Napoli,135366,Ayoze Perez,Sub,0,11,0,0,0,0,6.4,0.05,0.01,1,0,4,4,1,6,0,0,0,0,0,0,0,0
+6106328,2026-10-13,Villarreal,Napoli,135366,Ayoze Perez,Sub,0,11,0,1,0,0,6.4,0.05,0.01,1,0,4,4,1,6,0,0,0,0,0,0,0,0
 6106328,2026-10-13,Villarreal,Napoli,440159,Alex Freeman,Sub,0,31,0,0,0,0,6.2,0.05,0.0,1,0,12,10,0,21,1,0,0,0,0,1,1,0
 6106328,2026-10-13,Napoli,Villarreal,149474,Vanja Milinkovic-Savic,GK,1,93,0,0,0,0,5.3,0.0,0.0,0,0,28,18,0,34,0,0,0,0,0,0,0,1
 6106328,2026-10-13,Napoli,Villarreal,365406,Benoit Badiashile,DC,1,93,0,0,0,0,6.0,0.0,0.01,0,0,50,46,0,58,0,0,1,0,4,4,0,0
@@ -2222,7 +2222,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106329,2026-12-08,Villarreal,Sabah FK,371027,Tajon Buchanan,ML,1,16,0,0,0,0,6.5,0.07,0.04,2,0,5,4,1,11,0,0,0,0,0,0,0,0
 6106329,2026-12-08,Villarreal,Sabah FK,97659,Gerard Moreno,FW,1,62,0,1,0,0,7.7,0.45,0.45,2,1,31,27,3,44,2,0,0,0,1,0,1,0
 6106329,2026-12-08,Villarreal,Sabah FK,135366,Ayoze Perez,FW,1,62,2,0,0,0,9.0,1.37,0.41,4,2,12,11,4,24,0,0,1,2,0,0,0,0
-6106329,2026-12-08,Villarreal,Sabah FK,389020,Georges Mikautadze,Sub,0,35,1,0,0,0,7.5,0.09,0.02,2,2,16,15,1,22,0,0,0,0,1,0,1,0
+6106329,2026-12-08,Villarreal,Sabah FK,389020,Georges Mikautadze,Sub,0,35,1,1,0,0,7.5,0.09,0.02,2,2,16,15,1,22,0,0,0,0,1,0,1,0
 6106329,2026-12-08,Villarreal,Sabah FK,445292,Tani Oluwaseyi,Sub,0,81,0,0,1,0,6.8,1.07,0.02,5,1,32,26,0,53,5,0,1,1,1,2,0,0
 6106329,2026-12-08,Villarreal,Sabah FK,468931,Carlos Romero,Sub,0,41,0,0,2,1,5.3,0.42,0.28,1,0,21,18,1,31,5,0,0,0,2,0,0,0
 6106329,2026-12-08,Villarreal,Sabah FK,603190,Carlos Macia,Sub,0,35,0,0,0,0,6.1,0.0,0.03,0,0,21,17,0,26,1,0,0,0,0,0,0,0
@@ -2297,7 +2297,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106331,2026-09-10,Roma,Fenerbahçe,109149,Bryan Cristante,MC,1,94,1,0,1,0,7.1,0.04,0.03,1,1,106,91,1,112,2,1,0,0,1,1,0,0
 6106331,2026-09-10,Roma,Fenerbahçe,114863,Paulo Dybala,AMC,1,94,0,0,0,0,6.9,0.3,0.08,2,2,39,33,1,60,3,2,0,1,1,0,2,0
 6106331,2026-09-10,Roma,Fenerbahçe,425079,Matias Soule,AMC,1,73,0,0,0,0,6.3,0.03,0.03,1,0,44,37,1,60,1,1,1,0,0,0,2,0
-6106331,2026-09-10,Roma,Fenerbahçe,351354,Donyell Malen,FW,1,86,0,0,0,0,7.1,0.16,0.02,4,0,19,19,1,37,1,0,1,4,0,0,2,0
+6106331,2026-09-10,Roma,Fenerbahçe,351354,Donyell Malen,FW,1,86,0,1,0,0,7.1,0.16,0.02,4,0,19,19,1,37,1,0,1,4,0,0,2,0
 6106331,2026-09-10,Roma,Fenerbahçe,303728,Nahuel Molina,Sub,0,21,0,0,0,0,6.1,0.0,0.02,0,0,20,16,0,24,2,0,0,0,0,0,0,0
 6106331,2026-09-10,Roma,Fenerbahçe,362788,Leonardo Balerdi,Sub,0,21,0,0,0,0,6.0,0.0,0.0,0,0,15,14,0,23,1,0,0,0,2,0,0,0
 6106331,2026-09-10,Roma,Fenerbahçe,476440,Niccolo Pisilli,Sub,0,42,0,0,0,0,6.1,0.0,0.0,0,0,54,52,0,60,1,0,0,0,1,0,0,0
@@ -2306,7 +2306,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106333,2026-10-20,Fenerbahçe,Slavia Prague,121774,Ederson,GK,1,93,0,0,0,0,6.0,0.0,0.03,0,0,43,27,0,47,0,0,0,0,0,1,0,2
 6106333,2026-10-20,Fenerbahçe,Slavia Prague,296363,Nelson Semedo,DR,1,93,0,1,0,0,7.3,0.03,0.03,1,0,31,27,1,57,0,2,0,2,0,2,1,0
 6106333,2026-10-20,Fenerbahçe,Slavia Prague,122945,Nathan Ake,DC,1,20,0,0,0,0,6.0,0.0,0.0,0,0,12,10,0,12,0,0,0,0,0,0,0,0
-6106333,2026-10-20,Fenerbahçe,Slavia Prague,302918,Milan Skriniar,DC,1,93,0,0,1,0,7.0,0.03,0.0,1,0,54,48,1,70,5,2,3,0,2,4,0,0
+6106333,2026-10-20,Fenerbahçe,Slavia Prague,302918,Milan Skriniar,DC,1,93,0,1,1,0,7.0,0.03,0.0,1,0,54,48,1,70,5,2,3,0,2,4,0,0
 6106333,2026-10-20,Fenerbahçe,Slavia Prague,497183,Archie Brown,DL,1,93,0,0,0,0,7.3,0.0,0.0,0,0,17,16,0,49,2,4,1,3,2,4,0,0
 6106333,2026-10-20,Fenerbahçe,Slavia Prague,328983,Matteo Guendouzi,DMC,1,93,0,0,0,0,6.5,0.04,0.09,1,0,50,43,1,70,9,0,2,1,1,3,1,0
 6106333,2026-10-20,Fenerbahçe,Slavia Prague,114075,N'Golo Kante,DMC,1,93,0,0,1,0,7.2,0.0,0.0,0,0,46,36,1,69,3,7,3,2,1,0,3,0
@@ -2401,7 +2401,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,370248,Valerii Bondar,DC,1,95,0,0,0,0,6.5,0.0,0.0,0,0,65,64,0,75,2,0,2,0,1,2,1,0
 6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,425770,Pedro Henrique,DL,1,95,0,0,0,0,7.7,0.06,0.01,2,0,53,46,2,83,2,4,0,0,0,2,0,0
 6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,427997,Oleh Ocheretko,DMC,1,95,0,0,0,0,6.5,0.2,0.0,1,0,45,43,0,60,5,4,0,0,4,0,2,0
-6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,475166,Alisson Santana,MR,1,86,0,0,0,0,7.5,0.05,0.08,1,1,21,17,2,39,2,0,1,1,1,0,1,0
+6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,475166,Alisson Santana,MR,1,86,0,1,0,0,7.5,0.05,0.08,1,1,21,17,2,39,2,0,1,1,1,0,1,0
 6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,337813,Pedrinho,MC,1,62,1,0,0,0,6.9,0.79,0.19,1,1,24,21,1,31,1,0,0,2,1,0,1,0
 6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,468024,Marlon Gomes,MC,1,80,0,0,1,0,6.1,0.0,0.0,0,0,17,17,0,37,10,1,0,0,3,1,1,0
 6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,478838,Newerton,ML,1,62,0,0,0,0,6.1,0.07,0.0,2,0,12,11,1,23,1,0,0,1,0,0,1,0
@@ -2410,7 +2410,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,312812,Yehor Nazaryna,Sub,0,15,0,0,0,0,6.1,0.0,0.0,0,0,5,5,0,6,0,0,0,0,0,0,1,0
 6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,519673,Gleiker Mendoza,Sub,0,33,1,0,0,0,7.4,0.11,0.0,3,1,10,7,0,18,1,0,0,1,2,0,0,0
 6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,549084,Luca Meirelles,Sub,0,9,0,0,0,0,6.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,521087,Isaque,Sub,0,33,0,0,0,0,6.5,0.0,0.0,0,0,12,11,1,17,1,0,0,0,0,0,1,0
+6106337,2026-10-14,Shakhtar Donetsk,AEK Athens,521087,Isaque,Sub,0,33,0,1,0,0,6.5,0.0,0.0,0,0,12,11,1,17,1,0,0,0,0,0,1,0
 6106337,2026-10-14,AEK Athens,Shakhtar Donetsk,294165,Alberto Brignoli,GK,1,95,0,0,0,0,5.9,0.0,0.0,0,0,29,20,0,37,0,0,0,0,0,0,0,1
 6106337,2026-10-14,AEK Athens,Shakhtar Donetsk,391933,Lazaros Rota,DR,1,95,0,0,0,0,6.2,0.0,0.09,0,0,33,28,0,58,4,1,0,0,2,2,1,0
 6106337,2026-10-14,AEK Athens,Shakhtar Donetsk,279169,Harold Moukoudi,DC,1,95,0,0,1,0,6.1,0.29,0.0,3,0,46,44,0,59,0,1,2,0,1,3,0,0
@@ -2452,7 +2452,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106338,2026-10-13,Barcelona,Galatasaray,463838,Fermin Lopez,MC,1,81,1,0,0,0,7.7,0.38,0.06,2,1,46,43,2,62,1,0,1,2,3,0,1,0
 6106338,2026-10-13,Barcelona,Galatasaray,303139,Rodri,MC,1,93,0,0,0,0,6.9,0.08,0.01,1,0,116,112,0,122,1,1,1,0,0,1,0,0
 6106338,2026-10-13,Barcelona,Galatasaray,480249,Lamine Yamal,FWR,1,93,0,2,0,0,8.4,0.43,0.75,5,0,51,39,6,78,2,0,0,2,0,0,1,0
-6106338,2026-10-13,Barcelona,Galatasaray,261212,Dani Olmo,FW,1,57,0,0,0,0,7.1,0.34,0.01,2,1,26,20,3,38,1,0,0,0,1,0,0,0
+6106338,2026-10-13,Barcelona,Galatasaray,261212,Dani Olmo,FW,1,57,0,1,0,0,7.1,0.34,0.01,2,1,26,20,3,38,1,0,0,0,1,0,0,0
 6106338,2026-10-13,Barcelona,Galatasaray,349669,Anthony Gordon,FWL,1,58,1,0,0,0,7.9,0.83,0.01,5,4,20,20,1,35,1,0,0,1,1,0,0,0
 6106338,2026-10-13,Barcelona,Galatasaray,279379,Gabriel Jesus,Sub,0,36,0,0,0,0,6.9,0.1,0.0,1,1,15,14,0,27,1,1,0,2,0,0,0,0
 6106338,2026-10-13,Barcelona,Galatasaray,301019,Jules Kounde,Sub,0,21,0,0,0,0,6.1,0.0,0.0,0,0,12,12,0,19,0,1,0,0,0,0,0,0
@@ -2577,7 +2577,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106391,2026-11-25,Villarreal,Slavia Prague,399047,Pape Gueye,MC,1,94,0,0,0,0,7.0,0.0,0.0,0,0,63,49,0,79,3,1,0,1,2,2,0,0
 6106391,2026-11-25,Villarreal,Slavia Prague,603190,Carlos Macia,MC,1,74,0,0,0,0,6.8,0.0,0.05,0,0,39,37,0,54,6,0,3,0,2,0,0,0
 6106391,2026-11-25,Villarreal,Slavia Prague,445292,Tani Oluwaseyi,ML,1,94,0,0,0,0,7.0,0.03,0.0,1,1,21,13,0,44,4,1,4,0,3,10,3,0
-6106391,2026-11-25,Villarreal,Slavia Prague,135366,Ayoze Perez,FW,1,74,0,0,0,0,6.8,0.0,0.0,0,0,16,12,2,29,3,0,0,0,1,0,2,0
+6106391,2026-11-25,Villarreal,Slavia Prague,135366,Ayoze Perez,FW,1,74,0,1,0,0,6.8,0.0,0.0,0,0,16,12,2,29,3,0,0,0,1,0,2,0
 6106391,2026-11-25,Villarreal,Slavia Prague,448211,Alberto Moleiro,FW,1,58,0,0,0,0,6.4,0.0,0.0,0,0,36,26,0,45,0,0,0,1,0,1,0,0
 6106391,2026-11-25,Villarreal,Slavia Prague,389020,Georges Mikautadze,Sub,0,20,0,0,0,0,6.1,0.27,0.0,1,1,4,3,0,7,0,0,0,0,0,1,0,0
 6106391,2026-11-25,Villarreal,Slavia Prague,468931,Carlos Romero,Sub,0,4,0,0,1,0,5.9,0.0,0.0,0,0,2,1,0,3,0,0,0,0,1,0,0,0
@@ -2587,7 +2587,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106392,2026-09-10,Slavia Prague,Lens,365943,Tomas Vlcek,DC,1,97,0,0,0,0,7.7,0.0,0.0,0,0,24,18,0,43,4,2,5,0,1,8,0,0
 6106392,2026-09-10,Slavia Prague,Lens,404203,David Zima,DC,1,45,0,0,0,0,6.4,0.0,0.0,0,0,17,13,0,24,0,0,0,0,1,3,0,0
 6106392,2026-09-10,Slavia Prague,Lens,499961,Stepan Chaloupek,DC,1,97,0,0,0,0,7.0,0.38,0.18,2,0,33,28,2,54,3,5,3,0,0,7,0,0
-6106392,2026-09-10,Slavia Prague,Lens,606182,Samuel Isife,DMR,1,83,0,0,0,0,7.6,0.01,0.03,1,0,16,11,2,47,3,4,0,0,0,3,0,0
+6106392,2026-09-10,Slavia Prague,Lens,606182,Samuel Isife,DMR,1,83,0,1,0,0,7.6,0.01,0.03,1,0,16,11,2,47,3,4,0,0,0,3,0,0
 6106392,2026-09-10,Slavia Prague,Lens,631472,Oskar Kubiak,DML,1,75,0,0,0,0,6.9,0.06,0.0,2,1,16,10,0,39,1,2,1,0,1,5,0,0
 6106392,2026-09-10,Slavia Prague,Lens,361838,Michal Sadilek,MC,1,97,0,0,0,0,7.1,0.14,0.14,3,1,25,21,2,47,3,4,1,0,0,1,0,0
 6106392,2026-09-10,Slavia Prague,Lens,582333,Wiktor Nowak,MC,1,82,0,0,0,0,6.7,0.0,0.08,0,0,20,16,0,36,3,1,1,1,0,2,1,0
@@ -2766,7 +2766,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106399,2026-12-09,Lille,VfB Stuttgart,468938,Ngal'ayel Mukau,MR,1,95,0,0,0,0,6.6,0.0,0.02,0,0,39,35,2,46,0,0,0,0,0,2,0,0
 6106399,2026-12-09,Lille,VfB Stuttgart,43415,Benjamin Andre,MC,1,95,0,0,0,0,7.1,0.0,0.0,0,0,49,44,0,66,4,2,4,1,1,1,0,0
 6106399,2026-12-09,Lille,VfB Stuttgart,424252,Hakon Haraldsson,MC,1,78,0,0,0,0,6.8,0.14,0.07,2,1,30,26,2,39,0,0,1,0,1,0,1,0
-6106399,2026-12-09,Lille,VfB Stuttgart,553350,Soriba Diaoune,ML,1,88,0,0,0,0,7.2,0.14,0.08,2,1,30,24,1,49,0,2,3,0,1,0,1,0
+6106399,2026-12-09,Lille,VfB Stuttgart,553350,Soriba Diaoune,ML,1,88,0,1,0,0,7.2,0.14,0.08,2,1,30,24,1,49,0,2,3,0,1,0,1,0
 6106399,2026-12-09,Lille,VfB Stuttgart,377288,Ayase Ueda,FW,1,84,1,0,0,0,7.4,0.47,0.02,4,2,17,12,1,31,0,0,2,1,2,0,2,0
 6106399,2026-12-09,Lille,VfB Stuttgart,424805,Maurits Kjaergaard,Sub,0,17,0,0,0,0,6.2,0.1,0.05,1,0,4,4,1,9,2,0,0,0,0,0,1,0
 6106399,2026-12-09,Lille,VfB Stuttgart,301326,Gaetan Perrin,Sub,0,11,0,0,0,0,6.2,0.04,0.0,1,0,5,4,0,8,1,0,0,0,1,0,0,0
@@ -2796,7 +2796,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106400,2026-09-09,Viking,VfB Stuttgart,363898,Kristoffer Askildsen,MC,1,93,0,0,1,0,6.3,0.09,0.0,2,1,41,34,0,59,2,1,1,0,1,1,0,0
 6106400,2026-09-09,Viking,VfB Stuttgart,395377,Joe Bell,MC,1,61,0,0,1,0,6.4,0.0,0.14,0,0,24,21,2,34,3,1,0,0,2,1,1,0
 6106400,2026-09-09,Viking,VfB Stuttgart,527104,Tobias Moi,MC,1,70,0,0,0,0,5.8,0.0,0.04,0,0,24,19,1,32,2,0,0,0,1,1,0,0
-6106400,2026-09-09,Viking,VfB Stuttgart,128998,Henrik Bjordal,FWR,1,93,0,0,0,0,7.2,0.12,0.17,2,1,36,18,4,46,2,0,3,1,3,1,0,0
+6106400,2026-09-09,Viking,VfB Stuttgart,128998,Henrik Bjordal,FWR,1,93,0,1,0,0,7.2,0.12,0.17,2,1,36,18,4,46,2,0,3,1,3,1,0,0
 6106400,2026-09-09,Viking,VfB Stuttgart,521276,Peter Christiansen,FW,1,93,0,0,1,0,6.3,0.04,0.0,1,0,12,3,0,29,3,1,1,1,2,0,1,0
 6106400,2026-09-09,Viking,VfB Stuttgart,105042,Zlatko Tripic,FWL,1,93,1,0,0,0,7.4,0.2,0.04,3,1,35,27,0,58,1,0,1,0,2,0,0,0
 6106400,2026-09-09,Viking,VfB Stuttgart,335766,Erik Botheim,Sub,0,32,0,0,0,0,6.1,0.0,0.0,0,0,6,3,0,10,0,0,3,0,1,0,0,0
@@ -2830,7 +2830,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106401,2026-11-04,Real Madrid,AEK Athens,379868,Jude Bellingham,AMC,1,85,1,0,0,0,7.9,0.21,0.09,3,1,61,57,1,74,2,0,1,1,0,0,0,0
 6106401,2026-11-04,Real Madrid,AEK Athens,337782,Vinicius Junior,AML,1,80,0,0,0,0,6.3,0.15,0.04,3,0,31,26,2,48,2,0,0,0,0,0,2,0
 6106401,2026-11-04,Real Madrid,AEK Athens,300713,Kylian Mbappe,FW,1,94,1,0,0,0,8.1,1.02,0.32,7,3,35,28,2,57,0,0,0,2,0,0,3,0
-6106401,2026-11-04,Real Madrid,AEK Athens,317541,Brahim Diaz,Sub,0,14,0,0,0,0,6.4,0.04,0.0,1,0,11,11,1,17,0,0,0,0,0,0,0,0
+6106401,2026-11-04,Real Madrid,AEK Athens,317541,Brahim Diaz,Sub,0,14,0,1,0,0,6.4,0.04,0.0,1,0,11,11,1,17,0,0,0,0,0,0,0,0
 6106401,2026-11-04,Real Madrid,AEK Athens,437583,Alvaro Carreras,Sub,0,14,0,0,0,0,6.3,0.0,0.07,0,0,7,7,1,15,0,0,0,1,1,0,0,0
 6106401,2026-11-04,Real Madrid,AEK Athens,344644,Federico Valverde,Sub,0,28,1,0,0,0,7.5,0.03,0.06,1,1,32,28,3,35,0,1,0,0,0,0,0,0
 6106401,2026-11-04,Real Madrid,AEK Athens,516341,Carlos Espi,Sub,0,9,0,0,0,0,6.1,0.0,0.0,0,0,2,1,0,3,0,0,0,0,0,0,0,0
@@ -2899,7 +2899,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106405,2026-10-14,LASK,Liverpool,425605,Xavier Mbuyamba,DC,1,93,0,0,0,0,5.2,0.0,0.0,0,0,43,34,0,54,3,0,0,0,0,4,0,0
 6106405,2026-10-14,LASK,Liverpool,397267,Andres Andrade,DC,1,93,0,0,0,0,4.9,0.0,0.0,0,0,23,19,0,41,3,0,1,1,1,8,0,0
 6106405,2026-10-14,LASK,Liverpool,445423,Alemao,DC,1,93,0,0,0,0,7.0,0.23,0.0,1,0,38,38,1,59,4,2,1,0,0,11,0,0
-6106405,2026-10-14,LASK,Liverpool,528209,Yvan Dibango,DL,1,93,0,2,0,0,7.4,0.23,0.35,1,0,23,18,5,42,3,0,1,1,0,1,1,0
+6106405,2026-10-14,LASK,Liverpool,528209,Yvan Dibango,DL,1,93,0,3,0,0,7.4,0.23,0.35,1,0,23,18,5,42,3,0,1,1,0,1,1,0
 6106405,2026-10-14,LASK,Liverpool,424308,Krystof Danek,MR,1,93,0,0,0,0,6.8,0.06,0.02,2,1,24,20,2,35,3,1,1,0,1,0,0,0
 6106405,2026-10-14,LASK,Liverpool,146634,Alessandro Schopf,MC,1,70,0,0,0,0,5.8,0.0,0.0,0,0,30,29,1,39,3,1,1,0,1,1,0,0
 6106405,2026-10-14,LASK,Liverpool,389086,Melayro Bogarde,MC,1,61,0,0,0,0,5.9,0.0,0.0,0,0,14,13,1,24,1,1,0,0,0,0,1,0
@@ -2933,7 +2933,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106407,2026-12-09,LASK,Fenerbahçe,445423,Alemao,DC,1,93,0,0,1,0,7.2,0.07,0.02,2,0,50,49,1,71,0,6,2,0,1,7,0,0
 6106407,2026-12-09,LASK,Fenerbahçe,528209,Yvan Dibango,DL,1,45,0,0,1,0,5.4,0.0,0.09,0,0,20,14,1,32,1,0,0,0,3,1,0,0
 6106407,2026-12-09,LASK,Fenerbahçe,124939,Sascha Horvath,MC,1,93,0,0,0,0,6.7,0.09,0.6,1,1,52,45,1,72,0,2,0,1,2,1,1,0
-6106407,2026-12-09,LASK,Fenerbahçe,399626,Robert Ljubicic,MC,1,71,0,0,0,0,7.1,0.04,0.01,1,0,21,17,1,37,4,1,3,1,1,2,1,0
+6106407,2026-12-09,LASK,Fenerbahçe,399626,Robert Ljubicic,MC,1,71,0,1,0,0,7.1,0.04,0.01,1,0,21,17,1,37,4,1,3,1,1,2,1,0
 6106407,2026-12-09,LASK,Fenerbahçe,389086,Melayro Bogarde,MC,1,93,0,0,1,0,7.0,0.02,0.05,1,0,36,28,0,55,3,5,3,0,2,0,2,0
 6106407,2026-12-09,LASK,Fenerbahçe,485284,Moses Usor,FW,1,45,0,0,0,0,6.2,0.09,0.08,2,0,11,5,2,24,0,0,0,0,0,0,2,0
 6106407,2026-12-09,LASK,Fenerbahçe,419581,Samuel Adeniran,FW,1,80,1,0,0,0,7.4,0.58,0.06,5,3,12,8,1,30,0,0,1,1,2,2,0,0
@@ -3061,7 +3061,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106412,2026-11-24,Como,AEK Athens,279320,Luis Milla,DMC,1,92,1,0,0,0,8.4,0.03,0.2,1,1,64,61,3,75,3,2,0,0,1,0,0,0
 6106412,2026-11-24,Como,AEK Athens,379615,Lucas da Cunha,AMR,1,87,0,0,0,0,6.1,0.83,0.18,2,0,43,37,2,56,0,0,0,1,0,1,0,0
 6106412,2026-11-24,Como,AEK Athens,448659,Nico Paz,AMC,1,92,0,0,1,0,7.5,0.44,0.18,7,2,50,45,1,76,2,0,0,3,3,0,3,0
-6106412,2026-11-24,Como,AEK Athens,407944,Martin Baturina,AML,1,79,0,0,0,0,6.5,0.07,0.04,1,0,44,42,2,63,3,0,0,0,1,0,3,0
+6106412,2026-11-24,Como,AEK Athens,407944,Martin Baturina,AML,1,79,0,1,0,0,6.5,0.07,0.04,1,0,44,42,2,63,3,0,0,0,1,0,3,0
 6106412,2026-11-24,Como,AEK Athens,422873,Tasos Douvikas,FW,1,92,0,0,0,0,6.2,0.04,0.0,1,0,6,5,0,15,1,0,0,0,2,0,3,0
 6106412,2026-11-24,Como,AEK Athens,531127,Ivan Smolcic,Sub,0,28,0,0,0,0,6.3,0.0,0.0,0,0,17,12,0,26,1,2,0,0,0,1,0,0
 6106412,2026-11-24,Como,AEK Athens,116465,Marc Oliver Kempf,Sub,0,12,0,0,0,0,6.1,0.0,0.0,0,0,2,2,0,4,0,0,0,0,0,2,0,0
@@ -3165,9 +3165,9 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106416,2026-11-04,Como,Lens,256536,Jean Butez,GK,1,93,0,0,0,0,6.7,0.0,0.0,0,0,32,31,0,38,0,0,1,0,0,0,0,2
 6106416,2026-11-04,Como,Lens,421975,Yan Couto,DR,1,93,0,0,0,0,7.0,0.22,0.0,2,0,53,49,0,78,0,1,0,2,1,2,0,0
 6106416,2026-11-04,Como,Lens,116465,Marc Oliver Kempf,DC,1,71,1,0,0,0,7.6,0.3,0.0,1,1,60,52,0,72,1,0,2,0,0,7,0,0
-6106416,2026-11-04,Como,Lens,516374,Jacobo Ramon,DC,1,93,0,0,0,0,7.9,0.0,0.0,0,0,85,76,1,100,3,3,1,0,0,6,0,0
+6106416,2026-11-04,Como,Lens,516374,Jacobo Ramon,DC,1,93,0,1,0,0,7.9,0.0,0.0,0,0,85,76,1,100,3,3,1,0,0,6,0,0
 6106416,2026-11-04,Como,Lens,454341,Alex Valle,DL,1,93,0,1,0,0,7.8,0.0,0.45,0,0,50,46,1,66,2,1,0,1,0,2,0,0
-6106416,2026-11-04,Como,Lens,433972,Maximo Perrone,DMC,1,93,0,0,0,0,7.2,0.46,0.01,2,1,83,81,1,95,2,0,1,0,0,2,0,0
+6106416,2026-11-04,Como,Lens,433972,Maximo Perrone,DMC,1,93,0,1,0,0,7.2,0.46,0.01,2,1,83,81,1,95,2,0,1,0,0,2,0,0
 6106416,2026-11-04,Como,Lens,279320,Luis Milla,DMC,1,57,0,1,0,0,8.2,0.0,0.38,0,0,45,41,4,61,1,2,1,0,0,1,1,0
 6106416,2026-11-04,Como,Lens,379615,Lucas da Cunha,AMR,1,57,1,0,0,0,8.9,0.45,0.01,3,2,39,35,0,55,1,3,1,3,1,2,1,0
 6106416,2026-11-04,Como,Lens,448659,Nico Paz,AMC,1,57,1,2,0,0,10.0,0.18,0.23,4,2,34,25,2,59,1,2,1,3,3,0,3,0
@@ -3176,7 +3176,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106416,2026-11-04,Como,Lens,531127,Ivan Smolcic,Sub,0,22,0,0,0,0,6.2,0.0,0.0,0,0,22,20,0,23,0,0,0,0,0,1,0,0
 6106416,2026-11-04,Como,Lens,407944,Martin Baturina,Sub,0,36,1,0,0,0,7.8,0.51,0.0,1,1,19,16,0,33,1,0,0,4,1,0,0,0
 6106416,2026-11-04,Como,Lens,372509,Samuele Ricci,Sub,0,36,0,0,0,0,6.6,0.0,0.0,0,0,40,40,1,43,1,0,0,0,1,0,0,0
-6106416,2026-11-04,Como,Lens,533537,Mattia Liberali,Sub,0,36,1,1,0,0,8.7,0.08,0.18,1,1,22,21,2,34,4,1,0,1,1,0,1,0
+6106416,2026-11-04,Como,Lens,533537,Mattia Liberali,Sub,0,36,1,2,0,0,8.7,0.08,0.18,1,1,22,21,2,34,4,1,0,1,1,0,1,0
 6106416,2026-11-04,Como,Lens,584486,Matteo Papaccioli,Sub,0,33,1,0,0,0,7.0,0.43,0.0,1,1,4,3,0,7,0,0,0,0,0,0,0,0
 6106417,2026-10-13,Viking,Bayern München,38878,Arild Ostbo,GK,1,96,0,0,0,0,6.5,0.0,0.0,0,0,34,13,0,47,0,0,0,0,0,4,0,5
 6106417,2026-10-13,Viking,Bayern München,395742,Henrik Heggheim,DR,1,84,0,0,0,0,6.5,0.03,0.0,1,1,11,6,0,29,1,3,1,0,0,3,0,0
@@ -3350,7 +3350,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 6106424,2026-10-13,Sabah FK,Slavia Prague,435062,Abdulla Xaybulayev,Sub,0,9,0,0,0,0,6.2,0.04,0.0,2,0,2,2,0,5,1,0,0,0,0,0,0,0
 6106424,2026-10-13,Sabah FK,Slavia Prague,564937,Rahman Dasdamirov,Sub,0,23,0,0,0,0,6.3,0.0,0.0,0,0,3,3,0,8,0,0,0,0,0,3,0,0
 6106424,2026-10-13,Sabah FK,Slavia Prague,530841,Christian Nwachukwu,Sub,0,22,0,0,0,0,6.6,0.08,0.0,1,1,5,4,0,18,3,0,1,0,0,0,0,0
-6106424,2026-10-13,Sabah FK,Slavia Prague,470090,Orphe Mbina,Sub,0,22,0,0,0,0,6.6,0.18,0.0,2,0,1,1,1,10,1,0,0,0,0,1,0,0
+6106424,2026-10-13,Sabah FK,Slavia Prague,470090,Orphe Mbina,Sub,0,22,0,1,0,0,6.6,0.18,0.0,2,0,1,1,1,10,1,0,0,0,0,1,0,0
 6106424,2026-10-13,Slavia Prague,Sabah FK,383684,Jakub Markovic,GK,1,94,0,0,0,0,5.5,0.0,0.0,0,0,34,28,0,53,0,0,1,0,0,1,0,4
 6106424,2026-10-13,Slavia Prague,Sabah FK,110868,Tomas Holes,DR,1,61,0,0,0,0,6.4,0.0,0.01,0,0,33,23,0,56,1,0,1,0,0,4,0,0
 6106424,2026-10-13,Slavia Prague,Sabah FK,404203,David Zima,DC,1,94,0,0,0,0,5.8,0.0,0.0,0,0,35,27,0,52,0,0,3,1,0,4,0,0
