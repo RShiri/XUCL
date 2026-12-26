@@ -1,4 +1,4 @@
-# XUCL — UEFA Champions League match analytics
+# XUCL: Champions League match analytics
 
 Multi-source analytics for the **UEFA Champions League**, built exactly like XEPL / XLALIGA: a
 standings + results dashboard, a knockout bracket, an xG efficiency lab, a per-match "Match Centre"
@@ -6,9 +6,11 @@ standings + results dashboard, a knockout bracket, an xG efficiency lab, a per-m
 **league-phase projection**. Cloned from the Premier League system (XEPL); shares the same
 `xg_core/` model, so numbers compare across all three sites.
 
-**Live dashboard:** `ucl_dashboard/index.html` (root `index.html` redirects there).
+**In it:** 2024/25 and 2025/26 complete, 189 matches each, and 2026/27 in progress: 108 of 144 league-phase matches played
+(24 December 2026). These 486 matches have their shots, passes and xG. 2022/23 and 2023/24 have results only, 125 matches each.
 
-**Seasons:** 2022/23, 2023/24, 2024/25, 2025/26 complete, plus 2026/27 in progress.
+**The site is [RSoccer](https://rshiri.github.io/RSoccer/ucl/)**, one site for seven competitions, which imports what this repository
+builds. The first version of the site, with the Champions League alone, is still in `ucl_dashboard/index.html`; new pages and design changes go to RSoccer.
 
 ## The format changed in the middle
 | Seasons | Clubs | First phase | Then |
@@ -53,6 +55,14 @@ Without FotMob (results only):
 ```bash
 py ucl/import_openfootball.py && py ucl_dashboard/build_data.py && py ucl_dashboard/build_split.py
 ```
+
+## Tests
+```bash
+pip install numpy pandas pytest
+python -m pytest -q tests
+```
+65 tests of the assist and shot rules, the xG model, the builders and the data that ships; 13 more are skipped without the raw match files or a single table. They run on GitHub on every push to
+`main` and every pull request.
 
 ## Layout
 `ucl/` pipeline · `ucl_dashboard/` static site + builders · `ucl_png/` published PNGs ·
